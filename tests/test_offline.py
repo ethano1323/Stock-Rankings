@@ -40,8 +40,12 @@ near(a["net_income"], 1e9 * (1 + .75 * 1.1 - .75)); near(a["revenue"], 1e10 * 1.
 near(a["revenue_growth_3y"], .1, 1e-3); assert a["years"] >= 4 and a["data_through"].endswith("09-30")
 near(F.extract(1, company(split=True, share_mult=1.02)["facts"])["share_growth"], .02, 1e-3)               # split ignored
 b = F.extract(1, company(tax="ifrs-full", unit="EUR")["facts"]); assert b["currency"] == "EUR" and b["standard"] == "IFRS"
+# predecessor: old filings under one number, nothing under the new one; bank revenue = interest + fees; turning profitable isn't dilution
+m = F.merge(company()["facts"], {"us-gaap": {"Assets": {"units": {"USD": [dict(val=1, end="2020-01-01")]}}}}); assert len(m["us-gaap"]["Assets"]["units"]["USD"]) == 2
+bk = company()["facts"]["us-gaap"]; bk["InterestIncomeExpenseNet"] = bk.pop("Revenues"); bk["NoninterestIncome"] = bk["NetIncomeLoss"]
+near(F.extract(1, {"us-gaap": bk})["revenue"], 1.1e10 * 1.075)
 near(DC.needed_growth(15, 15, 0, 0), .15997, 1e-3); near(DC.needed_growth(40, 25, .02, 0), .2998, 1e-3); near(DC.needed_growth(15, 15, -.03, 0), .1252, 1e-3)
-assert [DC.kind(x) for x in ("Major Banks", "Property/Casualty Insurance", "Insurance Brokers/Services", "Real Estate Investment Trusts", None)] == ["Bank", "Insurer", "Regular", "REIT", "Regular"]
+assert [DC.kind(x) for x in ("Investment Banks/Brokers", "Major Banks", "Property/Casualty Insurance", "Insurance Brokers/Services", "Real Estate Investment Trusts", None)] == ["Lender/Broker", "Bank", "Insurer", "Regular", "REIT", "Regular"]
 assert S.norm("BRK.B") == S.norm("BRK-B")
 
 # full run
@@ -57,10 +61,30 @@ def fake(url, headers=None, tries=5, pause=2):
         want = url.split("symbols=")[1].split(",")
         return {"results": [None] + [dict(instrument=f"u/{s}", sector="Tech", industry="Software", market_cap=str(m), shares_outstanding="100000000", pe_ratio=str(m / 1.075e9), dividend_yield=None, average_volume_30_days="2000000" if s != "GOOD.B" else "900000", average_volume="1") for s, _, _, m in U if s in want]}
     return {"fields": ["cik", "name", "ticker", "exchange"], "data": [[c, s, s.replace(".", "-"), "NYSE"] for s, _, c, _ in U if c]}
+XML = """<xbrl xmlns="http://www.xbrl.org/2003/instance" xmlns:us-gaap="http://fasb.org/us-gaap/2026" xmlns:iso4217="http://www.xbrl.org/2003/iso4217">
+<context id="a"><entity><identifier scheme="s">0000000007</identifier></entity><period><startDate>2026-01-01</startDate><endDate>2026-09-30</endDate></period></context>
+<context id="b"><entity><identifier scheme="s">0000000007</identifier><segment><x/></segment></entity><period><startDate>2026-01-01</startDate><endDate>2026-09-30</endDate></period></context>
+<context id="i"><entity><identifier scheme="s">0000000007</identifier></entity><period><instant>2026-09-30</instant></period></context>
+<unit id="u"><measure>iso4217:USD</measure></unit><unit id="e"><divide><unitNumerator><measure>iso4217:USD</measure></unitNumerator><unitDenominator><measure>shares</measure></unitDenominator></divide></unit>
+<us-gaap:NetIncomeLoss contextRef="a" unitRef="u" decimals="-6">123</us-gaap:NetIncomeLoss><us-gaap:NetIncomeLoss contextRef="b" unitRef="u">55</us-gaap:NetIncomeLoss><us-gaap:Assets contextRef="i" unitRef="u">900</us-gaap:Assets><us-gaap:Other contextRef="a" unitRef="u">1</us-gaap:Other></xbrl>"""
+class Page:
+    def __init__(self, js=None, content=b""): self.js, self.content = js, content
+    def json(self): return self.js
+ASKED = []
+def fake_sec(url, tries=4):
+    ASKED.append(url)
+    if "submissions" in url:
+        miss = "0000000007" in url
+        return Page({"filings": {"recent": {"form": ["8-K", "10-Q"] if miss else [], "accessionNumber": ["X-1", "X-2"], "filingDate": [str(date.today())] * 2, "isXBRL": [1, 1], "primaryDocument": ["a.htm", "x-2026.htm"]}}})
+    return Page(content=XML.encode()) if url.endswith("/7/X2/x-2026_htm.xml") else None
+
 if __name__ == "__main__":
+    f = F.instance(XML.encode(), 7, "10-Q", "2026-11-01", "X-2")
+    assert f == {"us-gaap": {"NetIncomeLoss": {"units": {"USD": [dict(val=123.0, end="2026-09-30", form="10-Q", filed="2026-11-01", accn="X-2", start="2026-01-01")]}}, "Assets": {"units": {"USD": [dict(val=900.0, end="2026-09-30", form="10-Q", filed="2026-11-01", accn="X-2")]}}}}, f
     os.chdir(tempfile.mkdtemp())
     with zipfile.ZipFile("f.zip", "w") as z:
         for c, js in co.items(): z.writestr(f"CIK{c:010d}.json", json.dumps(js))
+    S.sec_get = fake_sec
     S.get_json, S.sec_facts, S.time.sleep = fake, lambda p: Path("f.zip"), lambda s: None
     S.CONTACT = "123+me@users.noreply.github.com"
     try: S.check_contact(); raise AssertionError("noreply address accepted")
@@ -72,6 +96,7 @@ if __name__ == "__main__":
     want = {"GOOD": "CORE", "GOOD.B": "Second share class", "LOSS": "SPECULATIVE", "DILU": "Diluting over 5% a year", "BURN": "Negative free cash flow", "EURO": "CORE", "TINY": "Under $2B market cap",
             "RICH": "Needs over 50% growth a year", "NOFIL": "No SEC financials", "ODD": "No SEC financials"}
     got = r.status.to_dict(); assert got == want, {k: (got.get(k), v) for k, v in want.items() if got.get(k) != v}
+    assert "Read directly: 1." in Path("reports/data_check.md").read_text() and list(json.loads(Path("data/filled.json").read_text())) == ["X-2"]
     g = r.loc["GOOD"]
     near(g.growth_shown, .1, 2e-3); near(g.expected_growth, .09, 2e-3)                              # 8% + half of the other 2%
     pe = 15e9 / 1.075e9; near(g.pe, pe, 1e-4); near(g.needed_growth, .16, 2e-3)                     # flat P/E and share count
