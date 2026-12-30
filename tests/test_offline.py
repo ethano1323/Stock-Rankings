@@ -127,11 +127,11 @@ if __name__ == "__main__":
     pe = 15e9 / 1.075e9; near(g.pe, pe, 1e-4); near(g.needed_growth, .16, 2e-3)                     # flat P/E and share count
     near(g.est_multiple, 2.1 * (1.09 / 1.16) ** 5, 5e-3)
     assert r["rank"].notna().sum() == 2 and r.spec_rank.notna().sum() == 1 and "Foreign filer" in r.loc["EURO"].alerts
-    qd = pd.read_csv("data/value_queue.csv"); assert set(qd.needs_check) == {"yes"} and len(qd) == 2
+    qd = pd.read_csv("data/value_queue.csv"); assert len(qd) == 0        # both made-up stocks have under 6 answers
     # a checked stock isn't repeated until earnings or 30 days
-    t = date.today(); vc = pd.DataFrame([dict(symbol="A", date=str(t), data_through="x"), dict(symbol="B", date=str(t), data_through="old"), dict(symbol="E", date=str(t - timedelta(31)), data_through="x")])
-    z = RUN.queue(pd.DataFrame([dict(rank=i + 1, symbol=k, name=k, data_through="x") for i, k in enumerate("ABEN")]), vc, t)
-    assert z.needs_check.tolist() == ["no", "yes", "yes", "yes"], z
+    t = date.today(); vc = pd.DataFrame([dict(symbol="A", date=str(t), data_through="x", rules=2), dict(symbol="B", date=str(t), data_through="old", rules=2), dict(symbol="E", date=str(t - timedelta(31)), data_through="x", rules=2), dict(symbol="R", date=str(t), data_through="x", rules="")])
+    z = RUN.queue(pd.DataFrame([dict(rank=i + 1, symbol=k, name=k, data_through="x", answered=3 if k == "Z" else 8) for i, k in enumerate("AZBENR")]), vc, t)
+    assert z.needs_check.tolist() == ["no", "yes", "yes", "yes", "yes"] and "Z" not in set(z.symbol) and z.reason.iloc[-1] == "rating rules changed", z
     S.robinhood_list = lambda: None                                    # Robinhood down: backup list is used
     RUN.main(); assert "saved backup" in Path("reports/data_check.md").read_text() and json.loads(Path("data/last_run.json").read_text())["backup"]
     os.environ["EVENT"] = "schedule"; before = Path("data/last_run.json").stat().st_mtime_ns; RUN.main()
