@@ -1,12 +1,12 @@
 """Downloads: Robinhood (stock list, sector, market cap) and the SEC (financial filings)."""
-import json, os, sys, time
+import json, os, re, sys, time
 from pathlib import Path
 import pandas as pd, requests
 
 RH = "https://api.robinhood.com"
 DATA = Path("data")
-OWNER = os.environ.get("GITHUB_REPOSITORY_OWNER", "personal")
-UA_SEC = {"User-Agent": f"GameplanRanker {OWNER}@users.noreply.github.com"}
+CONTACT = os.environ.get("SEC_CONTACT", "").strip()          # the SEC requires a real contact email and refuses GitHub's noreply ones
+UA_SEC = {"User-Agent": f"GameplanRanker {CONTACT}", "Accept-Encoding": "gzip, deflate"}
 FACTS_URL = "https://www.sec.gov/Archives/edgar/daily-index/xbrl/companyfacts.zip"
 
 
@@ -21,7 +21,8 @@ def get_json(url, headers=None, tries=5, pause=2.0):
             r = requests.get(url, headers=headers, timeout=60)
             if r.ok:
                 return r.json()
-            print(f"  {r.status_code} from {url[:90]}", flush=True)
+            title = re.search(r"<title>(.*?)</title>", r.text[:5000], re.S | re.I)
+            print(f"  {r.status_code} from {url[:90]}" + (f" ({title.group(1).strip()[:90]})" if title else ""), flush=True)
             if r.status_code in (400, 401, 403, 404) and k >= 1:
                 return None
         except (requests.RequestException, ValueError) as e:
@@ -74,6 +75,11 @@ def robinhood_fundamentals(symbols):
     for c in FUND:
         f[c] = pd.to_numeric(f[c], errors="coerce")
     return f, failed
+
+
+def check_contact():
+    if not re.fullmatch(r"[^@\s]+@[^@\s]+\.[^@\s]+", CONTACT) or "github" in CONTACT.lower():
+        stop("the SEC_CONTACT secret is missing or isn't a normal email address (README step 5).")
 
 
 def sec_tickers():

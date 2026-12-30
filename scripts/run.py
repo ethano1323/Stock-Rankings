@@ -45,6 +45,11 @@ def main():
         print("Already ran today; this was the backup start.")
         return
     S.DATA.mkdir(exist_ok=True); (S.DATA / "history").mkdir(exist_ok=True); Path("reports").mkdir(exist_ok=True)
+    S.check_contact()
+    print("Checking the SEC lets us in", flush=True)
+    tick = S.sec_tickers()
+    if tick is None:
+        S.stop("The SEC refused the ticker list. Send Claude this step.")
     print("1/5 Robinhood stock list", flush=True)
     keep, backup = S.DATA / "robinhood_list.csv", False
     rows = S.robinhood_list()
@@ -60,9 +65,6 @@ def main():
     if f is None:
         S.stop("Robinhood's market caps didn't load. Send Claude this step.")
     print("3/5 SEC filings (large download)", flush=True)
-    tick = S.sec_tickers()
-    if tick is None:
-        S.stop("The SEC refused the ticker list. Send Claude this step.")
     path = S.sec_facts(os.environ.get("FACTS_ZIP", "/tmp/companyfacts.zip"))
     if path is None:
         S.stop("The SEC bulk file didn't download. Run it again in an hour.")
