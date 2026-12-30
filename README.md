@@ -1,8 +1,10 @@
-# Gameplan-Ranker, v1.1
+# Gameplan-Ranker, v1.2
 
 Ranks Robinhood-tradable stocks by how plausibly each can reach **2.1x in 5 years (16.0% a year)**. Runs itself Mondays and Fridays before 9 AM Central. The scoring design is in `PLAN.md`.
 
 ## Setup (about 15 minutes)
+Upgrading from v1.1? Only step 2, then run it again. The workflow file and secrets stay as they are.
+
 Already set up v0.1? Do steps 2 and 3 again (they replace the old files), then continue from 5.
 
 1. **Repo:** GitHub → New repository → name `Gameplan-Ranker` → Public → check "Add a README file" → Create.
@@ -37,6 +39,7 @@ Already set up v0.1? Do steps 2 and 3 again (they replace the old files), then c
 | `scripts/data_check.py` · `rank.py` | Screen and report · scoring |
 | `scripts/run.py` | Runs everything in order |
 | `app.py` | The site |
+| `data/filled.json` | Filings the SEC's bulk file lacks, read directly |
 | `data/` | Rankings, history and checklist results (made by the runs; don't delete) |
 | `tests/test_offline.py` | 10 made-up companies with known answers |
 

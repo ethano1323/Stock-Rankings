@@ -19,8 +19,8 @@ Robinhood public feed (list, sector, industry, market cap, P/E, volume) and SEC 
 | Market cap / daily trading | $2B+ / $5M+ |
 | Filings | 3+ years; latest within 200 days (500 for foreign) |
 | Profit | Positive last 12 months and 3-year average, else Speculative |
-| Share growth | 5% a year or less |
-| Free cash flow | Positive (not applied to banks, insurers, REITs) |
+| Share growth | 5% a year or less, basic shares |
+| Free cash flow | Positive (not applied to banks, lenders, brokers, insurers, REITs) |
 | Growth needed | 50% a year or less |
 | Year-5 P/E | Lowest of today's, the industry's middle, and 35 |
 
@@ -28,7 +28,7 @@ Robinhood public feed (list, sector, industry, market cap, P/E, volume) and SEC 
 - **50% growth gap:** estimated growth minus growth it needs. Estimate = 50% 3-year sales growth, 30% recent sales growth, 20% 3-year profit growth, with anything above 8% counted at half because fast growth rarely lasts. This is an assumption, not tested.
 - **35% checklist data:** questions 1, 2, 7, 8, 11-15 in full; 6, 20 in part (3 needs overseas sales, which the SEC's bulk file lacks). Mostly compared within industry. Question 1 uses the 8% bar.
 - **15% price:** half vs. its industry, half vs. all stocks. Banks and insurers use P/TBV, REITs use approximate FFO.
-- **Trims:** one-time gains and profit spikes are cut back before the P/E is worked out.
+- **Trims:** one-time gains and profit spikes are cut back before the P/E is worked out. One bad year from write-offs is judged on 3-year average profit if cash flow supports it (flagged).
 
 Growth needed = (2.1^(1/5) - dividend yield) x (1 + share growth) x (P/E now / P/E year 5)^(1/5) - 1
 
@@ -46,8 +46,12 @@ Example: $5B company, $500M sales, 15% mature margin, year-5 P/E 25, 3% dilution
 A scheduled Claude task after each run, covering Core only. To limit usage, it reruns a stock only if it's new to the top 15, reported earnings, or its last check is over 30 days old. The site shows the rating and yes-count, and reorders the 15 by rating, then score. The ranker itself never says "Buy".
 
 ## Steps
-1. **Data check (built; runs every time).** Passes if 85%+ of $2B+ stocks have usable data and 85%+ of P/Es are within 15% of Robinhood's.
-2. Ranking, both lists (built, v1.0; not yet run on real data).
+1. **Data check (built; runs every time).** First real run Dec 30, 2026: PASS, but it exposed gaps. The SEC's bulk file lacks some filings (Citigroup, TSMC, NextEra), so v1.2 reads those directly. Passes if 85%+ of $2B+ stocks have usable data and 85%+ of P/Es are within 15% of Robinhood's.
+2. Ranking, both lists (built; first real run Dec 30, 2026: 1,048 ranked, 380 speculative).
 3. Site, schedule, Run-now button, track record (built, v1.0).
 4. `/value` on the top 15: scheduled once the first real run looks right (`VALUE_TASK.md`).
 5. Later: Funds tab.
+
+## Open choices (settings in `scripts/config.py`, both off)
+- `MAX_SHARE_GROWTH_REIT`: raise to 0.10 so REITs that issue shares to grow (Realty Income, Welltower) can rank.
+- `HEAVY_INVESTORS`: True keeps profitable companies whose free cash flow is negative only from heavy investment (Amazon, Oracle), if they earn 10%+ on capital.
