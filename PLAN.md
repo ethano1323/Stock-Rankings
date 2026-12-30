@@ -29,8 +29,10 @@ Robinhood public feed (list, sector, industry, market cap, P/E, volume) and SEC 
 - **50% growth gap:** estimated growth minus growth it needs. Estimate = 50% 3-year sales growth, 30% recent sales growth, 20% 3-year profit growth, with anything above 8% counted at half because fast growth rarely lasts. This is an assumption, not tested.
 - **35% checklist data:** questions 1, 2, 7, 8, 11-15 in full; 6, 20 in part (3 needs overseas sales, which the SEC's bulk file lacks). Mostly compared within industry. Question 1 uses the 8% bar.
 - **15% price:** half vs. its industry, half vs. all stocks. Banks and insurers use P/TBV, REITs use approximate FFO.
-- **Cyclical companies** (sales fell 15%+ in one of the last 8 years, or commodity producers): growth counts only from the previous peak, capped at 20% a year, and half of any above-usual margin fades. Added after Micron, Sandisk and three gold miners filled the first top 16.
-- **Buybacks** above 5% a year aren't assumed to continue. Unknown share counts assume 2% growth.
+- **Cyclical companies** (sales fell 15%+ in one of the last 8 years, commodity producers, or sales up 60%+ with margins far above usual): growth counts only from the previous peak, capped at 20% a year, and half of any above-usual margin fades. Added after Micron, Sandisk and three gold miners filled the first top 16.
+- **High-inflation currencies** (Turkey, Argentina...) aren't ranked: their growth is mostly inflation (Turkcell).
+- **Few checklist answers** pull the checklist score further toward 50, so banks and insurers need more proof.
+- **Buybacks** above 5% a year, and dividends above 6%, aren't assumed to continue. Unknown share counts assume 2% growth.
 - **P/E:** if filings and Robinhood differ by 15%+, Robinhood's is used (flagged).
 - **Trims:** one-time gains and profit spikes are cut back before the P/E is worked out. One bad year from write-offs is judged on 3-year average profit if cash flow supports it (flagged).
 
@@ -41,7 +43,7 @@ Growth needed = (2.1^(1/5) - dividend yield) x (1 + share growth) x (P/E now / P
 |---|---|
 | 40% | Sales growth needed for 2.1x after paying off net debt, assuming the industry's middle profit margin at maturity, vs. actual sales growth |
 | 20% | Operating margin improving over 3 years |
-| 20% | Years of cash left at the current burn |
+| 20% | Years of cash left at the current burn (zero if debt is high) |
 | 20% | Dilution |
 
 Example: $5B company, $500M sales, 15% mature margin, year-5 P/E 25, 3% dilution = needs 45.4% sales growth a year.

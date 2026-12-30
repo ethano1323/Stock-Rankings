@@ -173,10 +173,10 @@ with t6:
 
 **Growth needed** counts the P/E today, share count changes and dividends. The year-5 P/E is the lowest of today's, the industry's middle, and 35, so expensive stocks need more growth.
 
-**Cyclical companies** (sales fell 15%+ in one of the last 8 years, or commodity producers) get credit only for growth past their previous peak, up to 20% a year, and half of any unusually high profit margin is assumed to fade. **Buybacks** above 5% a year aren't assumed to continue.
+**Cyclical companies** (sales fell 15%+ in one of the last 8 years, commodity producers, or a sudden boom in sales and margins) get credit only for growth past their previous peak, up to 20% a year, and half of any unusually high profit margin is assumed to fade. **Buybacks** above 5% a year aren't assumed to continue, nor are dividends above 6%. Companies reporting in high-inflation currencies aren't ranked.
 
 **Growth estimate** blends 3-year sales growth, recent sales growth and 3-year profit growth. Anything above 8% counts half, because fast growth rarely lasts. It is an assumption, not a forecast.
 
-**Speculative score.** 40% sales growth vs. what's needed, 20% improving margins, 20% years of cash, 20% dilution.
+**Speculative score.** 40% sales growth vs. what's needed, 20% improving margins, 20% years of cash (zero if debt is high), 20% dilution.
 
 **What it can't judge:** management, products, customers and moat. That's what `/value` is for, so a high rank is a reason to look closer, never a Buy by itself.""")
