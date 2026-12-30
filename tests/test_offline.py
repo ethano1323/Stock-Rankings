@@ -78,6 +78,10 @@ z = DC.screen(pd.DataFrame([row(market_cap=2e10, net_income=5.5e8, net_income_3y
     row(market_cap=2e10, net_income=5.5e8, net_income_3y_avg=8e7, ebit=6e8, fcf=6e8, pe_ratio=36., revenue_growth_3y=.03, revenue_recent_growth=.02, roic=.37)]))
 near(z.pe[0], 2e10 / 5.4e8, .02); assert z.pe[1] > 100 and z.quality[0] and 25 < z.exit_pe[0] <= 35
 
+# odds: needing the middle outcome = 50%, the 75th percentile = 25%; more needed growth = lower odds; strong beats ordinary
+one = lambda n, g_, q_: float(RK.odds(pd.Series([n]), pd.Series([g_]), pd.Series([q_]), pd.Series([False]))[0])
+near(one(.161, .37, True), .5); near(one(.243, .37, True), .25, 1e-3); assert one(.10, .37, True) > one(.20, .37, True) and one(.12, .24, True) > one(.12, .24, False)
+
 # full run
 co = {1: company(), 2: company(ni=-1e9), 3: company(share_mult=1.12), 4: company(cash_ok=False), 5: company(tax="ifrs-full", unit="EUR"), 6: company(), 7: company(), 8: {"facts": {"us-gaap": {"Assets": {"units": {"USD": [{"val": 1}]}}}}}}
 U = [("GOOD", "stock", 1, 15e9), ("GOOD.B", "stock", 1, 15e9), ("LOSS", "stock", 2, 9e9), ("DILU", "stock", 3, 15e9), ("BURN", "stock", 4, 15e9), ("EURO", "adr", 5, 20e9), ("TINY", "stock", 6, 1e9),
@@ -132,10 +136,10 @@ if __name__ == "__main__":
     pe = 15e9 / 1.075e9; near(g.pe, pe, 1e-4); near(g.needed_growth, .16, 2e-3)                     # flat P/E and share count
     near(g.est_multiple, 2.1 * ((1 + g.expected_growth) / 1.16) ** 5, 5e-3)
     assert r["rank"].notna().sum() == 2 and r.spec_rank.notna().sum() == 1 and "Foreign filer" in r.loc["EURO"].alerts
-    qd = pd.read_csv("data/value_queue.csv"); assert len(qd) == 0        # both made-up stocks have under 6 answers
+    qd = pd.read_csv("data/value_queue.csv"); assert len(qd) == 0        # neither made-up stock is a candidate
     # a checked stock isn't repeated until earnings or 30 days
     t = date.today(); vc = pd.DataFrame([dict(symbol="A", date=str(t), data_through="x", rules=2), dict(symbol="B", date=str(t), data_through="old", rules=2), dict(symbol="E", date=str(t - timedelta(31)), data_through="x", rules=2), dict(symbol="R", date=str(t), data_through="x", rules="")])
-    z = RUN.queue(pd.DataFrame([dict(rank=i + 1, symbol=k, name=k, data_through="x", answered=3 if k == "Z" else 8) for i, k in enumerate("AZBENR")]), vc, t)
+    z = RUN.queue(pd.DataFrame([dict(rank=i + 1, symbol=k, name=k, data_through="x", candidate=k != "Z") for i, k in enumerate("AZBENR")]), vc, t)
     assert z.needs_check.tolist() == ["no", "yes", "yes", "yes", "yes"] and "Z" not in set(z.symbol) and z.reason.iloc[-1] == "rating rules changed", z
     S.robinhood_list = lambda: None                                    # Robinhood down: backup list is used
     RUN.main(); assert "saved backup" in Path("reports/data_check.md").read_text() and json.loads(Path("data/last_run.json").read_text())["backup"]

@@ -101,7 +101,7 @@ def keep(x):
 def table(x, cols, key):
     x = x.copy()
     x["market_cap"] = x.market_cap / 1e9
-    for c in ("needed_growth", "expected_growth", "sales_growth_needed", "sales_growth_est", "margin_change", "share_growth"):
+    for c in ("odds", "needed_growth", "expected_growth", "sales_growth_needed", "sales_growth_est", "margin_change", "share_growth"):
         x[c] = x[c] * 100
     for c in ("alerts", "trends"):
         x[c] = x[c].str.replace("|", ", ", regex=False)
@@ -109,7 +109,7 @@ def table(x, cols, key):
     x["move"] = [("new" if pd.isna(o) else f"{int(o - r):+d}" if o != r else "-") if pd.notna(r) else "" for o, r in zip(x.old_rank, x["rank"])]
     N, T = st.column_config.NumberColumn, st.column_config.TextColumn
     cfg = dict(rank=N("Rank", format="%d"), spec_rank=N("Rank", format="%d"), move=T("Move", help="Change since the last ranking; new = wasn't in the top 100"), symbol=T("Ticker"), name=T("Company"), score=N("Score", format="%.0f"),
-               spec_score=N("Score", format="%.0f"), value_rating=T("/value"), est_multiple=N("Est. 5-yr", format="%.1fx", help="A rough estimate. The goal is 2.1x"), needed_growth=N("Growth needed", format="%.0f%%"),
+               spec_score=N("Score", format="%.0f"), value_rating=T("/value"), odds=N("Odds of 2.1x", format="%.0f%%", help="How often similar companies grew as fast as this stock needs. A rough guide, not a forecast"), needed_growth=N("Growth needed", format="%.0f%%"),
                expected_growth=N("Growth est.", format="%.0f%%"), passed=T("Checklist", help="Data questions scoring 60+, out of those answered"), pe=N("P/E", format="%.1f", help="After trimming one-time gains"), market_cap=N("Cap ($B)", format="%.1f"),
                sector=T("Sector"), industry=T("Industry"), alerts=T("Flags"), trends=T("Trends"), why=T("Why", width="large"), status=T("Result"), sales_growth_needed=N("Sales growth needed", format="%.0f%%"),
                sales_growth_est=N("Sales growth est.", format="%.0f%%"), margin_change=N("Margin change (pts)", format="%.0f"), cash_years=N("Cash years", format="%.1f", help="99 = not burning cash"), share_growth=N("Share growth", format="%.1f%%"), summary=T("Checklist summary", width="large"), value_date=T("Checked"), yes_count=T("Yes (of 21)"))
@@ -119,19 +119,20 @@ def table(x, cols, key):
 t1, t2, t3, t4, t5, t6 = st.tabs(["Rankings", "Top 15 checklist", "Speculative", "All stocks", "Track record", "How it works"])
 core = keep(d[d["rank"].notna()]).sort_values("rank")
 with t1:
+    st.caption("Strong businesses growing 8%+ a year rank first. All other stocks that passed the screen follow.")
     n = st.radio("Show", ["Top 20", "Top 50", "Top 100", "All"], horizontal=True, label_visibility="collapsed")
     x = core if n == "All" else core.head(int(n.split()[1]))
-    table(x, ["rank", "move", "symbol", "name", "score", "value_rating", "est_multiple", "needed_growth", "expected_growth", "passed", "pe", "market_cap", "sector", "industry", "alerts", "trends", "why"], "core")
+    table(x, ["rank", "move", "symbol", "name", "score", "value_rating", "odds", "needed_growth", "expected_growth", "passed", "pe", "market_cap", "sector", "industry", "alerts", "trends", "why"], "core")
     st.download_button("Download this table", x.to_csv(index=False), "rankings.csv")
     if len(x):
         s = st.selectbox("Look closer", x.symbol, format_func=lambda k: f"{k}: {x.set_index('symbol').name[k]}")
         r = x[x.symbol == s].iloc[0]
         a, b, c, e = st.columns(4)
-        a.metric("Score", f"{r.score:.0f}"); b.metric("Growth gap (50%)", f"{r.gap_score:.0f}", f"{r.gap * 100:+.0f} pts", help="Percentile vs. ranked stocks"); c.metric("Checklist data (35%)", f"{r.checklist_score:.0f}"); e.metric("Price (15%)", f"{r.price_pct:.0f}")
+        a.metric("Score", f"{r.score:.0f}"); b.metric("Odds of 2.1x (50%)", f"{r.odds * 100:.0f}%"); c.metric("Checklist data (35%)", f"{r.checklist_score:.0f}"); e.metric("Price (15%)", f"{r.price_pct:.0f}")
         st.write(r.why + ".")
         st.dataframe(pd.DataFrame([dict(Question=t, Score=None if pd.isna(r[k]) else round(r[k]), Result="No data" if pd.isna(r[k]) else "Yes" if r[k] >= 60 else "No") for k, t in QTEXT.items()]), hide_index=True, width="stretch")
 with t2:
-    st.caption("The full 21-question checklist, run by Claude on the top 15. Sorted by rating, then score. Stocks with fewer than 6 scorable questions (mostly banks and insurers) stay in the rankings but don't take a spot here. Filters don't apply here.")
+    st.caption("The full 21-question checklist, run by Claude on the top 15. Sorted by rating, then score.  Filters don't apply here.")
     q = pd.read_csv(D / "value_queue.csv", keep_default_na=False)
     y = d[d.symbol.isin(q.symbol)].copy()
     y["o"] = y.value_rating.map({k: i for i, k in enumerate(ORDER)}).fillna(9)
@@ -166,10 +167,12 @@ with t6:
     st.markdown("""
 **1. Screen.** $2B+ market cap, $5M+ traded daily, 3+ years of filings, profitable, share count growing 5% a year or less (10% for REITs), positive free cash flow (or heavy investment while earning 10%+ on capital), and 50% or less yearly growth needed.
 
-**2. Score.** Each part is a percentile against all ranked stocks.
+**2. Put strong growers first.** A 15%+ return on capital or 50%+ gross margin (15%+ return on equity for financials), sales growing 8%+ a year, not cyclical, and at least 6 checklist questions answered. These rank ahead of everything else, and the best 15 get the full checklist.
+
+**3. Score.**
 | Weight | Part | What it asks |
 |---|---|---|
-| 50% | Growth gap | Is estimated growth above the growth needed for 2.1x? |
+| 50% | Odds of 2.1x | How often did similar companies grow as fast as this one needs? |
 | 35% | Checklist data | 11 of your 21 questions, mostly compared with the industry |
 | 15% | Price | Cheap vs. its industry and vs. all stocks? |
 

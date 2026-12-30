@@ -23,11 +23,14 @@ Robinhood public feed (list, sector, industry, market cap, P/E, volume) and SEC 
 | Share growth | 5% a year or less, basic shares (10% for REITs) |
 | Free cash flow | Positive, or negative only from heavy investment while earning 10%+ on capital, flagged (not applied to banks, lenders, brokers, insurers, REITs) |
 | Growth needed | 50% a year or less |
-| Year-5 P/E | Lowest of today's, the industry's middle, and 35 |
+| Year-5 P/E | See Core score |
 
-## Core score
-- Each part is a percentile against all ranked stocks (fixed in v1.6; before that the growth gap decided 98% of the order).
-- **50% growth gap:** estimated growth minus growth it needs. Estimate = 50% 3-year sales growth, 30% recent sales growth, 20% 3-year profit growth, with anything above 8% counted at half because fast growth rarely lasts. This is an assumption, not tested.
+## Core score (v1.7)
+- **Candidates first:** strong business (15%+ return on capital or 50%+ gross margin; 15%+ return on equity for financials), sales growing 8%+, not cyclical, 6+ checklist answers. The best 15 go to `/value`.
+- **50% odds of 2.1x:** how often similar companies grew as fast as the stock needs. Measured on 19,018 company-years, 2012-2020 (`reports/growth_study.md`). Past growth of 30-50% became about 16% for strong businesses, 8% for others, 5% for cyclical ones. 60% odds = full marks.
+- **Why it changed:** v1.6 left Toast out (first profits treated as a one-time spike, P/E 238 vs. a real 36) and ranked NU #206 (P/E assumed to fall to a normal bank's 10.6). The same trim hit 51 of 193 companies growing 20%+.
+- **Year-5 P/E:** the industry's middle, or more for strong companies still growing fast (cap 35; 18 for financials), never above today's.
+- **Limits:** the odds use sales growth as a stand-in for profit growth, and don't count the 25% of companies that stopped reporting. Banks weren't separately tested.
 - **35% checklist data:** questions 1, 2, 7, 8, 11-15 in full; 6, 20 in part (3 needs overseas sales, which the SEC's bulk file lacks). Mostly compared within industry. Question 1 uses the 8% bar.
 - **15% price:** half vs. its industry, half vs. all stocks. Banks and insurers use P/TBV, REITs use approximate FFO.
 - **Cyclical companies** (sales fell 15%+ in one of the last 8 years, commodity producers, or sales up 60%+ with margins far above usual): growth counts only from the previous peak, capped at 20% a year, and half of any above-usual margin fades. Added after Micron, Sandisk and three gold miners filled the first top 16.
