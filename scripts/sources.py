@@ -167,14 +167,14 @@ def fill_gaps(have, since):
             if form not in ("10-K", "10-Q", "20-F", "40-F") or q["filingDate"][j] < since or accn in got:
                 continue
             st["found"] += 1
-            facts = cache.get(accn)
+            facts, x = cache.get(accn), None
             if facts is None:
                 base = f"https://www.sec.gov/Archives/edgar/data/{cik}/{accn.replace('-', '')}/"
                 x = sec_get(base + q["primaryDocument"][j].rsplit(".", 1)[0] + "_htm.xml", 2)
                 if x is None:
                     ix = sec_get(base + "index.json", 2)
                     names = [y["name"] for y in ix.json()["directory"]["item"]] if ix else []
-                    pick = [n for n in names if n.endswith("_htm.xml")]
+                    pick = [n for n in names if n.endswith("_htm.xml")] or [n for n in names if n.endswith(".xml") and n != "FilingSummary.xml" and not re.search(r"_(cal|def|lab|pre)\.xml$|^R\d+\.xml$", n)]
                     x = sec_get(base + pick[0], 2) if pick else None
                 try:
                     facts = F.instance(x.content, cik, form, q["filingDate"][j], accn) if x else {}
@@ -187,5 +187,6 @@ def fill_gaps(have, since):
                 st["filled"] += 1
             else:
                 st["unread"].append(cik)
+                st.setdefault("reasons", []).append("no data file" if x is None else "no usable numbers")
     cache_file.write_text(json.dumps(keep, separators=(",", ":")))
     return extra, st

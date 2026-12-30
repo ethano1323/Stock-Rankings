@@ -69,6 +69,9 @@ def screen(d):
     reg, reit = d.kind == "Regular", d.kind == "REIT"
     ind = d.industry.fillna("").str.lower()
     d["cyclical"] = ~reit & (d.sales_drop.notna() | ind.map(lambda x: any(w in x for w in C.CYCLICAL)))
+    now, usual = d.net_income / d.revenue.where(d.revenue > 0), d.usual_margin.clip(lower=0)
+    d["boom_year"] = ~reit & (d.revenue_recent_growth > C.BOOM_SALES) & (now > usual + C.BOOM_MARGIN) & (now > 1.5 * usual)      # Sandisk 2026: too new to show a past drop
+    d["cyclical"] = d.cyclical | d.boom_year
     # Profit used for the P/E. One-time gains, profit spikes and boom-year margins are trimmed so they can't make a stock look cheap.
     used = d.net_income.where(~(reg & (d.ebit > 0) & (d.net_income > d.ebit)), d.ebit)
     d["gain_trimmed"] = used < d.net_income
@@ -101,14 +104,14 @@ def screen(d):
     med = med["median"].where(med["size"] >= 5)
     d["industry_pe"] = d.industry.map(med)
     d["exit_pe"] = pd.concat([d.pe, d.industry_pe], axis=1).min(axis=1).clip(upper=C.EXIT_PE_CAP).where(d.pe.notna())   # a higher P/E is never assumed
-    d["needed_growth"] = needed_growth(d.pe, d.exit_pe, d.share_growth_used, d.dividend_yield.fillna(0) / 100)
+    d["needed_growth"] = needed_growth(d.pe, d.exit_pe, d.share_growth_used, (d.dividend_yield.fillna(0) / 100).clip(upper=C.MAX_DIVIDEND_CREDIT))
     old = d.age > np.where(d.foreign, C.MAX_REPORT_AGE_FOREIGN, C.MAX_REPORT_AGE_US)
     unprof = ~((d.net_income > 0) & (d.net_income_3y_avg > 0)) & ~charge & ~((d.kind == "REIT") & (d.net_income + d.da.fillna(0) > 0))
     d["heavy"] = C.HEAVY_INVESTORS & reg & (d.fcf <= 0) & (d.ocf > 0) & (d.roic >= C.HEAVY_MIN_ROIC)
     rules = [("No market cap on Robinhood", d.market_cap.isna()), ("Second share class", d.duplicate),
              ("Under $2B market cap", d.market_cap < C.MIN_MARKET_CAP), ("Too thinly traded", ~(d.dollar_volume >= C.MIN_DOLLAR_VOLUME)),
              ("No SEC financials", d.years.isna() | (d.years == 0) | d.net_income.isna()), ("Latest report too old", old),
-             ("Under 3 years of filings", d.years < C.MIN_FISCAL_YEARS), ("SPECULATIVE", unprof),
+             ("Under 3 years of filings", d.years < C.MIN_FISCAL_YEARS), ("High-inflation currency", d.currency.isin(C.HIGH_INFLATION)), ("SPECULATIVE", unprof),
              ("Diluting too fast", d.share_growth > np.where(d.kind == "REIT", C.MAX_SHARE_GROWTH_REIT, C.MAX_SHARE_GROWTH)),
              ("Negative free cash flow", reg & (d.sector != "Finance") & ~(d.fcf > 0) & ~d.heavy),
              ("No usable P/E", d.pe.isna()), (TOO_MUCH, d.needed_growth > C.MAX_NEEDED_GROWTH)]
@@ -139,7 +142,7 @@ def report(allrows, d, failed, backup):
     g = d.attrs.get("gaps") or {}
     if g:
         names = big[big.cik.isin(g["unread"])].sort_values("market_cap", ascending=False).symbol.head(15)
-        L += [f"Filings missing from the SEC's bulk file: {g['found']:,}. Read directly: {g['filled']:,}. Couldn't be read: {len(g['unread'])}" + (f" ({', '.join(names)})" if len(names) else "") + f". Companies not checked: {g['unchecked']}.", ""]
+        L += [f"Filings missing from the SEC's bulk file: {g['found']:,}. Read directly: {g['filled']:,}. Couldn't be read: {len(g['unread'])}" + (f" [{', '.join(sorted(set(g.get('reasons', []))))}]" if g.get('reasons') else "") + (f" ({', '.join(names)})" if len(names) else "") + f". Companies not checked: {g['unchecked']}.", ""]
     if backup:
         L += ["**Robinhood's list didn't load, so this used the saved backup.**", ""]
     L += ["## 1. What Robinhood lists", ""]

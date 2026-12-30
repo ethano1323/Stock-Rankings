@@ -18,6 +18,9 @@ UNKNOWN_SHARE_GROWTH = 0.02          # used when a company doesn't report share 
 CYCLE_DROP = 0.15                    # sales fell this much in one of the last 8 years = cyclical
 CYCLE_GROWTH_CAP = 0.20              # yearly sales growth credited to a cyclical company, before fading
 CYCLICAL = ["precious metals", "steel", "aluminum", "metals/minerals", "oil & gas", "integrated oil", "coal", "oil refining", "marine shipping", "contract drilling", "chemicals: agricultural", "forest products", "agricultural commodities"]
+BOOM_SALES, BOOM_MARGIN = 0.60, 0.15 # sales up this much AND profit margin this far above usual (and 1.5x it) = treated as cyclical
+MAX_DIVIDEND_CREDIT = 0.06           # a dividend above this isn't assumed to last
+HIGH_INFLATION = {"TRY", "ARS", "EGP", "NGN", "VES", "LBP", "IRR"}      # growth in these currencies is mostly inflation, so it can't be ranked
 HIGH_DEBT = 4                        # flag when debt minus cash is above this many years of operating profit
 PREDECESSOR = {2115436: 34088}       # company re-registered under a new SEC number: new -> old (Exxon Mobil, July 2026)
 INDUSTRY_BAR = 0.08                  # checklist question 1

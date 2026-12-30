@@ -108,7 +108,7 @@ def checklist(d, P):
     q["Q15"] = average(line(R, 0, .25), P.pct(d_roic)).where(R.notna() & ~money)
     q["Q20"] = P.pct((ratio(e0, r0) - P.median(ratio(e0, r0))) - (ratio(e3, r3) - P.median(ratio(e3, r3))))
     n = q.notna().sum(axis=1)
-    return q, (q.sum(axis=1) + 50 * 2) / (n + 2), n                          # few answers pull the score toward 50
+    return q, (q.sum(axis=1) + 50 * 4) / (n + 4), n                          # few answers pull the score toward 50
 
 
 QTEXT = {"Q1": "industry growth", "Q2": "gaining on rivals", "Q6": "continuous improvement", "Q7": "R&D commitment", "Q8": "R&D pays off", "Q11": "economic value", "Q12": "growth makes cash",
@@ -177,7 +177,7 @@ def rank(d):
     big["cash_years"] = (cash / burn.where(burn > 0)).clip(upper=99).where(burn > 0, 99.0).where(burn.notna())
     big["sales_growth_needed"], big["sales_growth_est"], big["margin_change"] = need, sg, dm
     S = C.SPEC_WEIGHTS
-    big["spec_score"] = (S["growth"] * line(sg - need, -.4, .1) + S["margin"] * line(dm, -.1, .3).fillna(25) + S["cash"] * line(big.cash_years, 0, 4).fillna(0)
+    big["spec_score"] = (S["growth"] * line(sg - need, -.4, .1) + S["margin"] * line(dm, -.1, .3).fillna(25) + S["cash"] * line(big.cash_years, 0, 4).fillna(0).where(~big.high_debt, 0)
                          + S["dilution"] * line(big.share_growth, .15, 0).fillna(25)).where(sp & (sg - need).notna())
 
     new = [c for c in big if c not in d]
