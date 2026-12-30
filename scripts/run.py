@@ -68,6 +68,9 @@ def main():
     path = S.sec_facts(os.environ.get("FACTS_ZIP", "/tmp/companyfacts.zip"))
     if path is None:
         S.stop("The SEC bulk file didn't download. Run it again in an hour.")
+    if os.environ.get("GITHUB_REF_NAME", "").startswith("test-"):
+        import calibrate
+        calibrate.main(path)
     print("4/5 Reading financials", flush=True)
     d = DC.screen(DC.build(u, f, tick, path))
     txt, good = DC.report(rows, d, failed, backup)
