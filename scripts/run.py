@@ -1,0 +1,99 @@
+"""The whole process: download, check, screen, rank, save. Used by the schedule and the Run now button."""
+import json, os, sys
+from datetime import date, datetime
+from pathlib import Path
+from zoneinfo import ZoneInfo
+import numpy as np, pandas as pd, requests
+sys.path.insert(0, str(Path(__file__).parent))
+import config as C, sources as S, data_check as DC, rank as R
+
+CT = ZoneInfo("America/Chicago")
+OUT = ["rank", "spec_rank", "symbol", "name", "status", "score", "spec_score", "est_multiple", "needed_growth", "expected_growth", "growth_shown", "gap", "gap_score", "checklist", "yes", "answered", "price_score",
+       "pe", "exit_pe", "industry_pe", "market_cap", "price", "shares_outstanding", "dividend_yield", "share_growth", "revenue", "net_income", "fcf", "roic", "revenue_growth_3y", "sector", "industry", "kind", "type", "market", "foreign",
+       "trends", "alerts", "why", "data_through", "sales_growth_needed", "sales_growth_est", "margin_change", "cash_years", "old_rank"] + list(R.QTEXT)
+
+
+def queue(d, checks, today):
+    """Which of the top 15 need a fresh /value run, and why."""
+    top = d[d["rank"] <= C.VALUE_CHECKS].sort_values("rank")
+    old = {r.symbol: r for r in checks.itertuples()} if len(checks) else {}
+    rows = []
+    for r in top.itertuples():
+        c = old.get(r.symbol)
+        need = "new to the top 15" if c is None else "new earnings" if str(c.data_through) != str(r.data_through) else \
+            f"over {C.RECHECK_DAYS} days old" if (today - date.fromisoformat(str(c.date))).days > C.RECHECK_DAYS else ""
+        rows.append(dict(rank=int(r.rank), symbol=r.symbol, name=r.name, data_through=r.data_through, needs_check="yes" if need else "no", reason=need))
+    return pd.DataFrame(rows)
+
+
+def discord(new, d):
+    hook = os.environ.get("DISCORD_WEBHOOK")
+    if not hook or not new:
+        return
+    x = d[d.symbol.isin(new)].sort_values("rank")
+    msg = "**New in the top 20**\n" + "\n".join(f"{int(r['rank'])}. **{r.symbol}** {r['name']}: {r.why}" for _, r in x.iterrows())
+    try:
+        requests.post(hook, json={"content": msg[:1900]}, timeout=20)
+    except requests.RequestException as e:
+        print(f"::warning::Discord alert failed: {type(e).__name__}")
+
+
+def main():
+    now = datetime.now(CT)
+    last = S.DATA / "last_run.json"
+    if os.environ.get("EVENT") == "schedule" and last.exists() and json.loads(last.read_text())["date"] == str(now.date()):
+        print("Already ran today; this was the backup start.")
+        return
+    S.DATA.mkdir(exist_ok=True); (S.DATA / "history").mkdir(exist_ok=True); Path("reports").mkdir(exist_ok=True)
+    print("1/5 Robinhood stock list", flush=True)
+    keep, backup = S.DATA / "robinhood_list.csv", False
+    rows = S.robinhood_list()
+    if rows is None or len(rows) < C.MIN_UNIVERSE:
+        if not keep.exists():
+            S.stop("Robinhood's stock list didn't load. Run it again in an hour; if it repeats, send Claude this step.")
+        rows, backup = pd.read_csv(keep, keep_default_na=False, na_values=[""]), True
+    else:
+        rows.to_csv(keep, index=False)
+    u = rows[rows.tradable & rows.type.isin(C.STOCK_TYPES) & ~rows.is_spac & rows.symbol.notna()]
+    print(f"   {len(rows):,} listed, {len(u):,} tradable stocks\n2/5 Sector, market cap and volume", flush=True)
+    f, failed = S.robinhood_fundamentals(u.symbol.tolist())
+    if f is None:
+        S.stop("Robinhood's market caps didn't load. Send Claude this step.")
+    print("3/5 SEC filings (large download)", flush=True)
+    tick = S.sec_tickers()
+    if tick is None:
+        S.stop("The SEC refused the ticker list. Send Claude this step.")
+    path = S.sec_facts(os.environ.get("FACTS_ZIP", "/tmp/companyfacts.zip"))
+    if path is None:
+        S.stop("The SEC bulk file didn't download. Run it again in an hour.")
+    print("4/5 Reading financials", flush=True)
+    d = DC.screen(DC.build(u, f, tick, path))
+    txt, good = DC.report(rows, d, failed, backup)
+    Path("reports/data_check.md").write_text(txt)
+    print("5/5 Ranking", flush=True)
+    d = R.rank(d)
+    n = int(d["rank"].notna().sum())
+    if n == 0:
+        S.stop("no stock could be ranked, so the last ranking was kept. Send Claude reports/data_check.md.")
+    old = sorted(p for p in (S.DATA / "history").glob("*.csv") if p.stem < str(now.date()))
+    prev = pd.read_csv(old[-1], keep_default_na=False, na_values=[""]) if old else None
+    d["old_rank"] = d.symbol.map(prev[prev.list == "core"].set_index("symbol")["rank"]) if prev is not None else np.nan
+    d = d.sort_values(["rank", "spec_rank", "market_cap"], ascending=[True, True, False], na_position="last")
+    d.reindex(columns=OUT).to_csv(S.DATA / "rankings.csv", index=False, float_format="%.6g")
+    h = pd.concat([d[d["rank"] <= 100].assign(list="core"), d[d.spec_rank <= 50].assign(list="spec", rank=lambda x: x.spec_rank, score=lambda x: x.spec_score)])
+    h["spy"] = S.spy_price()
+    h[["list", "rank", "symbol", "score", "price", "market_cap", "shares_outstanding", "spy"]].to_csv(S.DATA / "history" / f"{now.date()}.csv", index=False, float_format="%.8g")
+    vc = S.DATA / "value_checks.csv"
+    if not vc.exists():
+        vc.write_text("symbol,date,data_through,rating,yes_count,summary\n")
+    queue(d, pd.read_csv(vc, keep_default_na=False), now.date()).to_csv(S.DATA / "value_queue.csv", index=False)
+    if prev is not None:
+        was = set(prev[(prev.list == "core") & (prev["rank"] <= 20)].symbol)
+        discord([s for s in d[d["rank"] <= 20].symbol if s not in was], d)
+    last.write_text(json.dumps(dict(date=str(now.date()), time=now.strftime("%a %b %-d, %-I:%M %p Central"), data_ok=bool(good), ranked=n, speculative=int(d.spec_rank.notna().sum()), checked=len(u), backup=backup)))
+    print(txt)
+    print(d[d["rank"] <= 20][["rank", "symbol", "score", "why"]].to_string(index=False))
+
+
+if __name__ == "__main__":
+    main()

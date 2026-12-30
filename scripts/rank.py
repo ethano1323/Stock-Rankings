@@ -1,0 +1,187 @@
+"""Scores the stocks that pass the screen: main list and Speculative list."""
+import numpy as np, pandas as pd
+import config as C
+
+
+def line(x, zero, full):
+    """0 at `zero`, 100 at `full`, straight line between."""
+    return ((x - zero) / (full - zero) * 100).clip(0, 100)
+
+
+def fade(g):
+    """Fast growth rarely lasts: growth above 8% counts half over the next 5 years."""
+    return g.where(g <= C.INDUSTRY_BAR, C.INDUSTRY_BAR + 0.5 * (g - C.INDUSTRY_BAR))
+
+
+def col(d, n):
+    return pd.to_numeric(d[n], errors="coerce") if n in d else pd.Series(np.nan, index=d.index)
+
+
+def back(d, f):
+    """(newest full year, oldest of the last 4 full years with a value)"""
+    old = col(d, f + "_y3").fillna(col(d, f + "_y2"))
+    return col(d, f + "_y0"), old
+
+
+def ratio(a, b):
+    return (a / b.where(b > 0)).replace([np.inf, -np.inf], np.nan)
+
+
+class Peers:
+    """Compares each stock with its industry (8+ companies), else its sector, else everyone."""
+    def __init__(self, d):
+        self.d = d
+
+    def pct(self, x):
+        out = x.rank(pct=True) * 100
+        for g in ("sector", "industry"):
+            k = self.d[g]
+            n = x.notna().groupby(k).transform("sum")
+            out = (x.groupby(k).rank(pct=True) * 100).where(n >= 8, out)
+        return out.where(x.notna())
+
+    def median(self, x):
+        out = pd.Series(x.median(), index=x.index)
+        for g in ("sector", "industry"):
+            k = self.d[g]
+            n = x.notna().groupby(k).transform("sum")
+            out = x.groupby(k).transform("median").where(n >= 8, out)
+        return out
+
+
+def average(*xs):
+    return pd.concat(xs, axis=1).mean(axis=1)
+
+
+def growth_shown(d):
+    e0, e3 = back(d, "ebit")
+    n0, n3 = back(d, "net_income")
+    e0, e3 = e0.fillna(n0), e3.fillna(n3)
+    prof = ((e0 / e3) ** (1 / 3) - 1).where((e0 > 0) & (e3 > 0))
+    parts = [(col(d, "revenue_growth_3y"), .5), (col(d, "revenue_recent_growth"), .3), (prof, .2)]
+    top = sum(p.clip(-.2, .6).fillna(0) * w for p, w in parts)
+    wt = sum(p.notna() * w for p, w in parts)
+    return (top / wt).where(wt >= .5)
+
+
+def checklist(d, P):
+    """Scores 0-100 for the checklist questions that numbers can answer."""
+    rev, gp, eb, ni, fcf = (col(d, x) for x in ("revenue", "gross_profit", "ebit", "net_income", "fcf"))
+    r0, r3 = back(d, "revenue"); g0, g3 = back(d, "gross_profit")
+    c0, c3 = back(d, "cost"); g0, g3 = g0.fillna(r0 - c0), g3.fillna(r3 - c3)
+    e0, e3 = back(d, "ebit"); o0, o3 = back(d, "ocf"); x0, x3 = back(d, "capex"); q0, q3 = back(d, "equity")
+    b0, b3 = back(d, "debt"); h0, h3 = back(d, "cash"); s0, s3 = back(d, "rnd")
+    gm, em = ratio(gp, rev), ratio(eb, rev)
+    d_gm, d_em = ratio(g0, r0) - ratio(g3, r3), ratio(e0, r0) - ratio(e3, r3)
+    f0, f3 = o0 - x0.fillna(0), o3 - x3.fillna(0)
+    d_fm = ratio(f0, r0) - ratio(f3, r3)
+    roic = lambda e, q, b, h: ratio(e * .79, q + b.fillna(0) - h.fillna(0)).clip(-1, 1)
+    d_roic = roic(e0, q0, b0, h0) - roic(e3, q3, b3, h3)
+    R = col(d, "roic").clip(-1, 1)
+    money = d.kind.isin(["Bank", "Insurer"])
+    d_roe = ratio(col(d, "net_income_y0"), q0) - ratio(back(d, "net_income")[1], q3)
+    q = pd.DataFrame(index=d.index)
+    q["Q1"] = line(P.median(col(d, "revenue_growth_3y")), 0, 2 * C.INDUSTRY_BAR)
+    q["Q2"] = average(P.pct(col(d, "revenue_growth_3y")), P.pct(d_gm), P.pct(d_fm.where(~money)), P.pct(d_roic.where(~money, d_roe)))
+    rnd = ratio(col(d, "rnd"), rev)
+    common = P.median(rnd.notna().astype(float)) >= .5                       # do most rivals report R&D?
+    grow = ((s0 / s3.where(s3 > 0)) ** (1 / 3) - 1)
+    q["Q6"] = P.pct(grow).where(common)
+    q["Q7"] = P.pct(rnd).fillna(0).where(common)
+    q["Q8"] = (50.0 * (r0 > r3) + 50.0 * (d_gm > 0)).where((s0 > s3) & d_gm.notna())
+    q["Q11"] = average(P.pct(ratio(ni, col(d, "equity"))), P.pct(ratio(ni, col(d, "assets"))), P.pct(gm), P.pct(em), P.pct(ratio(fcf, rev).where(~money)), P.pct(R.where(~money)))
+    q["Q12"] = average(line(ratio(fcf, ni), 0, 1), (100.0 * ((r0 > r3) & (f0 > f3))).where(r3.notna() & f3.notna())).where(~money)
+    yrs = pd.concat([ratio(col(d, f"gross_profit_y{i}").fillna(col(d, f"revenue_y{i}") - col(d, f"cost_y{i}")), col(d, f"revenue_y{i}")) for i in range(5)], axis=1)
+    alt = pd.concat([ratio(col(d, f"ebit_y{i}"), col(d, f"revenue_y{i}")) for i in range(5)], axis=1)
+    wob = yrs.std(axis=1).where(yrs.notna().sum(axis=1) >= 3).fillna(alt.std(axis=1).where(alt.notna().sum(axis=1) >= 3))
+    q["Q13"] = average(line(wob, .08, 0), P.pct(d_em)).where(wob.notna())
+    q["Q14"] = average(line(col(d, "share_growth"), .05, -.02), line(ratio(col(d, "sbc"), rev), .15, 0)).where(col(d, "share_growth").notna())
+    q["Q15"] = average(line(R, 0, .25), P.pct(d_roic)).where(R.notna() & ~money)
+    q["Q20"] = P.pct((ratio(e0, r0) - P.median(ratio(e0, r0))) - (ratio(e3, r3) - P.median(ratio(e3, r3))))
+    n = q.notna().sum(axis=1)
+    return q, (q.sum(axis=1) + 50 * 2) / (n + 2), n                          # few answers pull the score toward 50
+
+
+QTEXT = {"Q1": "industry growth", "Q2": "gaining on rivals", "Q6": "continuous improvement", "Q7": "R&D commitment", "Q8": "R&D pays off", "Q11": "economic value", "Q12": "growth makes cash",
+         "Q13": "durable margins", "Q14": "low dilution", "Q15": "capital allocation", "Q20": "widening advantage"}
+
+
+def why(r):
+    up = [QTEXT[k] for k in sorted((k for k in QTEXT if pd.notna(r[k]) and r[k] >= 65), key=lambda k: -r[k])[:2]]
+    dn = [QTEXT[k] for k in sorted((k for k in QTEXT if pd.notna(r[k]) and r[k] <= 35), key=lambda k: r[k])[:1]]
+    s = f"Needs {r.needed_growth:.0%}/yr, estimated {r.expected_growth:.0%}/yr"
+    return s + (f". Strong: {', '.join(up)}" if up else "") + (f". Weak: {dn[0]}" if dn else "")
+
+
+def tags(d):
+    txt = (" " + d.about.fillna("").astype(str) + " " + d.industry.fillna("").astype(str) + " ").str.lower()
+    out = pd.Series("", index=d.index)
+    for t, words in C.TRENDS.items():
+        hit = txt.map(lambda s: any(w in s for w in words))
+        out = out.where(~hit, out + t + "|")
+    return out.str.strip("|")
+
+
+def rank(d):
+    d = d.copy()
+    d["trends"] = tags(d)
+    d["price"] = d.market_cap / d.shares_outstanding
+    big = d[(d.market_cap >= C.MIN_MARKET_CAP) & ~d.duplicate & d.net_income.notna()].copy()     # the peer group
+    P = Peers(big)
+    q, big["checklist"], big["answered"] = checklist(big, P)
+    big = big.join(q)
+    big["yes"] = (q >= 60).sum(axis=1)
+    shown = growth_shown(big)
+    big["growth_shown"], big["expected_growth"] = shown, fade(shown)
+    big["gap"] = big.expected_growth - big.needed_growth
+    big["est_multiple"] = C.GOAL_MULTIPLE * ((1 + big.expected_growth) / (1 + big.needed_growth)) ** C.GOAL_YEARS
+    usd = big.currency == "USD"
+    # Price: half vs. industry, half vs. every stock, so a pricey stock in a pricey industry still loses points
+    tb = big.equity - big.goodwill.fillna(0) - big.intangibles.fillna(0) if "equity" in big else pd.Series(np.nan, index=big.index)
+    money = big.kind.isin(["Bank", "Insurer"])
+    ptbv = ratio(big.market_cap, tb).where(money & usd)
+    fy = ratio(col(big, "fcf"), big.market_cap).where((big.kind == "Regular") & usd)
+    vs_peers = average(100 - P.pct(big.pe.where(~money | ptbv.isna())), 100 - P.pct(ptbv), P.pct(fy))
+    vs_all = 100 - big.pe.rank(pct=True) * 100
+    big["price_score"] = average(vs_peers, vs_all)
+    core = (big.status == "CORE") & big.gap.notna()
+    big["gap_score"] = (big.gap.where(core).clip(-.4, .2).rank(pct=True) * 100)
+    W = C.WEIGHTS
+    big["score"] = (W["gap"] * big.gap_score + W["checklist"] * big.checklist + W["price"] * big.price_score.fillna(50)).where(core)
+
+    # Speculative: judged on sales growth, margin progress, cash and dilution, only against each other
+    sp = (big.status == "SPECULATIVE") & (big.kind == "Regular") & usd & (big.revenue >= C.SPEC_MIN_SALES)
+    nm = ratio(big.net_income, big.revenue)
+    margin = P.median(nm.where(nm > 0)).fillna(.10).clip(.05, .25)
+    exitpe = big.industry_pe.fillna(25).clip(upper=C.EXIT_PE_CAP)
+    need = (C.GOAL_MULTIPLE * (1 + big.share_growth.fillna(.05)) ** C.GOAL_YEARS * big.market_cap / (exitpe * margin) / big.revenue.where(big.revenue > 0)) ** (1 / C.GOAL_YEARS) - 1
+    parts = [(col(big, "revenue_growth_3y"), .6), (col(big, "revenue_recent_growth"), .4)]
+    wt = sum(p.notna() * w for p, w in parts)
+    sg = fade((sum(p.clip(-.3, 1).fillna(0) * w for p, w in parts) / wt).where(wt > 0))
+    e0, e3 = back(big, "ebit"); r0, r3 = back(big, "revenue")
+    e0, e3 = e0.fillna(col(big, "net_income_y0")), e3.fillna(back(big, "net_income")[1])
+    dm = ratio(e0, r0) - ratio(e3, r3)
+    cash = col(big, "cash").fillna(0) + col(big, "st_inv").fillna(0)
+    burn = -col(big, "fcf")
+    big["cash_years"] = (cash / burn.where(burn > 0)).clip(upper=99).where(burn > 0, 99.0).where(burn.notna())
+    big["sales_growth_needed"], big["sales_growth_est"], big["margin_change"] = need, sg, dm
+    S = C.SPEC_WEIGHTS
+    big["spec_score"] = (S["growth"] * line(sg - need, -.4, .1) + S["margin"] * line(dm, -.1, .3).fillna(25) + S["cash"] * line(big.cash_years, 0, 4).fillna(0)
+                         + S["dilution"] * line(big.share_growth, .15, 0).fillna(25)).where(sp & (sg - need).notna())
+
+    new = [c for c in big if c not in d]
+    d = d.join(big[new])
+    d.loc[(d.status == "CORE") & d.score.isna(), "status"] = "Not enough growth history"
+    d.loc[(d.status == "SPECULATIVE") & d.spec_score.isna(), "status"] = "Unprofitable, too little data to score"
+    d["rank"] = d.score.rank(ascending=False, method="first")
+    d["spec_rank"] = d.spec_score.rank(ascending=False, method="first")
+    d["why"] = [why(r) if r.status == "CORE" else "" for _, r in d.iterrows()]
+    topcap = d[~d.duplicate].market_cap.rank(ascending=False) <= C.TOP_N_FLAG
+    off = (d.market_cap / d.net_income / d.pe_ratio - 1).abs() > .5
+    F = [("Top 25 size", topcap.reindex(d.index, fill_value=False)), ("Foreign filer", d.foreign), ("One-time gain trimmed", d.gain_trimmed), ("Profit spike trimmed", d.spike_trimmed),
+         ("P/E mismatch", off & (d.currency == "USD") & (d.net_income > 0) & (d.pe_ratio > 0)), ("Few checklist answers", d.answered < 6)]
+    d["alerts"] = ""
+    for n, m in F:
+        d["alerts"] = d["alerts"].where(~m.fillna(False).astype(bool), d["alerts"] + n + "|")
+    d["alerts"] = d["alerts"].str.strip("|")
+    return d
