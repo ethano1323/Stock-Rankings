@@ -62,6 +62,10 @@ if __name__ == "__main__":
     with zipfile.ZipFile("f.zip", "w") as z:
         for c, js in co.items(): z.writestr(f"CIK{c:010d}.json", json.dumps(js))
     S.get_json, S.sec_facts, S.time.sleep = fake, lambda p: Path("f.zip"), lambda s: None
+    S.CONTACT = "123+me@users.noreply.github.com"
+    try: S.check_contact(); raise AssertionError("noreply address accepted")
+    except SystemExit: S.CONTACT = "me@example.com"
+    S.check_contact()
     C.MIN_UNIVERSE, S.spy_price = 5, lambda: 600.0
     RUN.main()
     r = pd.read_csv("data/rankings.csv").set_index("symbol")
