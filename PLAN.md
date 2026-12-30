@@ -26,6 +26,7 @@ Robinhood public feed (list, sector, industry, market cap, P/E, volume) and SEC 
 | Year-5 P/E | Lowest of today's, the industry's middle, and 35 |
 
 ## Core score
+- Each part is a percentile against all ranked stocks (fixed in v1.6; before that the growth gap decided 98% of the order).
 - **50% growth gap:** estimated growth minus growth it needs. Estimate = 50% 3-year sales growth, 30% recent sales growth, 20% 3-year profit growth, with anything above 8% counted at half because fast growth rarely lasts. This is an assumption, not tested.
 - **35% checklist data:** questions 1, 2, 7, 8, 11-15 in full; 6, 20 in part (3 needs overseas sales, which the SEC's bulk file lacks). Mostly compared within industry. Question 1 uses the 8% bar.
 - **15% price:** half vs. its industry, half vs. all stocks. Banks and insurers use P/TBV, REITs use approximate FFO.
@@ -49,11 +50,12 @@ Growth needed = (2.1^(1/5) - dividend yield) x (1 + share growth) x (P/E now / P
 Example: $5B company, $500M sales, 15% mature margin, year-5 P/E 25, 3% dilution = needs 45.4% sales growth a year.
 
 ## /value on the top 15
-A scheduled Claude task after each run, covering Core only. To limit usage, it reruns a stock only if it's new to the top 15, reported earnings, or its last check is over 30 days old. The site shows the rating and yes-count, and reorders the 15 by rating, then score. The ranker itself never says "Buy".
+A scheduled Claude task after each run, covering Core stocks with 6+ scorable questions. Rules version 2 (Dec 30, 2026) uses Ethan's own rating definitions, yes/no answers, and at most 6 stocks a run for depth. Version 1 rated too harshly. To limit usage, it reruns a stock only if it's new to the top 15, reported earnings, or its last check is over 30 days old. The site shows the rating and yes-count, and reorders the 15 by rating, then score. The ranker itself never says "Buy".
 
 ## Steps
 1. **Data check (built; runs every time).** First real run Dec 30, 2026: PASS, but it exposed gaps. The SEC's bulk file lacks some filings (Citigroup, TSMC, NextEra), so v1.2 reads those directly. Passes if 85%+ of $2B+ stocks have usable data and 85%+ of P/Es are within 15% of Robinhood's.
 2. Ranking, both lists (built; first real run Dec 30, 2026: 1,048 ranked, 380 speculative).
 3. Site, schedule, Run-now button, track record (built, v1.0).
-4. `/value` on the top 15: scheduled once the first real run looks right (`VALUE_TASK.md`).
-5. Later: Funds tab.
+4. `/value` on the top 15: scheduled (built Dec 30, 2026). Claude task "Stock ranker: /value on the top 15", Mondays and Fridays 9:30 AM Central, saves to `ethano1323/Stock-Rankings`.
+5. Known gap: REIT P/Es look unreliable (National Health Investors shows 4.0). Fix before trusting REIT ranks.
+6. Later: Funds tab.

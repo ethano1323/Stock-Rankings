@@ -51,7 +51,8 @@ def load(stamp):
     d = pd.read_csv(D / "rankings.csv", keep_default_na=False, na_values=[""])
     for c in ("trends", "alerts", "why", "sector", "industry", "name"):
         d[c] = d[c].fillna("")
-    v = pd.read_csv(D / "value_checks.csv", keep_default_na=False) if (D / "value_checks.csv").exists() else pd.DataFrame(columns=["symbol", "date", "rating", "yes_count", "summary"])
+    v = pd.read_csv(D / "value_checks.csv", keep_default_na=False) if (D / "value_checks.csv").exists() else pd.DataFrame(columns=["symbol", "date", "rating", "yes_count", "summary", "rules"])
+    v = v[pd.to_numeric(v["rules"], errors="coerce") >= 2] if "rules" in v else v.iloc[:0]          # ratings made under older rules are hidden
     v = v.drop_duplicates("symbol", keep="last").rename(columns={"date": "value_date", "rating": "value_rating"})
     return d.merge(v[["symbol", "value_date", "value_rating", "yes_count", "summary"]], on="symbol", how="left")
 
@@ -126,12 +127,13 @@ with t1:
         s = st.selectbox("Look closer", x.symbol, format_func=lambda k: f"{k}: {x.set_index('symbol').name[k]}")
         r = x[x.symbol == s].iloc[0]
         a, b, c, e = st.columns(4)
-        a.metric("Score", f"{r.score:.0f}"); b.metric("Growth gap (50%)", f"{r.gap_score:.0f}", f"{r.gap * 100:+.0f} pts", help="Percentile vs. ranked stocks"); c.metric("Checklist data (35%)", f"{r.checklist:.0f}"); e.metric("Price (15%)", "n/a" if pd.isna(r.price_score) else f"{r.price_score:.0f}")
+        a.metric("Score", f"{r.score:.0f}"); b.metric("Growth gap (50%)", f"{r.gap_score:.0f}", f"{r.gap * 100:+.0f} pts", help="Percentile vs. ranked stocks"); c.metric("Checklist data (35%)", f"{r.checklist_score:.0f}"); e.metric("Price (15%)", f"{r.price_pct:.0f}")
         st.write(r.why + ".")
         st.dataframe(pd.DataFrame([dict(Question=t, Score=None if pd.isna(r[k]) else round(r[k]), Result="No data" if pd.isna(r[k]) else "Yes" if r[k] >= 60 else "No") for k, t in QTEXT.items()]), hide_index=True, width="stretch")
 with t2:
-    st.caption("The full 21-question checklist, run by Claude on the top 15. Sorted by rating, then score. Filters don't apply here.")
-    y = d[d["rank"] <= 15].copy()
+    st.caption("The full 21-question checklist, run by Claude on the top 15. Sorted by rating, then score. Stocks with fewer than 6 scorable questions (mostly banks and insurers) stay in the rankings but don't take a spot here. Filters don't apply here.")
+    q = pd.read_csv(D / "value_queue.csv", keep_default_na=False)
+    y = d[d.symbol.isin(q.symbol)].copy()
     y["o"] = y.value_rating.map({k: i for i, k in enumerate(ORDER)}).fillna(9)
     table(y.sort_values(["o", "rank"]), ["symbol", "name", "value_rating", "yes_count", "rank", "score", "summary", "value_date"], "value")
     if y.value_rating.isna().all():
@@ -164,7 +166,7 @@ with t6:
     st.markdown("""
 **1. Screen.** $2B+ market cap, $5M+ traded daily, 3+ years of filings, profitable, share count growing 5% a year or less (10% for REITs), positive free cash flow (or heavy investment while earning 10%+ on capital), and 50% or less yearly growth needed.
 
-**2. Score.**
+**2. Score.** Each part is a percentile against all ranked stocks.
 | Weight | Part | What it asks |
 |---|---|---|
 | 50% | Growth gap | Is estimated growth above the growth needed for 2.1x? |

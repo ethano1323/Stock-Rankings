@@ -1,4 +1,4 @@
-# Gameplan-Ranker, v1.5
+# Gameplan-Ranker, v1.6
 
 Ranks Robinhood-tradable stocks by how plausibly each can reach **2.1x in 5 years (16.0% a year)**. Runs itself Mondays and Fridays before 9 AM Central. The scoring design is in `PLAN.md`.
 
@@ -7,15 +7,15 @@ Upgrading from any v1? Only step 2, then run it again. The workflow file and sec
 
 Already set up v0.1? Do steps 2 and 3 again (they replace the old files), then continue from 5.
 
-1. **Repo:** GitHub → New repository → name `Gameplan-Ranker` → Public → check "Add a README file" → Create.
+1. **Repo:** GitHub → New repository → name `Stock-Rankings` → Public → check "Add a README file" → Create.
 2. **Files:** unzip, then Add file → Upload files → drag in everything inside the folder → Commit.
 3. **Workflow:** Add file → Create new file → name it exactly `.github/workflows/stock-data.yml` → paste everything from `stock-data.yml` → Commit. (From v0.1: open that file, pencil icon, replace everything.)
 4. **Permission:** Settings → Actions → General → Workflow permissions → Read and write → Save.
 5. **SEC contact email, then first run:** Settings → Secrets and variables → Actions → New repository secret → name `SEC_CONTACT` → value: a real email address of yours (not a GitHub noreply one). The SEC requires one; the secret keeps it out of the public repo. Then Actions → Stock data → Run workflow. When it's green, open `reports/data_check.md` and send the page to Claude.
-6. **Token for the Run now button:** GitHub profile picture → Settings → Developer settings → Personal access tokens → Fine-grained tokens → Generate new token. Repository access: Only select repositories → `Gameplan-Ranker`. Permissions → Actions → **Read and write**. Copy it. Don't share it, including with Claude.
+6. **Token for the Run now button:** GitHub profile picture → Settings → Developer settings → Personal access tokens → Fine-grained tokens → Generate new token. Repository access: Only select repositories → `Stock-Rankings`. Permissions → Actions → **Read and write**. Copy it. Don't share it, including with Claude.
 7. **Site:** share.streamlit.io → Create app → pick the repo, branch `main`, file `app.py` → Advanced settings → Secrets, paste this with your token → Deploy:
    ```
-   REPO = "ethano1323/Gameplan-Ranker"
+   REPO = "ethano1323/Stock-Rankings"
    GH_TOKEN = "your token"
    ```
 8. **Discord alerts (optional):** repo Settings → Secrets and variables → Actions → New repository secret → `DISCORD_WEBHOOK` → your webhook link. Posts stocks new to the top 20.
