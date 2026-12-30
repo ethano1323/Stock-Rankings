@@ -1,16 +1,16 @@
 rank,symbol,name,data_through,needs_check,reason
 1,NVDA,NVIDIA,2026-10-25,yes,rating rules changed
 2,FICO,Fair Isaac,2026-09-30,yes,rating rules changed
-3,ANF,Abercrombie & Fitch,2026-10-31,yes,rating rules changed
-4,DECK,Deckers Outdoor,2026-09-30,yes,rating rules changed
-5,BZ,Kanzhun,2025-12-31,yes,new to the top 15
-6,EAT,Brinker,2026-09-23,yes,new to the top 15
-7,ATAT,Atour Lifestyle,2025-12-31,yes,rating rules changed
-8,SNDK,Sandisk Corporation,2026-10-02,yes,new to the top 15
-9,EME,Emcor,2026-09-30,yes,rating rules changed
-11,ALV,Autoliv,2026-09-30,yes,new to the top 15
-12,EXEL,Exelixis,2026-10-02,yes,rating rules changed
-13,HMY,Harmony Gold,2026-06-30,yes,rating rules changed
-14,YUMC,Yum China,2026-09-30,yes,new to the top 15
-15,MU,Micron Technology,2026-12-03,yes,new to the top 15
-16,CVSA,Covista Inc.,2026-09-30,yes,new to the top 15
+3,FUTU,Futu Holdings,2025-12-31,yes,rating rules changed
+5,FHI,Federated Hermes,2026-09-30,yes,rating rules changed
+6,ALV,Autoliv,2026-09-30,yes,new to the top 15
+7,ANF,Abercrombie & Fitch,2026-10-31,yes,rating rules changed
+8,DECK,Deckers Outdoor,2026-09-30,yes,rating rules changed
+10,MTCH,Match,2026-09-30,yes,new to the top 15
+11,FIX,Comfort Systems,2026-09-30,yes,new to the top 15
+12,EME,Emcor,2026-09-30,yes,rating rules changed
+13,THC,Tenet Healthcare,2026-09-30,yes,new to the top 15
+14,BZ,Kanzhun,2025-12-31,yes,new to the top 15
+15,ATAT,Atour Lifestyle,2025-12-31,yes,rating rules changed
+16,YUMC,Yum China,2026-09-30,yes,new to the top 15
+18,CVSA,Covista Inc.,2026-09-30,yes,new to the top 15

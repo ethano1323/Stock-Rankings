@@ -50,13 +50,13 @@ Filings missing from the SEC's bulk file: 196. Read directly: 186. Couldn't be r
 | Result | Stocks | Largest |
 |---|---|---|
 | Under $2B market cap | 3,386 | NYAX, TRAX, BKE, ULCC, MBIN |
-| CORE | 1,177 | AAPL, GOOGL, MSFT, NVDA, AMZN |
+| CORE | 1,186 | AAPL, GOOGL, MSFT, NVDA, AMZN |
 | Too thinly traded | 605 | IDCBY, ACGBY, BACHY, CIHKY, CSUAY |
 | SPECULATIVE | 363 | INTC, CRWD, SONY, NET, BA |
 | No SEC financials | 159 | ANT, SPCX, SKHY, TCEHY, RHHBY |
 | Diluting too fast | 143 | PANW, WELL, HDB, NEM, COF |
 | Negative free cash flow | 74 | SO, DUK, WMB, SU, SRE |
-| Needs over 50% growth a year | 64 | TSLA, AMD, PLTR, SHOP, ARM |
+| Needs over 50% growth a year | 55 | TSLA, AMD, PLTR, ARM, KLAC |
 | Second share class | 42 | GOOG, BRK.A, PBR.A, HEI.A, FOX |
 | Latest report too old | 30 | HTHIY, ATEYY, FERG, SKYD, STM |
 | Under 3 years of filings | 15 | LLYVK, CBC, FPS, MANE, GRDN |
@@ -86,23 +86,23 @@ Missing R&D usually means the company reports none.
 
 | 10th pct | 25th | Middle | 75th | 90th |
 |---|---|---|---|---|
-| 10.2% | 12.2% | 15.7% | 23.5% | 36.6% |
+| 10.2% | 12.2% | 15.7% | 23.1% | 35.7% |
 
 ## 5. CORE by sector
 
 | Sector | Stocks |
 |---|---|
 | Finance | 294 |
-| Technology Services | 97 |
+| Technology Services | 100 |
 | Electronic Technology | 96 |
 | Producer Manufacturing | 95 |
-| Health Technology | 67 |
-| Consumer Services | 60 |
+| Health Technology | 70 |
+| Consumer Services | 61 |
 | Consumer Non-Durables | 59 |
 | Retail Trade | 57 |
 | Industrial Services | 47 |
 | Transportation | 47 |
-| Commercial Services | 43 |
+| Commercial Services | 45 |
 | Non-Energy Minerals | 38 |
 | Energy Minerals | 37 |
 | Process Industries | 37 |
@@ -125,7 +125,7 @@ Missing R&D usually means the company reports none.
 | TSM | USD | 2025-12-31 | 1,771.9B | 121.4B | 54.1B | 32.0B | 22.0 | 22.049378 | CORE |
 | ORCL | USD | 2026-11-30 | 356.0B | 77.8B | 17.7B | -43.2B | 20.1 | 19.682713 | CORE |
 | PLTR | USD | 2026-09-30 | 512.8B | 7.3B | 3.7B | 4.1B | 303.3 | 146.152229 | Needs over 50% growth a year |
-| SHOP | USD | 2026-09-30 | 226.9B | 14.2B | 2.1B | 2.7B | 109.6 | 108.150317 | Needs over 50% growth a year |
+| SHOP | USD | 2026-09-30 | 226.9B | 14.2B | 2.1B | 2.7B | 109.6 | 108.150317 | CORE |
 | JPM | USD | 2026-09-30 | 818.5B | 203.2B | 66.0B | -84.2B | 12.4 | 13.055517 | CORE |
 | COST | USD | 2026-11-22 | 467.5B | 311.6B | 9.7B | 9.5B | 48.0 | 48.217887 | CORE |
 | XOM | USD | 2026-09-30 | 659.9B | 396.6B | 40.6B | 43.0B | 16.7 | 16.731913 | CORE |
@@ -135,9 +135,13 @@ Missing R&D usually means the company reports none.
 | MS | USD | 2026-09-30 | 257.0B | 80.2B | 20.5B | -58.3B | 13.1 | 13.225126 | CORE |
 | WELL | USD | 2026-09-30 | 192.0B | 13.8B | 1.7B | 3.3B | 44.4 | -453.66 | Diluting too fast |
 | NEE | USD | 2026-09-30 | 174.3B | 26.9B | 11.6B | 14.8B | 20.1 | 15.146061 | CORE |
+| NU | USD | 2025-12-31 | 62.0B | 15.8B | 2.9B | 3.5B | 16.1 | 16.127834 | CORE |
+| SOFI | USD | 2026-09-30 | 16.5B | 4.7B | 0.7B | -10.5B | 22.3 | 23.514259 | Diluting too fast |
+| MELI | USD | 2026-09-30 | 74.3B | 38.5B | 1.9B | 12.3B | 39.3 | 40.066416 | CORE |
 | PGR | USD | 2026-09-30 | 133.8B | 91.7B | 11.6B | 15.2B | 11.5 | 11.701924 | CORE |
 | IBKR | USD | 2026-09-30 | 136.0B | 7.1B | 1.2B | 12.3B | 31.2 | 31.232311 | CORE |
 | O | USD | 2026-09-30 | 56.0B | 6.2B | 1.4B | 4.1B | 14.3 | 41.202043 | Diluting too fast |
+| TOST | USD | 2026-09-30 | 19.6B | 7.2B | 0.6B | 0.6B | 38.3 | 37.12522 | CORE |
 | CROX | USD | 2026-09-30 | 6.3B | 4.1B | 0.7B | 0.8B | 9.4 | 10.525608 | CORE |
 | TM | JPY | 2026-03-31 | 322.7B | 50,685.0B | 3,848.1B | 5,472.9B | 10.3 | 10.048216 | CORE |
 
@@ -201,67 +205,69 @@ Missing R&D usually means the company reports none.
 
 Filings that couldn't be read: 0
 
+**Stocks estimated to reach 2.1x in 5 years: 12 of 1,164 ranked.**
+
 ## 8. Top 40
 
 | Rank | Ticker | Company | Score | P/E | Needs | Est. | Sales 3y | Sales recent | Shares | Checklist | Price | Industry | Flags |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| 1 | NVDA | NVIDIA | 97 | 14.8 | 15% | 34% | 101% | 99% | -1% | 8/11 | 77 | Semiconductors | Top 25 size |
-| 2 | FICO | Fair Isaac | 95 | 15.5 | 13% | 15% | 19% | 27% | -3% | 8/9 | 72 | Financial Publishing/Services |  |
-| 3 | ANF | Abercrombie & Fitch | 93 | 13.1 | 14% | 14% | 12% | 6% | -2% | 7/8 | 71 | Apparel/Footwear Retail |  |
-| 4 | DECK | Deckers Outdoor | 93 | 9.2 | 13% | 11% | 15% | 4% | -3% | 8/9 | 81 | Apparel/Footwear |  |
-| 5 | BZ | Kanzhun | 93 | 15.0 | 14% | 14% | 22% | 17% | 1% | 7/9 | 73 | Commercial Printing/Forms | Foreign filer, One-time gain trimmed, P/E from Robinhood |
-| 6 | EAT | Brinker | 93 | 18.2 | 16% | 14% | 12% | 9% | -0% | 7/8 | 77 | Restaurants |  |
-| 7 | ATAT | Atour Lifestyle | 93 | 18.3 | 17% | 31% | 62% | 41% | 3% | 6/8 | 69 | Hotels/Resorts/Cruise lines | Foreign filer, P/E from Robinhood |
-| 8 | SNDK | Sandisk Corporation | 92 | 11.5 | 17% | 14% | 49% | 378% | 0% | 9/11 | 88 | Computer Peripherals | Profit spike trimmed, Cyclical |
-| 9 | EME | Emcor | 92 | 19.4 | 12% | 16% | 15% | 23% | -3% | 8/8 | 61 | Engineering & Construction |  |
-| 10 | HG | Hamilton Insurance Group | 92 | 6.8 | 15% | 16% | 33% | 11% | -1% | 3/4 | 80 | Multi-Line Insurance | P/E from Robinhood, Few checklist answers |
-| 11 | ALV | Autoliv | 92 | 13.6 | 8% | 8% | 7% | 3% | -4% | 8/11 | 71 | Auto Parts: OEM |  |
-| 12 | EXEL | Exelixis | 91 | 20.4 | 10% | 15% | 13% | 10% | -5% | 8/10 | 69 | Pharmaceuticals: Major | Profit spike trimmed |
-| 13 | HMY | Harmony Gold | 91 | 6.8 | 12% | 14% | 30% | 39% | 0% | 6/8 | 91 | Precious Metals | Foreign filer, Cyclical |
-| 14 | YUMC | Yum China | 91 | 17.9 | 9% | 10% | 7% | 10% | -4% | 5/9 | 77 | Restaurants |  |
-| 15 | MU | Micron Technology | 91 | 9.3 | 17% | 14% | 104% | 366% | 1% | 8/11 | 93 | Semiconductors | Top 25 size, Cyclical |
-| 16 | CVSA | Covista Inc. | 91 | 17.3 | 10% | 11% | 10% | 11% | -8% | 8/8 | 64 | Other Consumer Services | P/E from Robinhood |
-| 17 | FUTU | Futu Holdings | 91 | 8.3 | 12% | 28% | 44% | 68% | -1% | 5/7 | 89 | Investment Banks/Brokers | Foreign filer |
-| 18 | CHDN | Churchill Downs | 91 | 14.1 | 13% | 11% | 17% | 3% | -2% | 6/8 | 83 | Movies/Entertainment | Cyclical, High debt |
-| 19 | SFM | Sprouts Farmers Market | 91 | 9.0 | 12% | 10% | 11% | 5% | -3% | 7/8 | 83 | Food Retail |  |
-| 20 | PODD | Insulet | 91 | 22.5 | 17% | 21% | 28% | 25% | 0% | 10/11 | 53 | Medical Specialties |  |
-| 21 | FHI | Federated Hermes | 91 | 10.4 | 9% | 9% | 8% | 13% | -4% | 6/6 | 84 | Investment Managers |  |
-| 22 | HTHT | H World | 90 | 24.2 | 12% | 13% | 22% | 11% | -0% | 7/8 | 57 | Hotels/Resorts/Cruise lines | Foreign filer |
-| 23 | IESC | IES | 90 | 12.8 | 15% | 20% | 23% | 33% | -0% | 6/8 | 69 | Engineering & Construction |  |
-| 24 | FIX | Comfort Systems | 90 | 31.2 | 20% | 24% | 30% | 53% | -1% | 8/8 | 47 | Engineering & Construction | Profit spike trimmed |
-| 25 | ONON | On Holding | 90 | 17.2 | 22% | 23% | 35% | 30% | n/a | 6/8 | 53 | Apparel/Footwear | Foreign filer, Share count unknown |
-| 26 | UHS | Universal Health Services | 90 | 7.7 | 10% | 10% | 9% | 8% | -5% | 6/8 | 91 | Hospital/Nursing Management |  |
-| 27 | IDCC | InterDigital | 90 | 28.8 | 9% | 14% | 22% | -2% | -5% | 9/10 | 47 | Packaged Software | P/E from Robinhood |
-| 28 | HRMY | Harmony Biosciences | 90 | 12.9 | 15% | 15% | 26% | 19% | -1% | 6/11 | 87 | Pharmaceuticals: Major |  |
-| 29 | TIMB | TIM S.A. | 90 | 11.7 | 10% | 9% | 7% | 5% | -0% | 7/8 | 81 | Wireless Telecommunications | Foreign filer |
-| 30 | KGC | Kinross Gold | 90 | 10.6 | 13% | 9% | 27% | 37% | -2% | 7/8 | 83 | Precious Metals | Foreign filer, Cyclical, P/E from Robinhood |
-| 31 | DVA | DaVita | 89 | 11.1 | 10% | 7% | 6% | 5% | -7% | 7/8 | 90 | Medical/Nursing Services | High debt |
-| 32 | CRM | Salesforce | 89 | 13.6 | 13% | 14% | 10% | 12% | -1% | 7/11 | 84 | Packaged Software | One-time gain trimmed, Profit spike trimmed |
-| 33 | PRI | Primerica | 89 | 9.9 | 9% | 9% | 7% | 8% | -5% | 3/5 | 63 | Life/Health Insurance | Few checklist answers |
-| 34 | PYPL | PayPal | 89 | 9.8 | 9% | 8% | 6% | 5% | -6% | 6/8 | 90 | Miscellaneous Commercial Services |  |
-| 35 | NWG | NatWest Group | 89 | 7.6 | 4% | 8% | 22% | 3% | -7% | 2/4 | 93 | Major Banks | Foreign filer, Cyclical, Few checklist answers |
-| 36 | THC | Tenet Healthcare | 88 | 10.4 | 10% | 6% | 4% | 5% | -6% | 6/8 | 88 | Hospital/Nursing Management | Profit spike trimmed |
-| 37 | SPNT | SiriusPoint | 88 | 6.0 | 10% | 10% | 15% | 7% | -10% | 3/4 | 83 | Property/Casualty Insurance | Few checklist answers |
-| 38 | KEP | Korea Electric Power | 88 | 8.9 | 11% | 8% | 11% | 4% | 0% | 6/9 | 91 | Electric Utilities | Foreign filer, Profit spike trimmed, High debt |
-| 39 | MTCH | Match | 88 | 13.4 | 8% | 5% | 3% | -0% | -5% | 8/11 | 81 | Internet Software/Services |  |
-| 40 | RDN | Radian | 88 | 8.3 | 8% | 6% | 0% | 86% | -6% | 4/6 | 93 | Specialty Insurance |  |
+| 1 | NVDA | NVIDIA | 96 | 14.8 | 15% | 19% | 101% | 99% | -1% | 8/11 | 77 | Semiconductors | Top 25 size |
+| 2 | FICO | Fair Isaac | 95 | 15.5 | 13% | 11% | 19% | 27% | -3% | 8/9 | 72 | Financial Publishing/Services |  |
+| 3 | FUTU | Futu Holdings | 94 | 8.3 | 12% | 17% | 44% | 68% | -1% | 6/8 | 89 | Investment Banks/Brokers | Foreign filer |
+| 4 | HG | Hamilton Insurance Group | 94 | 6.8 | 15% | 12% | 33% | 11% | -1% | 4/5 | 80 | Multi-Line Insurance | P/E from Robinhood, Few checklist answers |
+| 5 | FHI | Federated Hermes | 94 | 10.4 | 9% | 7% | 8% | 13% | -4% | 7/7 | 84 | Investment Managers |  |
+| 6 | ALV | Autoliv | 94 | 13.6 | 8% | 6% | 7% | 3% | -4% | 8/11 | 71 | Auto Parts: OEM |  |
+| 7 | ANF | Abercrombie & Fitch | 93 | 13.1 | 14% | 10% | 12% | 6% | -2% | 7/8 | 71 | Apparel/Footwear Retail |  |
+| 8 | DECK | Deckers Outdoor | 93 | 9.2 | 13% | 8% | 15% | 4% | -3% | 8/9 | 81 | Apparel/Footwear |  |
+| 9 | SPNT | SiriusPoint | 93 | 6.0 | 10% | 7% | 15% | 7% | -10% | 4/5 | 83 | Property/Casualty Insurance | Few checklist answers |
+| 10 | MTCH | Match | 93 | 13.4 | 8% | 5% | 3% | -0% | -5% | 8/11 | 81 | Internet Software/Services |  |
+| 11 | FIX | Comfort Systems | 92 | 25.2 | 15% | 17% | 30% | 53% | -1% | 8/8 | 55 | Engineering & Construction |  |
+| 12 | EME | Emcor | 92 | 19.4 | 12% | 11% | 15% | 23% | -3% | 8/8 | 61 | Engineering & Construction |  |
+| 13 | THC | Tenet Healthcare | 92 | 10.4 | 10% | 5% | 4% | 5% | -6% | 6/8 | 88 | Hospital/Nursing Management | Profit spike trimmed |
+| 14 | BZ | Kanzhun | 92 | 15.0 | 14% | 10% | 22% | 17% | 1% | 7/9 | 73 | Commercial Printing/Forms | Foreign filer, One-time gain trimmed, P/E from Robinhood |
+| 15 | ATAT | Atour Lifestyle | 92 | 18.3 | 17% | 18% | 62% | 41% | 3% | 6/8 | 69 | Hotels/Resorts/Cruise lines | Foreign filer, P/E from Robinhood |
+| 16 | YUMC | Yum China | 92 | 17.9 | 9% | 7% | 7% | 10% | -4% | 5/9 | 77 | Restaurants |  |
+| 17 | VIRT | Virtu Financial | 92 | 9.6 | 8% | 4% | 15% | 29% | -6% | 5/5 | 82 | Investment Banks/Brokers | Profit spike trimmed, Cyclical, P/E from Robinhood, Few checklist answers |
+| 18 | CVSA | Covista Inc. | 92 | 17.3 | 10% | 8% | 10% | 11% | -8% | 8/8 | 64 | Other Consumer Services | P/E from Robinhood |
+| 19 | DVA | DaVita | 91 | 11.1 | 10% | 6% | 6% | 5% | -7% | 7/8 | 90 | Medical/Nursing Services | High debt |
+| 20 | EAT | Brinker | 91 | 18.2 | 16% | 10% | 12% | 9% | -0% | 7/8 | 77 | Restaurants |  |
+| 21 | PRI | Primerica | 91 | 9.9 | 9% | 6% | 7% | 8% | -5% | 4/6 | 63 | Life/Health Insurance |  |
+| 22 | EXEL | Exelixis | 91 | 20.4 | 10% | 11% | 13% | 10% | -5% | 8/10 | 69 | Pharmaceuticals: Major | Profit spike trimmed |
+| 23 | TIMB | TIM S.A. | 91 | 11.7 | 10% | 7% | 7% | 5% | -0% | 7/8 | 81 | Wireless Telecommunications | Foreign filer |
+| 24 | SFM | Sprouts Farmers Market | 91 | 9.0 | 12% | 7% | 11% | 5% | -3% | 7/8 | 83 | Food Retail |  |
+| 25 | ONON | On Holding | 91 | 17.2 | 18% | 16% | 35% | 30% | n/a | 6/8 | 53 | Apparel/Footwear | Foreign filer, Share count unknown |
+| 26 | PODD | Insulet | 90 | 22.5 | 17% | 15% | 28% | 25% | 0% | 10/11 | 52 | Medical Specialties |  |
+| 27 | HTHT | H World | 90 | 24.2 | 12% | 9% | 22% | 11% | -0% | 7/8 | 57 | Hotels/Resorts/Cruise lines | Foreign filer |
+| 28 | PYPL | PayPal | 90 | 9.8 | 9% | 6% | 6% | 5% | -6% | 6/8 | 89 | Miscellaneous Commercial Services |  |
+| 29 | NWG | NatWest Group | 90 | 7.6 | 4% | 4% | 22% | 3% | -7% | 3/5 | 93 | Major Banks | Foreign filer, Cyclical, Few checklist answers |
+| 30 | IESC | IES | 90 | 12.8 | 15% | 15% | 23% | 33% | -0% | 6/8 | 69 | Engineering & Construction |  |
+| 31 | IDCC | InterDigital | 90 | 28.8 | 10% | 10% | 22% | -2% | -5% | 9/10 | 46 | Packaged Software | P/E from Robinhood |
+| 32 | PGR | Progressive | 89 | 11.5 | 10% | 12% | 21% | 6% | 0% | 4/5 | 47 | Multi-Line Insurance | Few checklist answers |
+| 33 | CRM | Salesforce | 89 | 13.6 | 13% | 10% | 10% | 12% | -1% | 7/11 | 84 | Packaged Software | One-time gain trimmed, Profit spike trimmed |
+| 34 | UHS | Universal Health Services | 89 | 7.7 | 10% | 6% | 9% | 8% | -5% | 6/8 | 91 | Hospital/Nursing Management |  |
+| 35 | GNTX | Gentex | 89 | 10.2 | 11% | 6% | 10% | 4% | -2% | 8/11 | 86 | Auto Parts: OEM |  |
+| 36 | CLS | Celestica | 89 | 22.9 | 13% | 14% | 20% | 67% | -2% | 7/11 | 55 | Electronic Components |  |
+| 37 | VRT | Vertiv | 89 | 33.1 | 16% | 15% | 22% | 39% | 0% | 9/11 | 45 | Electronic Production Equipment |  |
+| 38 | HRMY | Harmony Biosciences | 88 | 12.9 | 15% | 11% | 26% | 19% | -1% | 6/11 | 87 | Pharmaceuticals: Major |  |
+| 39 | META | Meta Platforms | 88 | 23.9 | 13% | 13% | 20% | 29% | -2% | 11/11 | 41 | Internet Software/Services | Top 25 size |
+| 40 | HRB | H&R Block | 87 | 8.0 | 7% | 6% | 4% | 10% | -6% | 6/8 | 90 | Other Consumer Services |  |
 
 ## 9. Speculative top 15
 
 | Rank | Ticker | Company | Score | Sales growth needed | Est. | Cash years | Shares | Industry | Flags |
 |---|---|---|---|---|---|---|---|---|---|
-| 1 | ALNY | Alnylam Pharmaceuticals | 97 | 19% | 30% | 99.0 | 2% | Pharmaceuticals: Major | One-time gain trimmed |
-| 2 | FRSH | Freshworks | 94 | 8% | 13% | 99.0 | 1% | Packaged Software | One-time gain trimmed |
-| 3 | DKNG | DraftKings | 94 | 8% | 18% | 99.0 | 4% | Movies/Entertainment |  |
-| 4 | LEGN | Legend Biotech | 93 | 11% | 47% | 7.0 | 5% | Pharmaceuticals: Major | Foreign filer |
-| 5 | TWLO | Twilio | 92 | 11% | 11% | 99.0 | -6% | Packaged Software | One-time gain trimmed |
-| 6 | SDRL | Seadrill Limited | 90 | 7% | 11% | 99.0 | -4% | Contract Drilling | Cyclical |
-| 7 | AXSM | Axsome Therapeutics | 90 | 29% | 44% | 3.8 | 7% | Biotechnology |  |
-| 8 | HIMS | Hims & Hers Health | 89 | 8% | 29% | 99.0 | 3% | Medical/Nursing Services |  |
-| 9 | TPC | Tutor Perini | 88 | 2% | 12% | 99.0 | 1% | Engineering & Construction | Cyclical |
-| 10 | FIVN | Five9 | 88 | 0% | 10% | 99.0 | 3% | Packaged Software | One-time gain trimmed |
-| 11 | LIVN | LivaNova | 86 | 11% | 10% | 99.0 | 1% | Medical Specialties | One-time gain trimmed |
-| 12 | ONC | BeOne Medicines Ltd. | 85 | 33% | 27% | 99.0 | 2% | Pharmaceuticals: Major | Foreign filer, Cyclical |
-| 13 | CPNG | Coupang | 85 | 0% | 11% | 13.2 | 1% | Internet Retail |  |
-| 14 | HUBS | HubSpot | 84 | 4% | 15% | 99.0 | 3% | Packaged Software | One-time gain trimmed |
-| 15 | KLAR | Klarna Group | 84 | 9% | 16% | 3.7 | 1% | Miscellaneous Commercial Services | Foreign filer |
+| 1 | LEGN | Legend Biotech | 92 | 11% | 19% | 7.0 | 5% | Pharmaceuticals: Major | Foreign filer |
+| 2 | FRSH | Freshworks | 91 | 9% | 9% | 99.0 | 1% | Packaged Software | One-time gain trimmed |
+| 3 | HIMS | Hims & Hers Health | 89 | 7% | 18% | 99.0 | 3% | Medical/Nursing Services |  |
+| 4 | ALNY | Alnylam Pharmaceuticals | 88 | 19% | 18% | 99.0 | 2% | Pharmaceuticals: Major | One-time gain trimmed |
+| 5 | TWLO | Twilio | 88 | 11% | 6% | 99.0 | -6% | Packaged Software | One-time gain trimmed |
+| 6 | SDRL | Seadrill Limited | 86 | 7% | 4% | 99.0 | -4% | Contract Drilling | Cyclical |
+| 7 | FIVN | Five9 | 86 | 0% | 7% | 99.0 | 3% | Packaged Software | One-time gain trimmed |
+| 8 | DKNG | DraftKings | 85 | 8% | 7% | 99.0 | 4% | Movies/Entertainment |  |
+| 9 | LIVN | LivaNova | 84 | 11% | 7% | 99.0 | 1% | Medical Specialties | One-time gain trimmed |
+| 10 | TPC | Tutor Perini | 82 | 2% | 4% | 99.0 | 1% | Engineering & Construction | Cyclical |
+| 11 | PTON | Peloton Interactive | 82 | 5% | 3% | 99.0 | 7% | Other Consumer Services | Cyclical, P/E from Robinhood |
+| 12 | CPNG | Coupang | 81 | 0% | 6% | 13.2 | 1% | Internet Retail |  |
+| 13 | HUBS | HubSpot | 81 | 4% | 11% | 99.0 | 3% | Packaged Software | One-time gain trimmed |
+| 14 | SONO | Sonos | 81 | 4% | 4% | 99.0 | -2% | Electronics/Appliances |  |
+| 15 | ILMN | Illumina | 80 | 19% | 4% | 99.0 | -0% | Biotechnology |  |
