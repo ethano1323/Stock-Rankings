@@ -48,6 +48,26 @@ near(DC.needed_growth(15, 15, 0, 0), .15997, 1e-3); near(DC.needed_growth(40, 25
 assert [DC.kind(x) for x in ("Investment Banks/Brokers", "Major Banks", "Property/Casualty Insurance", "Insurance Brokers/Services", "Real Estate Investment Trusts", None)] == ["Lender/Broker", "Bank", "Insurer", "Regular", "REIT", "Regular"]
 assert S.norm("BRK.B") == S.norm("BRK-B")
 
+# negative free cash flow: kept only if operations make cash and capital earns 10%+; REITs may issue up to 10% a year
+def row(**k): return dict(dict(url="u", symbol="S", type="stock", kind="Regular", industry="I", currency="USD", market_cap=1e10, pe_ratio=20., net_income=5e8, net_income_3y_avg=4.5e8, ebit=7e8, da=1e8, fcf=-1e8, ocf=9e8, roic=.2,
+    revenue_growth_3y=.1, revenue_recent_growth=.1, share_growth=0., dividend_yield=0., duplicate=False, sector="Tech", revenue=5e9, sales_drop=None, usual_margin=.1, debt=0., cash=0., st_inv=0., dollar_volume=1e8, years=5, age=90, foreign=False), **k)
+z = DC.screen(pd.DataFrame([row(), row(roic=.05), row(ocf=-1e8), row(kind="REIT", share_growth=.08), row(kind="REIT", share_growth=.12), row(fcf=4e8, share_growth=.08)]))
+assert z.status.tolist() == ["CORE", "Negative free cash flow", "Negative free cash flow", "CORE", "Diluting too fast", "Diluting too fast"], z.status.tolist()
+assert z.heavy.tolist() == [True, False, False, False, False, False]
+
+# cyclical boom (Micron-like): margin 50% vs. usual 10% -> profit judged at 30%
+z = DC.screen(pd.DataFrame([row(net_income=2.5e9, ebit=3e9, net_income_3y_avg=2.5e9, fcf=1e9, pe_ratio=4., sales_drop=sd) for sd in (None, .5)]))
+near(z.pe[0], 4); near(z.pe[1], 1e10 / 1.5e9); assert z.cyclical.tolist() == [False, True]
+z = DC.screen(pd.DataFrame([row(pe_ratio=10., fcf=4e8), row(pe_ratio=30., fcf=4e8), row(share_growth=-.18, fcf=4e8), row(debt=5e9, fcf=4e8)]))
+near(z.pe[0], 10); near(z.pe[1], 30); near(z.share_growth_used[2], -.05); assert z.high_debt.tolist() == [False, False, False, True]
+g = RK.growth_shown(pd.DataFrame(dict(cyclical=[True, True, True, False], revenue_growth_3y=[1.0, .47, .27, .3], growth_from_peak=[.35, -.01, None, None], revenue_growth_5y=[.3, .2, .12, .3], revenue_recent_growth=[3.6, .06, .37, 3.0])))
+for a_, b_ in zip(g, (.20, .08, .12, (.3 * .5 + .45 * .3) / .8)): near(a_, b_)
+v = company()["facts"]; xs = v["us-gaap"]["Revenues"]["units"]["USD"]; yrs = sorted({x["end"] for x in xs if x["form"] == "10-K"})
+for x in xs:
+    if x["form"] == "10-K": x["val"] = {-1: 200., -2: 150., -3: 60., -4: 100.}.get(yrs.index(x["end"]) - len(yrs), 90.)
+o = F.extract(1, v); near(o["sales_drop"], .4); near(o["growth_from_peak"], 2 ** (1 / 3) - 1, 2e-3)
+assert F.recent_filings({"dei": {"X": {"units": {"USD": [dict(accn="A", filed="2026-04-16")]}}}, "ifrs-full": {"Assets": {"units": {"USD": [dict(accn="A", filed="2026-04-16")]}}}}, "2026-01-01") == []
+
 # full run
 co = {1: company(), 2: company(ni=-1e9), 3: company(share_mult=1.12), 4: company(cash_ok=False), 5: company(tax="ifrs-full", unit="EUR"), 6: company(), 7: company(), 8: {"facts": {"us-gaap": {"Assets": {"units": {"USD": [{"val": 1}]}}}}}}
 U = [("GOOD", "stock", 1, 15e9), ("GOOD.B", "stock", 1, 15e9), ("LOSS", "stock", 2, 9e9), ("DILU", "stock", 3, 15e9), ("BURN", "stock", 4, 15e9), ("EURO", "adr", 5, 20e9), ("TINY", "stock", 6, 1e9),
@@ -93,7 +113,7 @@ if __name__ == "__main__":
     C.MIN_UNIVERSE, S.spy_price = 5, lambda: 600.0
     RUN.main()
     r = pd.read_csv("data/rankings.csv").set_index("symbol")
-    want = {"GOOD": "CORE", "GOOD.B": "Second share class", "LOSS": "SPECULATIVE", "DILU": "Diluting over 5% a year", "BURN": "Negative free cash flow", "EURO": "CORE", "TINY": "Under $2B market cap",
+    want = {"GOOD": "CORE", "GOOD.B": "Second share class", "LOSS": "SPECULATIVE", "DILU": "Diluting too fast", "BURN": "Negative free cash flow", "EURO": "CORE", "TINY": "Under $2B market cap",
             "RICH": "Needs over 50% growth a year", "NOFIL": "No SEC financials", "ODD": "No SEC financials"}
     got = r.status.to_dict(); assert got == want, {k: (got.get(k), v) for k, v in want.items() if got.get(k) != v}
     assert "Read directly: 1." in Path("reports/data_check.md").read_text() and list(json.loads(Path("data/filled.json").read_text())) == ["X-2"]
