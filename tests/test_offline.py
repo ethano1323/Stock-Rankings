@@ -68,6 +68,11 @@ for x in xs:
 o = F.extract(1, v); near(o["sales_drop"], .4); near(o["growth_from_peak"], 2 ** (1 / 3) - 1, 2e-3)
 assert F.recent_filings({"dei": {"X": {"units": {"USD": [dict(accn="A", filed="2026-04-16")]}}}, "ifrs-full": {"Assets": {"units": {"USD": [dict(accn="A", filed="2026-04-16")]}}}}, "2026-01-01") == []
 
+# Sandisk-like boom with no past drop; NVIDIA-like growth isn't one; Turkish lira isn't ranked; a 15% dividend counts as 6%
+z = DC.screen(pd.DataFrame([row(net_income=2.5e9, ebit=3e9, net_income_3y_avg=2.5e9, fcf=1e9, pe_ratio=4., revenue_recent_growth=3.8), row(net_income=3e9, ebit=4e9, net_income_3y_avg=2.5e9, fcf=2e9, pe_ratio=3.4, usual_margin=.49, revenue_recent_growth=.99),
+    row(fcf=4e8, currency="TRY"), row(fcf=4e8, dividend_yield=15.), row(fcf=4e8, dividend_yield=6.)]))
+assert z.boom_year.tolist() == [True, False, False, False, False] and z.status[2] == "High-inflation currency"; near(z.pe[0], 1e10 / 1.5e9); near(z.needed_growth[3], z.needed_growth[4])
+
 # full run
 co = {1: company(), 2: company(ni=-1e9), 3: company(share_mult=1.12), 4: company(cash_ok=False), 5: company(tax="ifrs-full", unit="EUR"), 6: company(), 7: company(), 8: {"facts": {"us-gaap": {"Assets": {"units": {"USD": [{"val": 1}]}}}}}}
 U = [("GOOD", "stock", 1, 15e9), ("GOOD.B", "stock", 1, 15e9), ("LOSS", "stock", 2, 9e9), ("DILU", "stock", 3, 15e9), ("BURN", "stock", 4, 15e9), ("EURO", "adr", 5, 20e9), ("TINY", "stock", 6, 1e9),
