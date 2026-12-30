@@ -24,6 +24,7 @@ jobs:
       - name: Rank stocks
         env:
           EVENT: ${{ github.event_name }}
+          SEC_CONTACT: ${{ secrets.SEC_CONTACT }}
           DISCORD_WEBHOOK: ${{ secrets.DISCORD_WEBHOOK }}
         run: python scripts/run.py
       - name: Save results
