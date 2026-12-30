@@ -8,14 +8,14 @@ sys.path.insert(0, str(Path(__file__).parent))
 import config as C, sources as S, data_check as DC, rank as R
 
 CT = ZoneInfo("America/Chicago")
-OUT = ["rank", "spec_rank", "symbol", "name", "status", "score", "spec_score", "est_multiple", "needed_growth", "expected_growth", "growth_shown", "gap", "gap_score", "checklist_score", "checklist", "yes", "answered", "price_score", "price_pct",
+OUT = ["rank", "spec_rank", "symbol", "name", "status", "score", "spec_score", "est_multiple", "needed_growth", "expected_growth", "growth_shown", "gap", "odds", "odds_score", "candidate", "quality", "checklist_score", "checklist", "yes", "answered", "price_score", "price_pct",
        "pe", "exit_pe", "industry_pe", "market_cap", "price", "shares_outstanding", "dividend_yield", "share_growth", "revenue", "net_income", "fcf", "roic", "revenue_growth_3y", "sector", "industry", "kind", "type", "market", "foreign",
        "trends", "alerts", "why", "data_through", "sales_growth_needed", "sales_growth_est", "margin_change", "cash_years", "old_rank"] + list(R.QTEXT)
 
 
 def queue(d, checks, today):
     """Which of the top 15 need a fresh /value run, and why."""
-    top = d[d["rank"].notna() & (d.answered >= C.MIN_ANSWERS)].sort_values("rank").head(C.VALUE_CHECKS)
+    top = d[d["rank"].notna() & d.candidate].sort_values("rank").head(C.VALUE_CHECKS)
     old = {r.symbol: r for r in checks.itertuples()} if len(checks) else {}
     rows = []
     for r in top.itertuples():
@@ -76,11 +76,11 @@ def main():
     d = R.rank(d)
     n = int(d["rank"].notna().sum())
     pc = lambda x: "n/a" if pd.isna(x) else f"{x:.0%}"
-    txt += f"\n**Stocks estimated to reach 2.1x in 5 years: {int((d.gap[d['rank'].notna()] >= 0).sum())} of {n:,} ranked.**\n"
+    txt += f"\n**Candidates (strong, growing 8%+): {int(d.candidate.sum())} of {n:,} ranked. With 40%+ odds of 2.1x: {int((d.candidate & (d.odds >= .4)).sum())}.**\n"
     top = d[d["rank"] <= 40].sort_values("rank")
-    txt += "\n".join(["", "## 8. Top 40", ""] + DC.table([[int(r["rank"]), r.symbol, r["name"], f"{r.score:.0f}", f"{r.pe:.1f}", pc(r.needed_growth), pc(r.expected_growth), pc(r.revenue_growth_3y), pc(r.revenue_recent_growth), pc(r.share_growth), f"{int(r.yes)}/{int(r.answered)}",
+    txt += "\n".join(["", "## 8. Top 40", ""] + DC.table([[int(r["rank"]), r.symbol, r["name"], f"{r.score:.0f}", f"{r.pe:.1f}", pc(r.odds), pc(r.needed_growth), pc(r.expected_growth), pc(r.revenue_growth_3y), pc(r.revenue_recent_growth), pc(r.share_growth), f"{int(r.yes)}/{int(r.answered)}",
                       "n/a" if pd.isna(r.price_score) else f"{r.price_score:.0f}", r.industry, r["alerts"].replace("|", ", ")] for _, r in top.iterrows()],
-                     ["Rank", "Ticker", "Company", "Score", "P/E", "Needs", "Est.", "Sales 3y", "Sales recent", "Shares", "Checklist", "Price", "Industry", "Flags"]))
+                     ["Rank", "Ticker", "Company", "Score", "P/E", "Odds", "Needs", "Est.", "Sales 3y", "Sales recent", "Shares", "Checklist", "Price", "Industry", "Flags"]))
     sp = d[d.spec_rank <= 15].sort_values("spec_rank")
     txt += "\n".join(["", "## 9. Speculative top 15", ""] + DC.table([[int(r.spec_rank), r.symbol, r["name"], f"{r.spec_score:.0f}", pc(r.sales_growth_needed), pc(r.sales_growth_est), f"{r.cash_years:.1f}", pc(r.share_growth), r.industry, r["alerts"].replace("|", ", ")] for _, r in sp.iterrows()],
                      ["Rank", "Ticker", "Company", "Score", "Sales growth needed", "Est.", "Cash years", "Shares", "Industry", "Flags"]))

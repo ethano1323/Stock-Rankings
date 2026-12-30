@@ -1,4 +1,5 @@
 """Scores the stocks that pass the screen: main list and Speculative list."""
+from math import erf
 import numpy as np, pandas as pd
 import config as C
 
@@ -6,6 +7,15 @@ import config as C
 def line(x, zero, full):
     """0 at `zero`, 100 at `full`, straight line between."""
     return ((x - zero) / (full - zero) * 100).clip(0, 100)
+
+
+def odds(need, g, quality, cyclical):
+    """Rough odds that growth reaches what the stock needs: how often similar companies grew that fast over the next 5 years."""
+    c, q = cyclical.fillna(False).astype(bool), quality.fillna(False).astype(bool)
+    pick = lambda a, b, o: np.where(c, np.interp(g.fillna(0), C.PAST, a), np.where(q, np.interp(g.fillna(0), C.PAST, b), np.interp(g.fillna(0), C.PAST, o)))
+    lo, mid, hi = pick(C.LOW_CYCLICAL, C.LOW_QUALITY, C.LOW_OTHER), pick(C.NEXT_CYCLICAL, C.NEXT_QUALITY, C.NEXT_OTHER), pick(C.HIGH_CYCLICAL, C.HIGH_QUALITY, C.HIGH_OTHER)
+    z = (need - mid) / (np.where(need > mid, hi - mid, mid - lo) / 0.6745)
+    return z.map(lambda x: 0.5 * (1 - erf(x / 2 ** 0.5)), na_action="ignore").where(g.notna())
 
 
 def fade(g, quality, cyclical):
@@ -122,7 +132,7 @@ QTEXT = {"Q1": "industry growth", "Q2": "gaining on rivals", "Q6": "continuous i
 def why(r):
     up = [QTEXT[k] for k in sorted((k for k in QTEXT if pd.notna(r[k]) and r[k] >= 65), key=lambda k: -r[k])[:2]]
     dn = [QTEXT[k] for k in sorted((k for k in QTEXT if pd.notna(r[k]) and r[k] <= 35), key=lambda k: r[k])[:1]]
-    s = f"Needs {r.needed_growth:.0%}/yr, estimated {r.expected_growth:.0%}/yr"
+    s = f"{r.odds:.0%} odds of 2.1x: needs {r.needed_growth:.0%}/yr, similar companies grew {r.expected_growth:.0%}/yr"
     return s + (f". Strong: {', '.join(up)}" if up else "") + (f". Weak: {dn[0]}" if dn else "")
 
 
@@ -158,12 +168,15 @@ def rank(d):
     vs_all = 100 - big.pe.rank(pct=True) * 100
     big["price_score"] = average(vs_peers, vs_all)
     core = (big.status == "CORE") & big.gap.notna()
-    big["gap_score"] = (big.gap.where(core).clip(-.4, .2).rank(pct=True) * 100)
+    big["odds"] = odds(big.needed_growth, shown, big.quality, big.cyclical)
+    big["odds_score"] = line(big.odds.where(core), 0, C.FULL_ODDS)
     W = C.WEIGHTS
-    # All three parts become percentiles first. Without this the checklist barely varied between stocks, so the growth gap decided 98% of the order.
+    # Odds count at face value (50% is far better than 25%). Checklist and price become percentiles, or they would barely vary between stocks.
     pc = lambda x: x.where(core).rank(pct=True) * 100
     big["checklist_score"], big["price_pct"] = pc(big.checklist), pc(big.price_score.fillna(50))
-    big["score"] = (W["gap"] * big.gap_score + W["checklist"] * big.checklist_score + W["price"] * big.price_pct).where(core)
+    big["score"] = (W["odds"] * big.odds_score + W["checklist"] * big.checklist_score + W["price"] * big.price_pct).where(core)
+    # Candidates: a strong business, growing past the 8% bar, with enough answers to judge. They rank first; everyone else follows.
+    big["candidate"] = core & big.quality.fillna(False).astype(bool) & (shown >= C.INDUSTRY_BAR) & (col(big, "revenue_growth_3y") >= C.INDUSTRY_BAR) & (big.answered >= C.MIN_ANSWERS)
 
     # Speculative: judged on sales growth, margin progress, cash and dilution, only against each other
     sp = (big.status == "SPECULATIVE") & (big.kind == "Regular") & (big.sector != "Finance") & usd & (big.revenue >= C.SPEC_MIN_SALES)
@@ -191,7 +204,8 @@ def rank(d):
     d = d.join(big[new])
     d.loc[(d.status == "CORE") & d.score.isna(), "status"] = "Not enough growth history"
     d.loc[(d.status == "SPECULATIVE") & d.spec_score.isna(), "status"] = "Unprofitable, too little data to score"
-    d["rank"] = d.score.rank(ascending=False, method="first")
+    d["candidate"] = d.candidate.fillna(False).astype(bool)
+    d["rank"] = (d.score + 1000 * d.candidate).rank(ascending=False, method="first")
     d["spec_rank"] = d.spec_score.rank(ascending=False, method="first")
     d["why"] = [why(r) if r.status == "CORE" else "" for _, r in d.iterrows()]
     topcap = d[~d.duplicate].market_cap.rank(ascending=False) <= C.TOP_N_FLAG

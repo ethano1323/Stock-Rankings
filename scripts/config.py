@@ -15,6 +15,11 @@ PAST = [-0.20, -0.03, 0.045, 0.11, 0.17, 0.24, 0.37, 0.62]
 NEXT_QUALITY = [0.00, 0.030, 0.049, 0.069, 0.090, 0.116, 0.161, 0.190]
 NEXT_OTHER = [0.00, 0.028, 0.041, 0.055, 0.064, 0.066, 0.080, 0.100]
 NEXT_CYCLICAL = [0.00, 0.034, 0.034, 0.045, 0.045, 0.050, 0.050, 0.055]
+# The same study's 25th and 75th percentiles, used for the odds of reaching the growth a stock needs
+LOW_QUALITY, HIGH_QUALITY = [-0.05, -0.008, 0.012, 0.030, 0.042, 0.045, 0.055, 0.075], [0.05, 0.066, 0.086, 0.111, 0.146, 0.186, 0.243, 0.335]
+LOW_OTHER, HIGH_OTHER = [-0.08, -0.020, -0.001, 0.005, 0.007, -0.004, -0.005, 0.005], [0.06, 0.087, 0.078, 0.103, 0.128, 0.136, 0.166, 0.225]
+LOW_CYCLICAL, HIGH_CYCLICAL = [-0.08, -0.020, -0.008, -0.007, -0.025, -0.016, -0.050, -0.030], [0.07, 0.100, 0.077, 0.096, 0.105, 0.130, 0.170, 0.175]
+FULL_ODDS = 0.60                     # odds of 2.1x that earn full marks
 TOP_N_FLAG = 25                      # flag the largest companies
 VALUE_CHECKS = 15                    # how many get the full /value checklist
 MAX_SHARE_GROWTH_REIT = 0.10         # REITs must pay out most profit, so they issue shares to grow
@@ -31,7 +36,7 @@ HIGH_INFLATION = {"TRY", "ARS", "EGP", "NGN", "VES", "LBP", "IRR"}      # growth
 HIGH_DEBT = 4                        # flag when debt minus cash is above this many years of operating profit
 PREDECESSOR = {2115436: 34088}       # company re-registered under a new SEC number: new -> old (Exxon Mobil, July 2026)
 INDUSTRY_BAR = 0.08                  # checklist question 1
-WEIGHTS = dict(gap=0.50, checklist=0.35, price=0.15)
+WEIGHTS = dict(odds=0.50, checklist=0.35, price=0.15)
 SPEC_WEIGHTS = dict(growth=0.40, margin=0.20, cash=0.20, dilution=0.20)
 SPEC_MIN_SALES = 50_000_000          # below this there is too little to measure
 MIN_ANSWERS = 6                      # checklist answers a stock needs before it can use one of the /value spots
