@@ -58,7 +58,16 @@ def growth_shown(d):
     n0, n3 = back(d, "net_income")
     e0, e3 = e0.fillna(n0), e3.fillna(n3)
     prof = ((e0 / e3) ** (1 / 3) - 1).where((e0 > 0) & (e3 > 0))
-    parts = [(col(d, "revenue_growth_3y"), .5), (col(d, "revenue_recent_growth"), .3), (prof, .2)]
+    g3, now = col(d, "revenue_growth_3y"), col(d, "revenue_recent_growth")
+    now = pd.concat([now, g3 + .15], axis=1).min(axis=1).where(now.notna())          # one hot year (or a purchase) adds at most 15 points
+    # Cyclical: growth since the peak before the last drop, so a rebound isn't counted as growth. Commodity firms use their slower 3- or 5-year pace.
+    peak = col(d, "growth_from_peak")
+    cyc = pd.concat([g3, peak.where(peak > 0)], axis=1).min(axis=1)
+    cyc = cyc.where(~((peak <= 0) & (g3 > C.INDUSTRY_BAR)), C.INDUSTRY_BAR).where(peak.notna(), pd.concat([g3, col(d, "revenue_growth_5y")], axis=1).min(axis=1))
+    c = d.cyclical.fillna(False).astype(bool)
+    g3 = g3.where(~c, cyc.clip(upper=C.CYCLE_GROWTH_CAP))
+    now, prof = now.where(~c), prof.where(~c)
+    parts = [(g3, .5), (now, .3), (prof, .2)]
     top = sum(p.clip(-.2, .6).fillna(0) * w for p, w in parts)
     wt = sum(p.notna() * w for p, w in parts)
     return (top / wt).where(wt >= .5)
@@ -150,11 +159,13 @@ def rank(d):
     big["score"] = (W["gap"] * big.gap_score + W["checklist"] * big.checklist + W["price"] * big.price_score.fillna(50)).where(core)
 
     # Speculative: judged on sales growth, margin progress, cash and dilution, only against each other
-    sp = (big.status == "SPECULATIVE") & big.kind.isin(["Regular", "Lender/Broker"]) & usd & (big.revenue >= C.SPEC_MIN_SALES)
+    sp = (big.status == "SPECULATIVE") & (big.kind == "Regular") & (big.sector != "Finance") & usd & (big.revenue >= C.SPEC_MIN_SALES)
     nm = ratio(big.net_income, big.revenue)
     margin = P.median(nm.where(nm > 0)).fillna(.10).clip(.05, .25)
+    net_debt = (big.debt.fillna(0) - big.cash.fillna(0) - big.st_inv.fillna(0)).clip(lower=0)      # lenders get paid before shareholders
     exitpe = big.industry_pe.fillna(25).clip(upper=C.EXIT_PE_CAP)
-    need = (C.GOAL_MULTIPLE * (1 + big.share_growth.fillna(.05)) ** C.GOAL_YEARS * big.market_cap / (exitpe * margin) / big.revenue.where(big.revenue > 0)) ** (1 / C.GOAL_YEARS) - 1
+    need = ((C.GOAL_MULTIPLE * (1 + big.share_growth.fillna(.05)) ** C.GOAL_YEARS * big.market_cap + net_debt) / (exitpe * margin) / big.revenue.where(big.revenue > 0)) ** (1 / C.GOAL_YEARS) - 1
+    need = need.clip(lower=0)
     parts = [(col(big, "revenue_growth_3y"), .6), (col(big, "revenue_recent_growth"), .4)]
     wt = sum(p.notna() * w for p, w in parts)
     sg = fade((sum(p.clip(-.3, 1).fillna(0) * w for p, w in parts) / wt).where(wt > 0))
@@ -177,9 +188,8 @@ def rank(d):
     d["spec_rank"] = d.spec_score.rank(ascending=False, method="first")
     d["why"] = [why(r) if r.status == "CORE" else "" for _, r in d.iterrows()]
     topcap = d[~d.duplicate].market_cap.rank(ascending=False) <= C.TOP_N_FLAG
-    off = (d.market_cap / d.net_income / d.pe_ratio - 1).abs() > .5
-    F = [("Top 25 size", topcap.reindex(d.index, fill_value=False)), ("Foreign filer", d.foreign), ("One-time gain trimmed", d.gain_trimmed), ("Profit spike trimmed", d.spike_trimmed), ("One-time charge smoothed", d.charge_smoothed),
-         ("P/E mismatch", off & (d.currency == "USD") & (d.net_income > 0) & (d.pe_ratio > 0)), ("Few checklist answers", d.answered < 6)]
+    F = [("Top 25 size", topcap.reindex(d.index, fill_value=False)), ("Foreign filer", d.foreign), ("One-time gain trimmed", d.gain_trimmed), ("Profit spike trimmed", d.spike_trimmed), ("One-time charge smoothed", d.charge_smoothed), ("Heavy investment", d.heavy), ("Cyclical", d.cyclical), ("High debt", d.high_debt), ("Share count unknown", d.share_growth.isna() & d.net_income.notna()),
+         ("P/E from Robinhood", d.pe_from_robinhood & (d.currency == "USD") & (d.net_income > 0) & (d.pe_ratio > 0)), ("Few checklist answers", d.answered < 6)]
     d["alerts"] = ""
     for n, m in F:
         d["alerts"] = d["alerts"].where(~m.fillna(False).astype(bool), d["alerts"] + n + "|")

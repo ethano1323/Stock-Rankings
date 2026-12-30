@@ -10,9 +10,15 @@ MAX_NEEDED_GROWTH = 0.50             # per year
 EXIT_PE_CAP = 35                     # year-5 P/E is never assumed above this
 TOP_N_FLAG = 25                      # flag the largest companies
 VALUE_CHECKS = 15                    # how many get the full /value checklist
-MAX_SHARE_GROWTH_REIT = 0.05         # REITs must pay out most profit, so they issue shares to grow. 0.10 would let more in
-HEAVY_INVESTORS = False              # True = keep profitable companies whose free cash flow is negative only because of heavy investment
+MAX_SHARE_GROWTH_REIT = 0.10         # REITs must pay out most profit, so they issue shares to grow
+HEAVY_INVESTORS = True               # keep profitable companies whose free cash flow is negative only because of heavy investment
 HEAVY_MIN_ROIC = 0.10                # ...if they earn at least this on their capital
+MAX_BUYBACK = -0.05                  # share count is never assumed to keep shrinking faster than this
+UNKNOWN_SHARE_GROWTH = 0.02          # used when a company doesn't report share counts we can read
+CYCLE_DROP = 0.15                    # sales fell this much in one of the last 8 years = cyclical
+CYCLE_GROWTH_CAP = 0.20              # yearly sales growth credited to a cyclical company, before fading
+CYCLICAL = ["precious metals", "steel", "aluminum", "metals/minerals", "oil & gas", "integrated oil", "coal", "oil refining", "marine shipping", "contract drilling", "chemicals: agricultural", "forest products", "agricultural commodities"]
+HIGH_DEBT = 4                        # flag when debt minus cash is above this many years of operating profit
 PREDECESSOR = {2115436: 34088}       # company re-registered under a new SEC number: new -> old (Exxon Mobil, July 2026)
 INDUSTRY_BAR = 0.08                  # checklist question 1
 WEIGHTS = dict(gap=0.50, checklist=0.35, price=0.15)

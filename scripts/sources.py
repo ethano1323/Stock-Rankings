@@ -164,7 +164,7 @@ def fill_gaps(have, since):
             continue
         for j, form in enumerate(q["form"]):
             accn = q["accessionNumber"][j]
-            if form not in ("10-K", "10-Q", "20-F", "40-F") or q["filingDate"][j] < since or accn in got or not q["isXBRL"][j]:
+            if form not in ("10-K", "10-Q", "20-F", "40-F") or q["filingDate"][j] < since or accn in got:
                 continue
             st["found"] += 1
             facts = cache.get(accn)

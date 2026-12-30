@@ -174,6 +174,18 @@ def extract(cik, facts):
     if first and yr["revenue"][first] > 0 and yr["revenue"][ends[-1]] > 0:
         o["revenue_growth_3y"] = (yr["revenue"][ends[-1]] / yr["revenue"][first]) ** (365.25 / days(first, ends[-1])) - 1
     ni = [yr["net_income"][k] for k in sorted(yr["net_income"])[-3:]]
+    # Cycle: did sales ever drop hard in the last 8 years, and where was the peak just before the latest drop?
+    s = [(e, yr["revenue"][e]) for e in ends if yr["revenue"][e] > 0][-8:]
+    drops = [i for i in range(1, len(s)) if s[i][1] < (1 - C.CYCLE_DROP) * s[i - 1][1]]
+    o["sales_drop"] = 1 - s[drops[-1]][1] / s[drops[-1] - 1][1] if drops else None
+    if drops and days(s[drops[-1] - 1][0], s[-1][0]) > 300:
+        pe, pv = s[drops[-1] - 1]
+        o["growth_from_peak"] = (s[-1][1] / pv) ** (365.25 / days(pe, s[-1][0])) - 1
+    if len(s) >= 2:
+        i = max(0, len(s) - 6)
+        o["revenue_growth_5y"] = (s[-1][1] / s[i][1]) ** (365.25 / days(s[i][0], s[-1][0])) - 1
+    mg = sorted(yr["net_income"][e] / yr["revenue"][e] for e in ends[-5:] if yr["revenue"][e] > 0 and e in yr["net_income"])
+    o["usual_margin"] = (mg[(len(mg) - 1) // 2] + mg[len(mg) // 2]) / 2 if len(mg) >= 3 else None
     o["net_income_3y_avg"] = sum(ni) / len(ni) if ni else None
     if o["ocf"] is not None:
         o["fcf"] = o["ocf"] - (o["capex"] or 0)
@@ -196,9 +208,12 @@ def merge(*many):
     return out
 
 
+REPORTED = {t for f in ("net_income", "revenue") for g in FLOW[f][1:] for t in g}
+
+
 def recent_filings(facts, since):
-    """Filing numbers the bulk file already includes."""
-    return sorted({x["accn"] for tax in facts.values() for body in tax.values() for xs in body["units"].values() for x in xs if x.get("filed", "") >= since and x.get("accn")})
+    """Filing numbers whose sales or profit are already in the bulk file. (TSMC's 2025 report was there with only its cover page.)"""
+    return sorted({x["accn"] for name, tax in facts.items() if name != "dei" for tag, body in tax.items() if tag in REPORTED for xs in body["units"].values() for x in xs if x.get("filed", "") >= since and x.get("accn")})
 
 
 def instance(xml, cik, form, filed, accn):

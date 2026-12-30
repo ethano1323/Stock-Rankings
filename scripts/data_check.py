@@ -15,7 +15,7 @@ def kind(ind, rh_type=""):
     s = str(ind or "").lower()
     if "real estate investment trust" in s or rh_type == "reit":
         return "REIT"
-    if "investment banks" in s or "financial conglomerates" in s or "finance/rental" in s or "savings" in s:
+    if "investment banks" in s or "financial conglomerates" in s or "finance/rental" in s or "investment managers" in s or "savings" in s:
         return "Lender/Broker"
     if "bank" in s:
         return "Bank"
@@ -44,7 +44,7 @@ def build(u, f, tick, facts_path):
         res.update({r["cik"]: r for r in ex.map(F.one, [(str(facts_path), c, since, x) for c, x in extra.items()])})
     res = [{k: v for k, v in r.items() if k != "filings"} for r in res.values()]
     fin = pd.DataFrame(res, columns=None if res else ["cik"])
-    for c in ("error", "years", "data_through", "currency", "share_growth", "revenue", "net_income", "net_income_3y_avg", "fcf", "roic", "revenue_growth_3y", "standard", "ebit", "da", "revenue_recent_growth", "ocf"):
+    for c in ("error", "years", "data_through", "currency", "share_growth", "revenue", "net_income", "net_income_3y_avg", "fcf", "roic", "revenue_growth_3y", "standard", "ebit", "da", "revenue_recent_growth", "ocf", "sales_drop", "growth_from_peak", "revenue_growth_5y", "usual_margin", "debt", "cash", "st_inv"):
         if c not in fin:
             fin[c] = np.nan
     for c in fin:
@@ -66,37 +66,51 @@ def build(u, f, tick, facts_path):
 def screen(d):
     """First reason a stock leaves, in order. 'Core' = ranked normally, 'Speculative' = own list."""
     usd = d.currency == "USD"
-    # Profit used for the P/E. One-time gains and profit spikes are trimmed so they can't make a stock look cheap.
-    reg = d.kind == "Regular"
+    reg, reit = d.kind == "Regular", d.kind == "REIT"
+    ind = d.industry.fillna("").str.lower()
+    d["cyclical"] = ~reit & (d.sales_drop.notna() | ind.map(lambda x: any(w in x for w in C.CYCLICAL)))
+    # Profit used for the P/E. One-time gains, profit spikes and boom-year margins are trimmed so they can't make a stock look cheap.
     used = d.net_income.where(~(reg & (d.ebit > 0) & (d.net_income > d.ebit)), d.ebit)
     d["gain_trimmed"] = used < d.net_income
     ceiling = d.net_income_3y_avg * (1 + d.revenue_growth_3y.fillna(0).clip(lower=0)) ** 2 * 1.25
-    spike = reg & (d.net_income_3y_avg > 0) & (used > ceiling)
+    spike = ~reit & (d.net_income_3y_avg > 0) & (used > ceiling)
     used = used.where(~spike, ceiling)
     d["spike_trimmed"] = spike
+    normal = d.revenue * (d.usual_margin.clip(lower=0) + 0.5 * (d.net_income / d.revenue.where(d.revenue > 0) - d.usual_margin.clip(lower=0)))
+    boom = d.cyclical & (d.net_income > 0) & (normal < used)          # cyclical: half of any margin above its usual level is assumed to fade
+    used = used.where(~boom, normal)
     # One bad year from write-offs (Gilead 2026): judge the P/E on the 3-year average profit while cash flow still supports it
     charge = reg & usd & (d.net_income_3y_avg > 0) & (d.net_income < 0.6 * d.net_income_3y_avg) & (d.fcf >= 0.8 * d.net_income_3y_avg) & (d.revenue_recent_growth > -0.05)
     used = used.where(~charge, d.net_income_3y_avg)
     d["charge_smoothed"] = charge
-    ffo = (d.kind == "REIT") & d.da.notna()
+    ffo = reit & d.da.notna()
     used = used.where(~ffo, d.net_income + d.da)             # REITs: profit plus depreciation, close to FFO
-    d["pe"] = (d.market_cap / used).where((used > 0) & usd)
+    mine = (d.market_cap / used).where((used > 0) & usd)
     scale = (d.net_income / used).where((used > 0) & (d.net_income > 0), 1)
-    d["pe"] = d.pe.fillna((d.pe_ratio * scale).where((d.pe_ratio > 0) & ~usd))      # foreign currency: Robinhood's P/E, same trims
+    raw, rh = (d.market_cap / d.net_income).where((d.net_income > 0) & usd), d.pe_ratio.where(d.pe_ratio > 0)
+    # When filings and Robinhood disagree by over 15%, trust Robinhood's per-share P/E: it handles owners' stakes held outside the listed shares
+    # and one-time gains. Our own trims still apply on top, unless Robinhood's P/E is already the higher one.
+    low, high = ~reit & ~charge & (rh < raw / (1 + C.PE_TOLERANCE)), ~reit & ~charge & (rh > raw * (1 + C.PE_TOLERANCE))
+    d["pe"] = mine.where(~low, rh * scale).where(~high, np.fmax(mine, rh)).fillna((rh * scale).where(~usd))
+    d["pe_from_robinhood"] = low | high
+    ev_debt = d.debt.fillna(0) - d.cash.fillna(0) - d.st_inv.fillna(0)
+    d["high_debt"] = reg & (ev_debt > C.HIGH_DEBT * d.ebit.clip(lower=0)) & d.ebit.notna() & (ev_debt > 0)
+    d["share_growth_used"] = d.share_growth.fillna(C.UNKNOWN_SHARE_GROWTH).clip(lower=C.MAX_BUYBACK)
     pe = d.pe
     med = d[(d.market_cap >= C.MIN_MARKET_CAP) & ~d.duplicate & (pe < 100)].groupby("industry").pe.agg(["median", "size"])
     med = med["median"].where(med["size"] >= 5)
     d["industry_pe"] = d.industry.map(med)
     d["exit_pe"] = pd.concat([d.pe, d.industry_pe], axis=1).min(axis=1).clip(upper=C.EXIT_PE_CAP).where(d.pe.notna())   # a higher P/E is never assumed
-    d["needed_growth"] = needed_growth(d.pe, d.exit_pe, d.share_growth.fillna(0), d.dividend_yield.fillna(0) / 100)
+    d["needed_growth"] = needed_growth(d.pe, d.exit_pe, d.share_growth_used, d.dividend_yield.fillna(0) / 100)
     old = d.age > np.where(d.foreign, C.MAX_REPORT_AGE_FOREIGN, C.MAX_REPORT_AGE_US)
     unprof = ~((d.net_income > 0) & (d.net_income_3y_avg > 0)) & ~charge & ~((d.kind == "REIT") & (d.net_income + d.da.fillna(0) > 0))
+    d["heavy"] = C.HEAVY_INVESTORS & reg & (d.fcf <= 0) & (d.ocf > 0) & (d.roic >= C.HEAVY_MIN_ROIC)
     rules = [("No market cap on Robinhood", d.market_cap.isna()), ("Second share class", d.duplicate),
              ("Under $2B market cap", d.market_cap < C.MIN_MARKET_CAP), ("Too thinly traded", ~(d.dollar_volume >= C.MIN_DOLLAR_VOLUME)),
              ("No SEC financials", d.years.isna() | (d.years == 0) | d.net_income.isna()), ("Latest report too old", old),
              ("Under 3 years of filings", d.years < C.MIN_FISCAL_YEARS), ("SPECULATIVE", unprof),
-             ("Diluting over 5% a year", d.share_growth > np.where(d.kind == "REIT", C.MAX_SHARE_GROWTH_REIT, C.MAX_SHARE_GROWTH)),
-             ("Negative free cash flow", reg & ~(d.fcf > 0) & ~(C.HEAVY_INVESTORS & (d.ocf > 0) & (d.roic >= C.HEAVY_MIN_ROIC))),
+             ("Diluting too fast", d.share_growth > np.where(d.kind == "REIT", C.MAX_SHARE_GROWTH_REIT, C.MAX_SHARE_GROWTH)),
+             ("Negative free cash flow", reg & (d.sector != "Finance") & ~(d.fcf > 0) & ~d.heavy),
              ("No usable P/E", d.pe.isna()), (TOO_MUCH, d.needed_growth > C.MAX_NEEDED_GROWTH)]
     d["status"] = np.select([pd.Series(m, index=d.index).fillna(False).to_numpy(bool) for _, m in rules], [n for n, _ in rules], "CORE")
     return d.copy()
@@ -148,7 +162,7 @@ def report(allrows, d, failed, backup):
     L += ["## 5. CORE by sector", ""] + table([[k, v] for k, v in d[d.status == "CORE"].sector.value_counts().items()], ["Sector", "Stocks"])
     L += ["## 6. Spot check", ""]
     m = lambda x: "n/a" if pd.isna(x) else f"{x / 1e9:,.1f}B"
-    s = d[d.symbol.isin(["AAPL", "MSFT", "JPM", "COST", "NVDA", "O", "PGR", "TSM", "ASML", "SHOP", "PLTR", "CROX", "XOM", "C", "NEE", "GILD", "MS"])]
+    s = d[d.symbol.isin(["AAPL", "MSFT", "JPM", "COST", "NVDA", "O", "PGR", "TSM", "ASML", "SHOP", "PLTR", "CROX", "XOM", "C", "NEE", "GILD", "MS", "TM", "MU", "IBKR", "AMZN", "ORCL", "WELL"])]
     L += table([[r.symbol, r.currency, r.data_through, m(r.market_cap), m(r.revenue), m(r.net_income), m(r.fcf), "n/a" if pd.isna(r.pe) else f"{r.pe:.1f}", r.pe_ratio, r.status] for r in s.itertuples()],
                ["Ticker", "Currency", "Data through", "Market cap", "Revenue", "Net income", "FCF", "My P/E", "Robinhood P/E", "Result"])
     L += ["## 7. Largest problems to fix", ""]
