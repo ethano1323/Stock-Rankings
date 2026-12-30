@@ -1,6 +1,6 @@
 /value Fair Isaac (FICO) — Stock
 
-Checked 2026-12-30 (US Central). Financials through 2026-09-30. Clear yes answers: 7 of 21. "Partial" does not count as a yes.
+Checked 2026-12-30 (US Central). Financials through 2026-09-30. Clear yes answers: 6 of 21. "Partial" does not count as a yes.
 
 CHECKLIST RESULTS
 ─────────────────
@@ -11,7 +11,7 @@ CHECKLIST RESULTS
 5. **Product/service timelessness** → **Partial.** Lenders will still need credit scores in 10 years. Whether they need this one at this price is now an open question.
 6. **Continuous improvement** → **Yes.** FICO 10T now has 84 adopting lenders, up from 70, and Platform net retention is 156%.
 7. **R&D commitment** → **Partial.** R&D spending figures were not found this run.
-8. **R&D → profitability** → **Yes.** Revenue has grown about 19% a year for three years, and adjusted operating margin rose to 61% from 54%. Much of that came from price increases, not only R&D.
+8. **R&D → profitability** → **Partial.** Revenue has grown about 19% a year for three years, and adjusted operating margin rose to 61% from 54%. Much of that came from price increases, not only R&D.
 9. **Forward-thinking management** → **Partial.** The Platform shift was forward-looking. On mortgage pricing, management is reacting: the $10 flat-price program answers VantageScore.
 10. **Management hunger** → **Partial.** It is restructuring toward AI and distribution ($27M charge) and reportedly cutting 15% of staff. That is as much defense as drive.
 11. **Economic value creation** → **Yes.** ROIC 86%, net margin 33%, FCF margin 42%.

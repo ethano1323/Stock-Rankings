@@ -12,7 +12,7 @@ CHECKLIST RESULTS
 6. **Continuous improvement** → **Partial.** It improves how it builds, but it sells a service rather than new products.
 7. **R&D commitment** → **No.** It does not report R&D.
 8. **R&D → profitability** → **No.** Not applicable: growth came from demand and execution.
-9. **Forward-thinking management** → **Yes.** It shifted toward data centers early, and says it mainly serves large cloud companies rather than speculative builders.
+9. **Forward-thinking management** → **Yes.** Its data center backlog more than doubled to $8.74B, and it says it mainly serves large cloud companies rather than speculative builders.
 10. **Management hunger** → **Yes.** It raised 2026 EPS guidance again, to $34.50 to $35.50 from $32.00 to $33.25.
 11. **Economic value creation** → **Yes.** ROIC 47% with adjusted operating margin of 10.5%.
 12. **Growth generates cash** → **Yes.** Operating cash flow was $1.09B in nine months, up from $778M.

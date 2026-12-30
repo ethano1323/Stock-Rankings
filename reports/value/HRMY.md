@@ -4,7 +4,7 @@ Checked 2026-12-30 (US Central). Financials through 2026-09-30. Clear yes answer
 
 CHECKLIST RESULTS
 ─────────────────
-1. **Industrial growth room** → **Yes.** WAKIX revenue grew 12% in Q3 and reaches only about 20% of diagnosed patients.
+1. **Industrial growth room** → **Yes.** WAKIX revenue grew 12% in Q3 and has only about 20% brand penetration.
 2. **Market share growth** → **No.** It is growing, but Takeda's Orzeyful, the first drug in the new orexin class, just launched for narcolepsy type 1.
 3. **International expansion potential** → **No.** Sales come from the US. No international revenue was found.
 4. **Adjacent market entry** → **Partial.** It is testing epilepsy and other rare-disease drugs. None has been approved yet.
@@ -19,7 +19,7 @@ CHECKLIST RESULTS
 13. **Durable profit margins** → **No.** Cost of sales jumped to 30% of revenue from 25% because of new license royalties.
 14. **Dilution discipline** → **Yes.** Share count fell about 1%.
 15. **Capital allocation** → **Partial.** It holds $1.05B of cash against $149M of debt. Much of it is waiting for a use.
-16. **Executive honesty** → **Partial.** It gives clear patent and trial dates. It also described mixed results as a "position of strength."
+16. **Executive honesty** → **Partial.** It gives clear patent and trial dates. No comment on the new orexin competition was found in the release.
 17. **Elite talent attraction** → **Partial.** Peter Anastasiou becomes CEO on January 1, 2027. A leadership change just before the key rulings adds risk.
 18. **Customer satisfaction** → **Partial.** Average patients rose by 400 to 9,350. No independent satisfaction data was found.
 19. **Moat depth** → **No.** Seven generic makers filed to copy WAKIX. Six have settled, and one is still fighting.

@@ -12,7 +12,7 @@ CHECKLIST RESULTS
 4. **Adjacent market entry** → **Yes.** It built Temu into a worldwide marketplace in a few years.
 5. **Product/service timelessness** → **Partial.** Low prices always appeal. The cheap cross-border shipping behind Temu is being regulated away.
 6. **Continuous improvement** → **Partial.** Merchant support and 180+ governance measures this year are mostly fixes, not new products people want.
-7. **R&D commitment** → **Partial.** R&D rose 16.8% to RMB5.1B, or 4.7% of revenue. Alibaba ranks higher on R&D intensity.
+7. **R&D commitment** → **Partial.** R&D rose 16.8% to RMB5.1B, or 4.7% of revenue. A peer R&D figure for the same quarter was not found.
 8. **R&D → profitability** → **Partial.** Past growth was exceptional (about 48% a year over three years), but higher R&D now comes with no revenue growth.
 9. **Forward-thinking management** → **Partial.** Its RMB100B support program and supply-chain push are long-term bets with few details given.
 10. **Management hunger** → **Yes.** It is putting profits at risk to invest while competition is intense.
@@ -33,7 +33,7 @@ CHECKLIST RESULTS
 
 **KEY BULL CASE:** At about 9 times earnings with more than half its market value in cash, the core business is priced very cheaply. Ad revenue still grows 12%, and profits are large. A dividend or buyback could lift the stock sharply.
 
-**KEY BEAR CASE:** Growth has stalled, and a new EU penalty could reach 6% of turnover. Cash that never reaches shareholders deserves a discount. State agencies have also investigated the company, including after a reported fight between staff and regulators.
+**KEY BEAR CASE:** Growth has stalled, and a new EU penalty could reach 6% of turnover. Cash that never reaches shareholders deserves a discount. Chinese agencies also reportedly sent a special investigation team, after a reported fight between staff and regulators.
 
 **IDEAL FUTURE OUTLOOK:** Temu becomes compliant and profitable, the supply-chain spending brings growth back above 10%, and management starts returning cash.
 

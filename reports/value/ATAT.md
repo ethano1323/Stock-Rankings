@@ -12,7 +12,7 @@ CHECKLIST RESULTS
 6. **Continuous improvement** → **Yes.** Atour 3.6 has over 200 hotels, Atour Lite reached 200, and a new upscale brand is coming.
 7. **R&D commitment** → **Partial.** Technology spending rose about 52% to RMB68M, but that is only 2.0% of revenue.
 8. **R&D → profitability** → **Partial.** Revenue has grown about 62% a year for three years, driven by openings and retail more than research.
-9. **Forward-thinking management** → **Yes.** Building a retail brand on top of hotels was an original move that rivals have been slower to make.
+9. **Forward-thinking management** → **Yes.** Building a retail brand on top of hotels was an original move, and it is now 40% of revenue.
 10. **Management hunger** → **Yes.** It plans about 480 openings this year and a goal of 1,000 Atour Lite hotels.
 11. **Economic value creation** → **Yes.** Net margin about 17% and free cash flow margin 19.5% in 2025. ROIC is not meaningful because franchisees fund the hotels.
 12. **Growth generates cash** → **Partial.** 2025 free cash flow of $273M beat net income. But Q3 2026 net income fell 5.5% even as revenue rose 30.5%.

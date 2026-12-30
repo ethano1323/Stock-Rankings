@@ -1,6 +1,6 @@
 /value Deckers Outdoor (DECK) — Stock
 
-Checked 2026-12-30 (US Central). Financials through 2026-09-30. Clear yes answers: 7 of 21. "Partial" does not count as a yes.
+Checked 2026-12-30 (US Central). Financials through 2026-09-30. Clear yes answers: 6 of 21. "Partial" does not count as a yes.
 
 CHECKLIST RESULTS
 ─────────────────
@@ -11,7 +11,7 @@ CHECKLIST RESULTS
 5. **Product/service timelessness** → **Partial.** UGG has proven it can last. HOKA's staying power is being tested.
 6. **Continuous improvement** → **Partial.** HOKA still sells $2.6B a year, but weaker direct sales suggest fresh products aren't exciting shoppers as much.
 7. **R&D commitment** → **Partial.** R&D spending figures were not found this run.
-8. **R&D → profitability** → **Yes.** Three-year revenue growth is about 15% a year with rising margins.
+8. **R&D → profitability** → **Partial.** Three-year revenue growth is about 15% a year with rising margins, but a direct link to R&D was not confirmed.
 9. **Forward-thinking management** → **Partial.** Management talks of "strengthening consumer connection." That is a repair plan more than a vision.
 10. **Management hunger** → **Partial.** Cost control is excellent. Growth drive is harder to see now.
 11. **Economic value creation** → **Yes.** ROIC 94%, net margin 19%, FCF margin 19%.
