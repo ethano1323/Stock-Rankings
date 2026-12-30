@@ -1,16 +1,16 @@
 rank,symbol,name,data_through,needs_check,reason
-1,NVDA,NVIDIA,2026-10-25,no,new to the top 15
-2,FICO,Fair Isaac,2026-09-30,no,new to the top 15
-3,FUTU,Futu Holdings,2025-12-31,no,new to the top 15
-4,HMY,Harmony Gold,2026-06-30,no,new to the top 15
-5,NWG,NatWest Group,2025-12-31,no,new to the top 15
-6,ANF,Abercrombie & Fitch,2026-10-31,no,new to the top 15
-7,ATAT,Atour Lifestyle,2025-12-31,no,new to the top 15
-8,HG,Hamilton Insurance Group,2026-09-30,no,new to the top 15
-9,DECK,Deckers Outdoor,2026-09-30,no,new to the top 15
-10,WTM,White Mountains Insurance,2026-09-30,no,new to the top 15
-11,EME,Emcor,2026-09-30,no,new to the top 15
-12,PDD,PDD Holdings,2025-12-31,no,new to the top 15
-13,HRMY,Harmony Biosciences,2026-09-30,no,new to the top 15
-14,FHI,Federated Hermes,2026-09-30,no,new to the top 15
-15,EXEL,Exelixis,2026-10-02,no,new to the top 15
+1,NVDA,NVIDIA,2026-10-25,yes,rating rules changed
+2,FICO,Fair Isaac,2026-09-30,yes,rating rules changed
+3,ANF,Abercrombie & Fitch,2026-10-31,yes,rating rules changed
+4,DECK,Deckers Outdoor,2026-09-30,yes,rating rules changed
+5,BZ,Kanzhun,2025-12-31,yes,new to the top 15
+6,EAT,Brinker,2026-09-23,yes,new to the top 15
+7,ATAT,Atour Lifestyle,2025-12-31,yes,rating rules changed
+8,SNDK,Sandisk Corporation,2026-10-02,yes,new to the top 15
+9,EME,Emcor,2026-09-30,yes,rating rules changed
+11,ALV,Autoliv,2026-09-30,yes,new to the top 15
+12,EXEL,Exelixis,2026-10-02,yes,rating rules changed
+13,HMY,Harmony Gold,2026-06-30,yes,rating rules changed
+14,YUMC,Yum China,2026-09-30,yes,new to the top 15
+15,MU,Micron Technology,2026-12-03,yes,new to the top 15
+16,CVSA,Covista Inc.,2026-09-30,yes,new to the top 15
