@@ -27,6 +27,8 @@ INDUSTRY_BAR = 0.08                  # checklist question 1
 WEIGHTS = dict(gap=0.50, checklist=0.35, price=0.15)
 SPEC_WEIGHTS = dict(growth=0.40, margin=0.20, cash=0.20, dilution=0.20)
 SPEC_MIN_SALES = 50_000_000          # below this there is too little to measure
+MIN_ANSWERS = 6                      # checklist answers a stock needs before it can use one of the /value spots
+VALUE_RULES = 2                      # raise by 1 when the /value rating rules change: every stock gets rechecked
 RECHECK_DAYS = 30                    # /value results older than this are redone
 MIN_UNIVERSE = 2000                  # fewer stocks than this means a broken download, so the old ranking is kept
 # Data check passes only if both of these hold (set before seeing any results)

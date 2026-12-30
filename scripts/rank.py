@@ -156,7 +156,10 @@ def rank(d):
     core = (big.status == "CORE") & big.gap.notna()
     big["gap_score"] = (big.gap.where(core).clip(-.4, .2).rank(pct=True) * 100)
     W = C.WEIGHTS
-    big["score"] = (W["gap"] * big.gap_score + W["checklist"] * big.checklist + W["price"] * big.price_score.fillna(50)).where(core)
+    # All three parts become percentiles first. Without this the checklist barely varied between stocks, so the growth gap decided 98% of the order.
+    pc = lambda x: x.where(core).rank(pct=True) * 100
+    big["checklist_score"], big["price_pct"] = pc(big.checklist), pc(big.price_score.fillna(50))
+    big["score"] = (W["gap"] * big.gap_score + W["checklist"] * big.checklist_score + W["price"] * big.price_pct).where(core)
 
     # Speculative: judged on sales growth, margin progress, cash and dilution, only against each other
     sp = (big.status == "SPECULATIVE") & (big.kind == "Regular") & (big.sector != "Finance") & usd & (big.revenue >= C.SPEC_MIN_SALES)
@@ -189,7 +192,7 @@ def rank(d):
     d["why"] = [why(r) if r.status == "CORE" else "" for _, r in d.iterrows()]
     topcap = d[~d.duplicate].market_cap.rank(ascending=False) <= C.TOP_N_FLAG
     F = [("Top 25 size", topcap.reindex(d.index, fill_value=False)), ("Foreign filer", d.foreign), ("One-time gain trimmed", d.gain_trimmed), ("Profit spike trimmed", d.spike_trimmed), ("One-time charge smoothed", d.charge_smoothed), ("Heavy investment", d.heavy), ("Cyclical", d.cyclical), ("High debt", d.high_debt), ("Share count unknown", d.share_growth.isna() & d.net_income.notna()),
-         ("P/E from Robinhood", d.pe_from_robinhood & (d.currency == "USD") & (d.net_income > 0) & (d.pe_ratio > 0)), ("Few checklist answers", d.answered < 6)]
+         ("P/E from Robinhood", d.pe_from_robinhood & (d.currency == "USD") & (d.net_income > 0) & (d.pe_ratio > 0)), ("Few checklist answers", d.answered < C.MIN_ANSWERS)]
     d["alerts"] = ""
     for n, m in F:
         d["alerts"] = d["alerts"].where(~m.fillna(False).astype(bool), d["alerts"] + n + "|")

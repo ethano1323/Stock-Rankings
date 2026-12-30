@@ -8,22 +8,22 @@ sys.path.insert(0, str(Path(__file__).parent))
 import config as C, sources as S, data_check as DC, rank as R
 
 CT = ZoneInfo("America/Chicago")
-OUT = ["rank", "spec_rank", "symbol", "name", "status", "score", "spec_score", "est_multiple", "needed_growth", "expected_growth", "growth_shown", "gap", "gap_score", "checklist", "yes", "answered", "price_score",
+OUT = ["rank", "spec_rank", "symbol", "name", "status", "score", "spec_score", "est_multiple", "needed_growth", "expected_growth", "growth_shown", "gap", "gap_score", "checklist_score", "checklist", "yes", "answered", "price_score", "price_pct",
        "pe", "exit_pe", "industry_pe", "market_cap", "price", "shares_outstanding", "dividend_yield", "share_growth", "revenue", "net_income", "fcf", "roic", "revenue_growth_3y", "sector", "industry", "kind", "type", "market", "foreign",
        "trends", "alerts", "why", "data_through", "sales_growth_needed", "sales_growth_est", "margin_change", "cash_years", "old_rank"] + list(R.QTEXT)
 
 
 def queue(d, checks, today):
     """Which of the top 15 need a fresh /value run, and why."""
-    top = d[d["rank"] <= C.VALUE_CHECKS].sort_values("rank")
+    top = d[d["rank"].notna() & (d.answered >= C.MIN_ANSWERS)].sort_values("rank").head(C.VALUE_CHECKS)
     old = {r.symbol: r for r in checks.itertuples()} if len(checks) else {}
     rows = []
     for r in top.itertuples():
         c = old.get(r.symbol)
-        need = "new to the top 15" if c is None else "new earnings" if str(c.data_through) != str(r.data_through) else \
+        need = "new to the top 15" if c is None else "rating rules changed" if (pd.to_numeric(getattr(c, "rules", 0), errors="coerce") or 0) != C.VALUE_RULES else "new earnings" if str(c.data_through) != str(r.data_through) else \
             f"over {C.RECHECK_DAYS} days old" if (today - date.fromisoformat(str(c.date))).days > C.RECHECK_DAYS else ""
         rows.append(dict(rank=int(r.rank), symbol=r.symbol, name=r.name, data_through=r.data_through, needs_check="yes" if need else "no", reason=need))
-    return pd.DataFrame(rows)
+    return pd.DataFrame(rows, columns=["rank", "symbol", "name", "data_through", "needs_check", "reason"])
 
 
 def discord(new, d):
@@ -96,7 +96,7 @@ def main():
     h[["list", "rank", "symbol", "score", "price", "market_cap", "shares_outstanding", "spy"]].to_csv(S.DATA / "history" / f"{now.date()}.csv", index=False, float_format="%.8g")
     vc = S.DATA / "value_checks.csv"
     if not vc.exists():
-        vc.write_text("symbol,date,data_through,rating,yes_count,summary\n")
+        vc.write_text("symbol,date,data_through,rating,yes_count,summary,rules\n")
     queue(d, pd.read_csv(vc, keep_default_na=False), now.date()).to_csv(S.DATA / "value_queue.csv", index=False)
     if prev is not None:
         was = set(prev[(prev.list == "core") & (prev["rank"] <= 20)].symbol)
