@@ -162,7 +162,7 @@ with t5:
         st.info("Starts with the second ranking.")
 with t6:
     st.markdown("""
-**1. Screen.** $2B+ market cap, $5M+ traded daily, 3+ years of filings, profitable, share count growing 5% a year or less, positive free cash flow, and 50% or less yearly growth needed.
+**1. Screen.** $2B+ market cap, $5M+ traded daily, 3+ years of filings, profitable, share count growing 5% a year or less (10% for REITs), positive free cash flow (or heavy investment while earning 10%+ on capital), and 50% or less yearly growth needed.
 
 **2. Score.**
 | Weight | Part | What it asks |
@@ -172,6 +172,8 @@ with t6:
 | 15% | Price | Cheap vs. its industry and vs. all stocks? |
 
 **Growth needed** counts the P/E today, share count changes and dividends. The year-5 P/E is the lowest of today's, the industry's middle, and 35, so expensive stocks need more growth.
+
+**Cyclical companies** (sales fell 15%+ in one of the last 8 years, or commodity producers) get credit only for growth past their previous peak, up to 20% a year, and half of any unusually high profit margin is assumed to fade. **Buybacks** above 5% a year aren't assumed to continue.
 
 **Growth estimate** blends 3-year sales growth, recent sales growth and 3-year profit growth. Anything above 8% counts half, because fast growth rarely lasts. It is an assumption, not a forecast.
 

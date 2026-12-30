@@ -1,9 +1,9 @@
-# Gameplan-Ranker, v1.2
+# Gameplan-Ranker, v1.4
 
 Ranks Robinhood-tradable stocks by how plausibly each can reach **2.1x in 5 years (16.0% a year)**. Runs itself Mondays and Fridays before 9 AM Central. The scoring design is in `PLAN.md`.
 
 ## Setup (about 15 minutes)
-Upgrading from v1.1? Only step 2, then run it again. The workflow file and secrets stay as they are.
+Upgrading from any v1? Only step 2, then run it again. The workflow file and secrets stay as they are.
 
 Already set up v0.1? Do steps 2 and 3 again (they replace the old files), then continue from 5.
 

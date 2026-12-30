@@ -8,6 +8,7 @@
 - Unprofitable companies get judged in their own right.
 - `/value` runs on the top **15**, from the main list only.
 - Growth-needed limit 50% and year-5 P/E cap 35 (raised from 30% and 25): fine with pricier stocks that have strong growth, but being expensive must still cost points.
+- REITs may grow shares up to 10% a year. Profitable heavy investors (Amazon, Oracle) stay in if they earn 10%+ on capital.
 - Score weights left to Claude. Public, free data only.
 
 ## Sources
@@ -19,8 +20,8 @@ Robinhood public feed (list, sector, industry, market cap, P/E, volume) and SEC 
 | Market cap / daily trading | $2B+ / $5M+ |
 | Filings | 3+ years; latest within 200 days (500 for foreign) |
 | Profit | Positive last 12 months and 3-year average, else Speculative |
-| Share growth | 5% a year or less, basic shares |
-| Free cash flow | Positive (not applied to banks, lenders, brokers, insurers, REITs) |
+| Share growth | 5% a year or less, basic shares (10% for REITs) |
+| Free cash flow | Positive, or negative only from heavy investment while earning 10%+ on capital, flagged (not applied to banks, lenders, brokers, insurers, REITs) |
 | Growth needed | 50% a year or less |
 | Year-5 P/E | Lowest of today's, the industry's middle, and 35 |
 
@@ -28,6 +29,9 @@ Robinhood public feed (list, sector, industry, market cap, P/E, volume) and SEC 
 - **50% growth gap:** estimated growth minus growth it needs. Estimate = 50% 3-year sales growth, 30% recent sales growth, 20% 3-year profit growth, with anything above 8% counted at half because fast growth rarely lasts. This is an assumption, not tested.
 - **35% checklist data:** questions 1, 2, 7, 8, 11-15 in full; 6, 20 in part (3 needs overseas sales, which the SEC's bulk file lacks). Mostly compared within industry. Question 1 uses the 8% bar.
 - **15% price:** half vs. its industry, half vs. all stocks. Banks and insurers use P/TBV, REITs use approximate FFO.
+- **Cyclical companies** (sales fell 15%+ in one of the last 8 years, or commodity producers): growth counts only from the previous peak, capped at 20% a year, and half of any above-usual margin fades. Added after Micron, Sandisk and three gold miners filled the first top 16.
+- **Buybacks** above 5% a year aren't assumed to continue. Unknown share counts assume 2% growth.
+- **P/E:** if filings and Robinhood differ by 15%+, Robinhood's is used (flagged).
 - **Trims:** one-time gains and profit spikes are cut back before the P/E is worked out. One bad year from write-offs is judged on 3-year average profit if cash flow supports it (flagged).
 
 Growth needed = (2.1^(1/5) - dividend yield) x (1 + share growth) x (P/E now / P/E year 5)^(1/5) - 1
@@ -35,7 +39,7 @@ Growth needed = (2.1^(1/5) - dividend yield) x (1 + share growth) x (P/E now / P
 ## Speculative score (ranked only against each other)
 | Weight | Measure |
 |---|---|
-| 40% | Sales growth needed for 2.1x, assuming the industry's middle profit margin at maturity, vs. actual sales growth |
+| 40% | Sales growth needed for 2.1x after paying off net debt, assuming the industry's middle profit margin at maturity, vs. actual sales growth |
 | 20% | Operating margin improving over 3 years |
 | 20% | Years of cash left at the current burn |
 | 20% | Dilution |
@@ -51,7 +55,3 @@ A scheduled Claude task after each run, covering Core only. To limit usage, it r
 3. Site, schedule, Run-now button, track record (built, v1.0).
 4. `/value` on the top 15: scheduled once the first real run looks right (`VALUE_TASK.md`).
 5. Later: Funds tab.
-
-## Open choices (settings in `scripts/config.py`, both off)
-- `MAX_SHARE_GROWTH_REIT`: raise to 0.10 so REITs that issue shares to grow (Realty Income, Welltower) can rank.
-- `HEAVY_INVESTORS`: True keeps profitable companies whose free cash flow is negative only from heavy investment (Amazon, Oracle), if they earn 10%+ on capital.
