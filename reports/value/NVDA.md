@@ -29,7 +29,7 @@ CHECKLIST RESULTS
 ─────────────────
 **OVERALL POSITION: Overweight**
 
-**KEY BULL CASE:** Revenue doubled to $115.8B in the quarter, with $43.8B of free cash flow. At about $137 the stock trades near 15 times trailing earnings after falling by almost half from its October peak. Reaching 2.1x means roughly a $7T company, which works if profits grow about 16% a year and the multiple simply holds.
+**KEY BULL CASE:** Revenue doubled to $115.8B in the quarter, with $43.8B of free cash flow. At about $137 the stock trades near 15 times trailing earnings after falling about 43% from its October 6 close of $239. Reaching 2.1x means roughly a $7T company, which works if profits grow about 16% a year and the multiple simply holds.
 
 **KEY BEAR CASE:** The CEO's conduct is under board investigation, US authorities are probing chip diversion through Megaspeed, and lawmakers are pressing for answers. Custom chips are gaining share, margin guidance is falling, and $118B of possible guarantees ties Nvidia to its customers' health. If AI spending drops, today's earnings are a peak.
 

@@ -18,7 +18,7 @@ CHECKLIST RESULTS
 12. **Growth generates cash** → **Yes.** Fiscal 2026 free cash flow rose 40% to $1.03B on $2.54B of revenue.
 13. **Durable profit margins** → **Partial.** Margins are at record levels, but they rest on mortgage prices that regulators are targeting. Mortgage originations revenue rose 72% while volumes fell.
 14. **Dilution discipline** → **Yes.** Share count has been shrinking about 3% a year.
-15. **Capital allocation** → **No.** It spent about $3.05B on buybacks in fiscal 2026, close to a quarter of today's market value, before the stock fell below $610. Debt rose to $4.92B from $2.66B, and buybacks are now paused.
+15. **Capital allocation** → **No.** It spent about $3.05B on buybacks in fiscal 2026, close to a quarter of today's market value. The stock is near its low for the year at about $605. Debt rose to $4.92B from $2.66B, and buybacks are now paused.
 16. **Executive honesty** → **Partial.** Management openly withheld guidance and gave its reasons. It also said it will stop disclosing mortgage pricing terms, right when investors need them most.
 17. **Elite talent attraction** → **Partial.** No notable senior hires were found.
 18. **Customer satisfaction** → **No.** Customers are unhappy with pricing, and the FHFA director has publicly criticized FICO's costs. The company set aside $65M for a proposed antitrust settlement over Scores.
