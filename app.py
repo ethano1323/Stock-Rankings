@@ -173,11 +173,11 @@ with t6:
 | 35% | Checklist data | 11 of your 21 questions, mostly compared with the industry |
 | 15% | Price | Cheap vs. its industry and vs. all stocks? |
 
-**Growth needed** counts the P/E today, share count changes and dividends. The year-5 P/E is the lowest of today's, the industry's middle, and 35, so expensive stocks need more growth.
+**Growth needed** counts the P/E today, share count changes and dividends. The year-5 P/E is the industry's middle, or higher for strong businesses still growing fast (up to 35, or 18 for financials), and never above today's. Expensive stocks need more growth.
 
 **Cyclical companies** (sales fell 15%+ in one of the last 8 years, commodity producers, or a sudden boom in sales and margins) get credit only for growth past their previous peak, up to 20% a year, and half of any unusually high profit margin is assumed to fade. **Buybacks** above 5% a year aren't assumed to continue, nor are dividends above 6%. Companies reporting in high-inflation currencies aren't ranked.
 
-**Growth estimate** blends 3-year sales growth, recent sales growth and 3-year profit growth. Anything above 8% counts half, because fast growth rarely lasts. It is an assumption, not a forecast.
+**Growth estimate** starts from 3-year sales growth, recent sales growth and 3-year profit growth, then uses what similar companies actually did over the next 5 years (19,018 cases, 2012-2020). For past growth of 30-50%, the middle result was about 16% a year for strong businesses, 8% for others and 5% for cyclical ones. Strong means a 15%+ return on capital or a 50%+ gross margin (15%+ return on equity for financials). Half of companies did worse than the middle.
 
 **Speculative score.** 40% sales growth vs. what's needed, 20% improving margins, 20% years of cash (zero if debt is high), 20% dilution.
 

@@ -44,7 +44,7 @@ def build(u, f, tick, facts_path):
         res.update({r["cik"]: r for r in ex.map(F.one, [(str(facts_path), c, since, x) for c, x in extra.items()])})
     res = [{k: v for k, v in r.items() if k != "filings"} for r in res.values()]
     fin = pd.DataFrame(res, columns=None if res else ["cik"])
-    for c in ("error", "years", "data_through", "currency", "share_growth", "revenue", "net_income", "net_income_3y_avg", "fcf", "roic", "revenue_growth_3y", "standard", "ebit", "da", "revenue_recent_growth", "ocf", "sales_drop", "growth_from_peak", "revenue_growth_5y", "usual_margin", "debt", "cash", "st_inv"):
+    for c in ("error", "years", "data_through", "currency", "share_growth", "revenue", "net_income", "net_income_3y_avg", "fcf", "roic", "revenue_growth_3y", "standard", "ebit", "da", "revenue_recent_growth", "ocf", "sales_drop", "growth_from_peak", "revenue_growth_5y", "usual_margin", "debt", "cash", "st_inv", "equity", "gross_profit"):
         if c not in fin:
             fin[c] = np.nan
     for c in fin:
@@ -76,7 +76,9 @@ def screen(d):
     used = d.net_income.where(~(reg & (d.ebit > 0) & (d.net_income > d.ebit)), d.ebit)
     d["gain_trimmed"] = used < d.net_income
     ceiling = d.net_income_3y_avg * (1 + d.revenue_growth_3y.fillna(0).clip(lower=0)) ** 2 * 1.25
-    spike = ~reit & (d.net_income_3y_avg > 0) & (used > ceiling)
+    # A company turning profitable while sales grow fast isn't a spike (Toast: real P/E 36, was shown as 238)
+    growing = ~d.cyclical & (d.revenue_growth_3y >= 0.15) & (d.revenue_recent_growth >= 0.10)
+    spike = ~reit & ~growing & (d.net_income_3y_avg > 0) & (used > ceiling)
     used = used.where(~spike, ceiling)
     d["spike_trimmed"] = spike
     normal = d.revenue * (d.usual_margin.clip(lower=0) + 0.5 * (d.net_income / d.revenue.where(d.revenue > 0) - d.usual_margin.clip(lower=0)))
@@ -103,7 +105,17 @@ def screen(d):
     med = d[(d.market_cap >= C.MIN_MARKET_CAP) & ~d.duplicate & (pe < 100)].groupby("industry").pe.agg(["median", "size"])
     med = med["median"].where(med["size"] >= 5)
     d["industry_pe"] = d.industry.map(med)
-    d["exit_pe"] = pd.concat([d.pe, d.industry_pe], axis=1).min(axis=1).clip(upper=C.EXIT_PE_CAP).where(d.pe.notna())   # a higher P/E is never assumed
+    # Year-5 P/E: the industry's middle for an ordinary business. A strong one that is still growing fast can keep more of its premium,
+    # up to the cap. Never above today's P/E.
+    fin_ = d.kind.isin(["Bank", "Insurer", "Lender/Broker"])
+    roe, gm = d.net_income / d.equity.where(d.equity > 0), d.gross_profit / d.revenue.where(d.revenue > 0)
+    d["roe"] = roe
+    d["quality"] = np.where(fin_, roe >= C.QUALITY_ROE, (d.roic >= C.QUALITY_ROIC) | (gm >= C.QUALITY_GM)) & ~d.cyclical & ~reit
+    cap = pd.Series(np.where(fin_, C.EXIT_PE_CAP_FINANCIAL, C.EXIT_PE_CAP), index=d.index, dtype=float)
+    pace = d[["revenue_growth_3y", "revenue_recent_growth"]].min(axis=1)
+    keep = ((pace - 0.08) / 0.17).clip(0, 1).fillna(0).where(d.quality, 0)              # none at 8% growth, all at 25%+
+    usual = d.industry_pe.fillna(d.pe).clip(upper=cap)
+    d["exit_pe"] = pd.concat([d.pe, usual + keep * (cap - usual)], axis=1).min(axis=1).where(d.pe.notna())
     d["needed_growth"] = needed_growth(d.pe, d.exit_pe, d.share_growth_used, (d.dividend_yield.fillna(0) / 100).clip(upper=C.MAX_DIVIDEND_CREDIT))
     old = d.age > np.where(d.foreign, C.MAX_REPORT_AGE_FOREIGN, C.MAX_REPORT_AGE_US)
     unprof = ~((d.net_income > 0) & (d.net_income_3y_avg > 0)) & ~charge & ~((d.kind == "REIT") & (d.net_income + d.da.fillna(0) > 0))
@@ -165,7 +177,7 @@ def report(allrows, d, failed, backup):
     L += ["## 5. CORE by sector", ""] + table([[k, v] for k, v in d[d.status == "CORE"].sector.value_counts().items()], ["Sector", "Stocks"])
     L += ["## 6. Spot check", ""]
     m = lambda x: "n/a" if pd.isna(x) else f"{x / 1e9:,.1f}B"
-    s = d[d.symbol.isin(["AAPL", "MSFT", "JPM", "COST", "NVDA", "O", "PGR", "TSM", "ASML", "SHOP", "PLTR", "CROX", "XOM", "C", "NEE", "GILD", "MS", "TM", "MU", "IBKR", "AMZN", "ORCL", "WELL"])]
+    s = d[d.symbol.isin(["AAPL", "MSFT", "JPM", "COST", "NVDA", "O", "PGR", "TSM", "ASML", "SHOP", "PLTR", "CROX", "XOM", "C", "NEE", "GILD", "MS", "TM", "MU", "NU", "TOST", "PLTR", "MELI", "SOFI", "IBKR", "AMZN", "ORCL", "WELL"])]
     L += table([[r.symbol, r.currency, r.data_through, m(r.market_cap), m(r.revenue), m(r.net_income), m(r.fcf), "n/a" if pd.isna(r.pe) else f"{r.pe:.1f}", r.pe_ratio, r.status] for r in s.itertuples()],
                ["Ticker", "Currency", "Data through", "Market cap", "Revenue", "Net income", "FCF", "My P/E", "Robinhood P/E", "Result"])
     L += ["## 7. Largest problems to fix", ""]

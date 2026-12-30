@@ -8,6 +8,13 @@ MAX_REPORT_AGE_FOREIGN = 500         # many foreign companies only file yearly
 MAX_SHARE_GROWTH = 0.05              # per year, last 3 years
 MAX_NEEDED_GROWTH = 0.50             # per year
 EXIT_PE_CAP = 35                     # year-5 P/E is never assumed above this
+EXIT_PE_CAP_FINANCIAL = 18           # same, for banks, lenders, brokers and insurers
+QUALITY_ROIC, QUALITY_GM, QUALITY_ROE = 0.15, 0.50, 0.15       # one of these marks a strong business
+# What came next: middle yearly sales growth over the following 5 years, by past growth. 19,018 company-years, 2012-2020 (reports/growth_study.md)
+PAST = [-0.20, -0.03, 0.045, 0.11, 0.17, 0.24, 0.37, 0.62]
+NEXT_QUALITY = [0.00, 0.030, 0.049, 0.069, 0.090, 0.116, 0.161, 0.190]
+NEXT_OTHER = [0.00, 0.028, 0.041, 0.055, 0.064, 0.066, 0.080, 0.100]
+NEXT_CYCLICAL = [0.00, 0.034, 0.034, 0.045, 0.045, 0.050, 0.050, 0.055]
 TOP_N_FLAG = 25                      # flag the largest companies
 VALUE_CHECKS = 15                    # how many get the full /value checklist
 MAX_SHARE_GROWTH_REIT = 0.10         # REITs must pay out most profit, so they issue shares to grow

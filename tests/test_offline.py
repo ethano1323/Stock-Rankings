@@ -2,7 +2,7 @@
 import json, os, sys, tempfile, zipfile
 from datetime import date, timedelta
 from pathlib import Path
-import pandas as pd
+import numpy as np, pandas as pd
 R = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(R / "scripts"))
 import config as C, sources as S, financials as F, data_check as DC, rank as RK, run as RUN
@@ -50,7 +50,7 @@ assert S.norm("BRK.B") == S.norm("BRK-B")
 
 # negative free cash flow: kept only if operations make cash and capital earns 10%+; REITs may issue up to 10% a year
 def row(**k): return dict(dict(url="u", symbol="S", type="stock", kind="Regular", industry="I", currency="USD", market_cap=1e10, pe_ratio=20., net_income=5e8, net_income_3y_avg=4.5e8, ebit=7e8, da=1e8, fcf=-1e8, ocf=9e8, roic=.2,
-    revenue_growth_3y=.1, revenue_recent_growth=.1, share_growth=0., dividend_yield=0., duplicate=False, sector="Tech", revenue=5e9, sales_drop=None, usual_margin=.1, debt=0., cash=0., st_inv=0., dollar_volume=1e8, years=5, age=90, foreign=False), **k)
+    revenue_growth_3y=.1, revenue_recent_growth=.1, share_growth=0., dividend_yield=0., duplicate=False, sector="Tech", revenue=5e9, sales_drop=None, usual_margin=.1, debt=0., cash=0., st_inv=0., equity=4e9, gross_profit=2e9, dollar_volume=1e8, years=5, age=90, foreign=False), **k)
 z = DC.screen(pd.DataFrame([row(), row(roic=.05), row(ocf=-1e8), row(kind="REIT", share_growth=.08), row(kind="REIT", share_growth=.12), row(fcf=4e8, share_growth=.08)]))
 assert z.status.tolist() == ["CORE", "Negative free cash flow", "Negative free cash flow", "CORE", "Diluting too fast", "Diluting too fast"], z.status.tolist()
 assert z.heavy.tolist() == [True, False, False, False, False, False]
@@ -72,6 +72,11 @@ assert F.recent_filings({"dei": {"X": {"units": {"USD": [dict(accn="A", filed="2
 z = DC.screen(pd.DataFrame([row(net_income=2.5e9, ebit=3e9, net_income_3y_avg=2.5e9, fcf=1e9, pe_ratio=4., revenue_recent_growth=3.8), row(net_income=3e9, ebit=4e9, net_income_3y_avg=2.5e9, fcf=2e9, pe_ratio=3.4, usual_margin=.49, revenue_recent_growth=.99),
     row(fcf=4e8, currency="TRY"), row(fcf=4e8, dividend_yield=15.), row(fcf=4e8, dividend_yield=6.)]))
 assert z.boom_year.tolist() == [True, False, False, False, False] and z.status[2] == "High-inflation currency"; near(z.pe[0], 1e10 / 1.5e9); near(z.needed_growth[3], z.needed_growth[4])
+
+# Toast-like: newly profitable and growing fast keeps its real P/E; a strong grower keeps part of its premium; the same jump without sales growth is still trimmed
+z = DC.screen(pd.DataFrame([row(market_cap=2e10, net_income=5.5e8, net_income_3y_avg=8e7, ebit=5.4e8, fcf=6e8, pe_ratio=36., revenue_growth_3y=.31, revenue_recent_growth=.22, roic=.37, usual_margin=0.),
+    row(market_cap=2e10, net_income=5.5e8, net_income_3y_avg=8e7, ebit=6e8, fcf=6e8, pe_ratio=36., revenue_growth_3y=.03, revenue_recent_growth=.02, roic=.37)]))
+near(z.pe[0], 2e10 / 5.4e8, .02); assert z.pe[1] > 100 and z.quality[0] and 25 < z.exit_pe[0] <= 35
 
 # full run
 co = {1: company(), 2: company(ni=-1e9), 3: company(share_mult=1.12), 4: company(cash_ok=False), 5: company(tax="ifrs-full", unit="EUR"), 6: company(), 7: company(), 8: {"facts": {"us-gaap": {"Assets": {"units": {"USD": [{"val": 1}]}}}}}}
@@ -123,9 +128,9 @@ if __name__ == "__main__":
     got = r.status.to_dict(); assert got == want, {k: (got.get(k), v) for k, v in want.items() if got.get(k) != v}
     assert "Read directly: 1." in Path("reports/data_check.md").read_text() and list(json.loads(Path("data/filled.json").read_text())) == ["X-2"]
     g = r.loc["GOOD"]
-    near(g.growth_shown, .1, 2e-3); near(g.expected_growth, .09, 2e-3)                              # 8% + half of the other 2%
+    near(g.growth_shown, .1, 2e-3); near(g.expected_growth, np.interp(.1, C.PAST, C.NEXT_OTHER), 2e-3)
     pe = 15e9 / 1.075e9; near(g.pe, pe, 1e-4); near(g.needed_growth, .16, 2e-3)                     # flat P/E and share count
-    near(g.est_multiple, 2.1 * (1.09 / 1.16) ** 5, 5e-3)
+    near(g.est_multiple, 2.1 * ((1 + g.expected_growth) / 1.16) ** 5, 5e-3)
     assert r["rank"].notna().sum() == 2 and r.spec_rank.notna().sum() == 1 and "Foreign filer" in r.loc["EURO"].alerts
     qd = pd.read_csv("data/value_queue.csv"); assert len(qd) == 0        # both made-up stocks have under 6 answers
     # a checked stock isn't repeated until earnings or 30 days

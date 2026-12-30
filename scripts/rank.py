@@ -8,9 +8,11 @@ def line(x, zero, full):
     return ((x - zero) / (full - zero) * 100).clip(0, 100)
 
 
-def fade(g):
-    """Fast growth rarely lasts: growth above 8% counts half over the next 5 years."""
-    return g.where(g <= C.INDUSTRY_BAR, C.INDUSTRY_BAR + 0.5 * (g - C.INDUSTRY_BAR))
+def fade(g, quality, cyclical):
+    """Growth to expect over the next 5 years: what similar companies went on to do (measured in reports/growth_study.md)."""
+    look = lambda t: np.interp(g.fillna(0), C.PAST, t)
+    y = np.where(cyclical.fillna(False).astype(bool), look(C.NEXT_CYCLICAL), np.where(quality.fillna(False).astype(bool), look(C.NEXT_QUALITY), look(C.NEXT_OTHER)))
+    return pd.Series(y, index=g.index).where(g.notna())
 
 
 def col(d, n):
@@ -106,6 +108,8 @@ def checklist(d, P):
     q["Q13"] = average(line(wob, .08, 0), P.pct(d_em)).where(wob.notna())
     q["Q14"] = average(line(col(d, "share_growth"), .05, -.02), line(ratio(col(d, "sbc"), rev), .15, 0)).where(col(d, "share_growth").notna())
     q["Q15"] = average(line(R, 0, .25), P.pct(d_roic)).where(R.notna() & ~money)
+    roe = ratio(ni, col(d, "equity")).clip(-1, 1)
+    q["Q15"] = q["Q15"].where(~money, average(line(roe, 0, .25), P.pct(d_roe)).where(roe.notna()))          # banks and insurers: return on equity
     q["Q20"] = P.pct((ratio(e0, r0) - P.median(ratio(e0, r0))) - (ratio(e3, r3) - P.median(ratio(e3, r3))))
     n = q.notna().sum(axis=1)
     return q, (q.sum(axis=1) + 50 * 4) / (n + 4), n                          # few answers pull the score toward 50
@@ -141,7 +145,7 @@ def rank(d):
     big = big.join(q)
     big["yes"] = (q >= 60).sum(axis=1)
     shown = growth_shown(big)
-    big["growth_shown"], big["expected_growth"] = shown, fade(shown)
+    big["growth_shown"], big["expected_growth"] = shown, fade(shown, big.quality, big.cyclical)
     big["gap"] = big.expected_growth - big.needed_growth
     big["est_multiple"] = C.GOAL_MULTIPLE * ((1 + big.expected_growth) / (1 + big.needed_growth)) ** C.GOAL_YEARS
     usd = big.currency == "USD"
@@ -171,7 +175,7 @@ def rank(d):
     need = need.clip(lower=0)
     parts = [(col(big, "revenue_growth_3y"), .6), (col(big, "revenue_recent_growth"), .4)]
     wt = sum(p.notna() * w for p, w in parts)
-    sg = fade((sum(p.clip(-.3, 1).fillna(0) * w for p, w in parts) / wt).where(wt > 0))
+    sg = fade((sum(p.clip(-.3, 1).fillna(0) * w for p, w in parts) / wt).where(wt > 0), big.quality, big.cyclical)
     e0, e3 = back(big, "ebit"); r0, r3 = back(big, "revenue")
     e0, e3 = e0.fillna(col(big, "net_income_y0")), e3.fillna(back(big, "net_income")[1])
     dm = ratio(e0, r0) - ratio(e3, r3)

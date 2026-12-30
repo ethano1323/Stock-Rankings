@@ -68,9 +68,6 @@ def main():
     path = S.sec_facts(os.environ.get("FACTS_ZIP", "/tmp/companyfacts.zip"))
     if path is None:
         S.stop("The SEC bulk file didn't download. Run it again in an hour.")
-    if os.environ.get("GITHUB_REF_NAME", "").startswith("test-"):
-        import calibrate
-        calibrate.main(path)
     print("4/5 Reading financials", flush=True)
     d = DC.screen(DC.build(u, f, tick, path))
     txt, good = DC.report(rows, d, failed, backup)
@@ -79,6 +76,7 @@ def main():
     d = R.rank(d)
     n = int(d["rank"].notna().sum())
     pc = lambda x: "n/a" if pd.isna(x) else f"{x:.0%}"
+    txt += f"\n**Stocks estimated to reach 2.1x in 5 years: {int((d.gap[d['rank'].notna()] >= 0).sum())} of {n:,} ranked.**\n"
     top = d[d["rank"] <= 40].sort_values("rank")
     txt += "\n".join(["", "## 8. Top 40", ""] + DC.table([[int(r["rank"]), r.symbol, r["name"], f"{r.score:.0f}", f"{r.pe:.1f}", pc(r.needed_growth), pc(r.expected_growth), pc(r.revenue_growth_3y), pc(r.revenue_recent_growth), pc(r.share_growth), f"{int(r.yes)}/{int(r.answered)}",
                       "n/a" if pd.isna(r.price_score) else f"{r.price_score:.0f}", r.industry, r["alerts"].replace("|", ", ")] for _, r in top.iterrows()],
