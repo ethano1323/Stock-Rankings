@@ -1,0 +1,85 @@
+"""Runs the whole data check on made-up companies with known answers. No internet needed."""
+import json, os, sys, tempfile, zipfile
+from datetime import date, timedelta
+from pathlib import Path
+import pandas as pd
+R = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(R / "scripts"))
+import config as C, sources as S, financials as F, data_check as DC, rank as RK, run as RUN
+
+Y = date.today().year
+def fx(v, s, e, form, filed, accn): return dict(val=v, start=s, end=e, form=form, filed=filed, accn=accn)
+def company(ni=1e9, rev=1e10, shares=1e8, g=1.1, share_mult=1.0, unit="USD", tax="us-gaap", split=False, cash_ok=True):
+    """Fiscal year = calendar year, newest 10-K is Y-2 or Y-1, plus 9 months of the year after."""
+    last = Y - 2 if date.today() < date(Y, 6, 1) else Y - 1
+    T = dict(revenue="Revenues", ni="NetIncomeLoss", ocf="NetCashProvidedByUsedInOperatingActivities", sh="WeightedAverageNumberOfDilutedSharesOutstanding", eq="StockholdersEquity") if tax == "us-gaap" else \
+        dict(revenue="Revenue", ni="ProfitLossAttributableToOwnersOfParent", ocf="CashFlowsFromUsedInOperatingActivities", sh="AdjustedWeightedAverageShares", eq="EquityAttributableToOwnersOfParent")
+    form = "10-K" if tax == "us-gaap" else "20-F"
+    out = {k: [] for k in T}
+    for fy in range(last - 4, last + 1):
+        for y in range(fy - 2, fy + 1):
+            k = y - last
+            for f, base in (("revenue", rev), ("ni", ni), ("ocf", ni if cash_ok else -ni)):
+                out[f].append(fx(base * g ** k, f"{y}-01-01", f"{y}-12-31", form, f"{fy + 1}-02-15", f"A{fy}"))
+            n = shares * share_mult ** k * (0.25 if split and fy < last else 1)          # 4-for-1 split in the last year
+            out["sh"].append(fx(n, f"{y}-01-01", f"{y}-12-31", form, f"{fy + 1}-02-15", f"A{fy}"))
+    for y, m in ((last, .75), (last + 1, .75 * g)):
+        for f, base in (("revenue", rev), ("ni", ni), ("ocf", ni if cash_ok else -ni)):
+            out[f].append(fx(base * m, f"{y}-01-01", f"{y}-09-30", "10-Q", f"{last + 1}-11-01", "Q"))
+    # trap: a 12-month figure inside a 10-Q must not be read as a fiscal year
+    out["revenue"].append(fx(9e99, f"{last}-10-01", f"{last + 1}-09-30", "10-Q", f"{last + 1}-11-01", "Q"))
+    d = {T[k]: {"units": {"shares" if k == "sh" else unit: v}} for k, v in out.items() if k != "eq"}
+    d[T["eq"]] = {"units": {unit: [dict(val=5e9, end=f"{last + 1}-09-30", filed=f"{last + 1}-11-01", form="10-Q")]}}
+    d["Assets"] = {"units": {unit: [dict(val=2e10, end=f"{last + 1}-09-30", filed=f"{last + 1}-11-01", form="10-Q")]}}
+    return {"facts": {tax: d}}
+
+def near(a, b, t=1e-6): assert abs(a - b) <= t * max(1, abs(b)), (a, b)
+
+a = F.extract(1, company()["facts"])
+near(a["net_income"], 1e9 * (1 + .75 * 1.1 - .75)); near(a["revenue"], 1e10 * 1.075); near(a["share_growth"], 0)
+near(a["revenue_growth_3y"], .1, 1e-3); assert a["years"] >= 4 and a["data_through"].endswith("09-30")
+near(F.extract(1, company(split=True, share_mult=1.02)["facts"])["share_growth"], .02, 1e-3)               # split ignored
+b = F.extract(1, company(tax="ifrs-full", unit="EUR")["facts"]); assert b["currency"] == "EUR" and b["standard"] == "IFRS"
+near(DC.needed_growth(15, 15, 0, 0), .15997, 1e-3); near(DC.needed_growth(40, 25, .02, 0), .2998, 1e-3); near(DC.needed_growth(15, 15, -.03, 0), .1252, 1e-3)
+assert [DC.kind(x) for x in ("Major Banks", "Property/Casualty Insurance", "Insurance Brokers/Services", "Real Estate Investment Trusts", None)] == ["Bank", "Insurer", "Regular", "REIT", "Regular"]
+assert S.norm("BRK.B") == S.norm("BRK-B")
+
+# full run
+co = {1: company(), 2: company(ni=-1e9), 3: company(share_mult=1.12), 4: company(cash_ok=False), 5: company(tax="ifrs-full", unit="EUR"), 6: company(), 7: company(), 8: {"facts": {"us-gaap": {"Assets": {"units": {"USD": [{"val": 1}]}}}}}}
+U = [("GOOD", "stock", 1, 15e9), ("GOOD.B", "stock", 1, 15e9), ("LOSS", "stock", 2, 9e9), ("DILU", "stock", 3, 15e9), ("BURN", "stock", 4, 15e9), ("EURO", "adr", 5, 20e9), ("TINY", "stock", 6, 1e9),
+     ("RICH", "stock", 7, 900e9), ("NOFIL", "adr", None, 30e9), ("ODD", "stock", 8, 5e9), ("FUND", "etp", None, 9e9), ("SPAC", "stock", None, 3e9), ("HALT", "stock", None, 3e9)]
+def fake(url, headers=None, tries=5, pause=2):
+    if "instruments/" in url:
+        p2 = "cursor" in url
+        rows = [dict(symbol=s, simple_name=s, url=f"u/{s}", type=t, market="https://x/markets/XNYS/", is_spac=s == "SPAC", tradability="untradable" if s == "HALT" else "tradable", tradeable=True, state="active") for s, t, _, _ in (U[6:] if p2 else U[:6])]
+        return {"results": rows, "next": None if p2 else "https://api.robinhood.com/instruments/?cursor=1"}
+    if "fundamentals" in url:
+        want = url.split("symbols=")[1].split(",")
+        return {"results": [None] + [dict(instrument=f"u/{s}", sector="Tech", industry="Software", market_cap=str(m), shares_outstanding="100000000", pe_ratio=str(m / 1.075e9), dividend_yield=None, average_volume_30_days="2000000" if s != "GOOD.B" else "900000", average_volume="1") for s, _, _, m in U if s in want]}
+    return {"fields": ["cik", "name", "ticker", "exchange"], "data": [[c, s, s.replace(".", "-"), "NYSE"] for s, _, c, _ in U if c]}
+if __name__ == "__main__":
+    os.chdir(tempfile.mkdtemp())
+    with zipfile.ZipFile("f.zip", "w") as z:
+        for c, js in co.items(): z.writestr(f"CIK{c:010d}.json", json.dumps(js))
+    S.get_json, S.sec_facts, S.time.sleep = fake, lambda p: Path("f.zip"), lambda s: None
+    C.MIN_UNIVERSE, S.spy_price = 5, lambda: 600.0
+    RUN.main()
+    r = pd.read_csv("data/rankings.csv").set_index("symbol")
+    want = {"GOOD": "CORE", "GOOD.B": "Second share class", "LOSS": "SPECULATIVE", "DILU": "Diluting over 5% a year", "BURN": "Negative free cash flow", "EURO": "CORE", "TINY": "Under $2B market cap",
+            "RICH": "Needs over 50% growth a year", "NOFIL": "No SEC financials", "ODD": "No SEC financials"}
+    got = r.status.to_dict(); assert got == want, {k: (got.get(k), v) for k, v in want.items() if got.get(k) != v}
+    g = r.loc["GOOD"]
+    near(g.growth_shown, .1, 2e-3); near(g.expected_growth, .09, 2e-3)                              # 8% + half of the other 2%
+    pe = 15e9 / 1.075e9; near(g.pe, pe, 1e-4); near(g.needed_growth, .16, 2e-3)                     # flat P/E and share count
+    near(g.est_multiple, 2.1 * (1.09 / 1.16) ** 5, 5e-3)
+    assert r["rank"].notna().sum() == 2 and r.spec_rank.notna().sum() == 1 and "Foreign filer" in r.loc["EURO"].alerts
+    qd = pd.read_csv("data/value_queue.csv"); assert set(qd.needs_check) == {"yes"} and len(qd) == 2
+    # a checked stock isn't repeated until earnings or 30 days
+    t = date.today(); vc = pd.DataFrame([dict(symbol="A", date=str(t), data_through="x"), dict(symbol="B", date=str(t), data_through="old"), dict(symbol="E", date=str(t - timedelta(31)), data_through="x")])
+    z = RUN.queue(pd.DataFrame([dict(rank=i + 1, symbol=k, name=k, data_through="x") for i, k in enumerate("ABEN")]), vc, t)
+    assert z.needs_check.tolist() == ["no", "yes", "yes", "yes"], z
+    S.robinhood_list = lambda: None                                    # Robinhood down: backup list is used
+    RUN.main(); assert "saved backup" in Path("reports/data_check.md").read_text() and json.loads(Path("data/last_run.json").read_text())["backup"]
+    os.environ["EVENT"] = "schedule"; before = Path("data/last_run.json").stat().st_mtime_ns; RUN.main()
+    assert Path("data/last_run.json").stat().st_mtime_ns == before     # backup start does nothing the same day
+    print("\nALL TESTS PASSED")
