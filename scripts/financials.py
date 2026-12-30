@@ -1,6 +1,8 @@
 """Turns one company's raw SEC facts into clean yearly and trailing-12-month numbers."""
 import json, zipfile
+import xml.etree.ElementTree as ET
 from datetime import date
+import config as C
 
 FLOW = {  # field: (rule, US tags, foreign (IFRS) tags)
     "revenue": ("max", ["Revenues", "RevenueFromContractWithCustomerExcludingAssessedTax", "SalesRevenueNet", "RevenuesNetOfInterestExpense",
@@ -26,8 +28,10 @@ STOCKS = {
     "goodwill": (["Goodwill"], ["Goodwill"]),
     "intangibles": (["IntangibleAssetsNetExcludingGoodwill", "FiniteLivedIntangibleAssetsNet"], ["IntangibleAssetsOtherThanGoodwill"]),
 }
-SHARES = (["WeightedAverageNumberOfDilutedSharesOutstanding", "WeightedAverageNumberOfShareOutstandingBasicAndDiluted", "WeightedAverageNumberOfSharesOutstandingBasic"],
-          ["AdjustedWeightedAverageShares", "WeightedAverageShares"])
+# Basic shares: the diluted count jumps when a company turns profitable, which looked like dilution (Palantir)
+SHARES = (["WeightedAverageNumberOfSharesOutstandingBasic", "WeightedAverageNumberOfShareOutstandingBasicAndDiluted", "WeightedAverageNumberOfDilutedSharesOutstanding"],
+          ["WeightedAverageShares", "AdjustedWeightedAverageShares"])
+BANK_REV = (["InterestIncomeExpenseNet"], ["NoninterestIncome"])      # added together when a bank files no total revenue
 ANNUAL = ("10-K", "20-F", "40-F")
 
 
@@ -96,13 +100,15 @@ def trailing(every, yearly):
 
 def share_growth(tax, tags):
     """Yearly share growth over up to 3 years. Each step compares two years inside ONE filing, so stock splits can't distort it."""
-    by = {}
+    best = {}
     for tag in tags:
+        by = {}
         for x in (tax.get(tag) or {}).get("units", {}).get("shares", []):
             if "start" in x and x.get("val") and str(x.get("form", "")).startswith(ANNUAL) and is_year(x["start"], x["end"]):
                 by.setdefault((x.get("filed", ""), x.get("accn")), {}).setdefault(x["end"], x["val"])
-        if by:
-            break
+        if by and max(e for v in by.values() for e in v) > max((e for v in best.values() for e in v), default=""):
+            best = by
+    by = best
     step = {}
     for key in sorted(by):
         ends = sorted(by[key])
@@ -132,6 +138,11 @@ def extract(cik, facts):
     yr = {}
     for f, (rule, *tags) in FLOW.items():
         every, yearly = flows(tax, tags[ix], rule, unit)
+        if f == "revenue" and not ix:
+            (ea, ya), (eb, yb) = (flows(tax, t, "first", unit) for t in BANK_REV)
+            for dst, a, b in ((every, ea, eb), (yearly, ya, yb)):
+                for k in set(a) & set(b) - set(dst):
+                    dst[k] = (a[k][0] + b[k][0], *a[k][1:])
         o[f], o[f + "_asof"], o[f + "_recent_growth"] = trailing(every, yearly)
         yr[f] = {k: v[0] for k, v in yearly.items()}
         for i, e in enumerate(sorted(yr[f], reverse=True)[:6]):
@@ -155,7 +166,7 @@ def extract(cik, facts):
             if near:
                 v = at[min(near, key=lambda x: abs(days(e, x)))]
                 o[f"{f}_y{i}"] = next(v[t] for t in tags[ix] if t in v)
-    o["years"] = len(yr["revenue"]) or len(yr["net_income"])
+    o["years"] = max(len(yr["revenue"]), len(yr["net_income"]))
     o["data_through"] = max((o[f + "_asof"] for f in ("revenue", "net_income") if o[f + "_asof"]), default=None)
     o["share_growth"] = share_growth(tax, SHARES[ix])
     ends = sorted(yr["revenue"])
@@ -172,15 +183,83 @@ def extract(cik, facts):
     return o
 
 
+KEEP = {t for v in FLOW.values() for g in v[1:] for t in g} | {t for v in STOCKS.values() for g in v for t in g} | {t for g in (*SHARES, *BANK_REV) for t in g}
+
+
+def merge(*many):
+    out = {}
+    for facts in many:
+        for tax, tags in (facts or {}).items():
+            for tag, body in tags.items():
+                for unit, xs in body.get("units", {}).items():
+                    out.setdefault(tax, {}).setdefault(tag, {"units": {}})["units"].setdefault(unit, []).extend(xs)
+    return out
+
+
+def recent_filings(facts, since):
+    """Filing numbers the bulk file already includes."""
+    return sorted({x["accn"] for tax in facts.values() for body in tax.values() for xs in body["units"].values() for x in xs if x.get("filed", "") >= since and x.get("accn")})
+
+
+def instance(xml, cik, form, filed, accn):
+    """Reads one filing's own data file into the same shape as the bulk file. Segment-level numbers are skipped."""
+    root = ET.fromstring(xml)
+    name = lambda e: e.tag.rsplit("}", 1)[-1]
+    ctx, who, unit = {}, {}, {}
+    for e in root:
+        if name(e) == "context":
+            p, seg, ident = {}, False, ""
+            for x in e.iter():
+                n = name(x)
+                if n in ("segment", "scenario"):
+                    seg = True
+                elif n == "identifier":
+                    ident = (x.text or "").strip()
+                elif n in ("instant", "startDate", "endDate"):
+                    p[n] = (x.text or "").strip()[:10]
+            if not seg:
+                ctx[e.get("id")], who[e.get("id")] = p, int(ident) if ident.isdigit() else 0
+        elif name(e) == "unit":
+            m = [(x.text or "").strip().split(":")[-1] for x in e.iter() if name(x) == "measure"]
+            if len(m) == 1:
+                unit[e.get("id")] = m[0]
+    mine = {k for k, v in who.items() if v == cik} or set(who)
+    out = {}
+    for e in root:
+        c = e.get("contextRef")
+        if c not in mine or name(e) not in KEEP or e.get("unitRef") not in unit:
+            continue
+        ns = e.tag.lower()
+        tax = "us-gaap" if "us-gaap" in ns else "ifrs-full" if "ifrs" in ns else None
+        try:
+            v = float(e.text)
+        except (TypeError, ValueError):
+            continue
+        p = ctx[c]
+        if tax and ("instant" in p or ("startDate" in p and "endDate" in p)):
+            f = dict(val=v, end=p.get("instant") or p["endDate"], form=form, filed=filed, accn=accn)
+            if "startDate" in p:
+                f["start"] = p["startDate"]
+            out.setdefault(tax, {}).setdefault(name(e), {"units": {}})["units"].setdefault(unit[e.get("unitRef")], []).append(f)
+    return out
+
+
 _zip = {}
 
 
 def one(job):
-    path, cik = job
+    path, cik, since, extra = job
     z = _zip.get(path) or _zip.setdefault(path, zipfile.ZipFile(path))
+
+    def read(c):
+        try:
+            return json.loads(z.read(f"CIK{c:010d}.json")).get("facts") or {}
+        except KeyError:
+            return {}
     try:
-        return extract(cik, json.loads(z.read(f"CIK{cik:010d}.json")).get("facts") or {})
-    except KeyError:
-        return None
+        facts = merge(read(cik), read(C.PREDECESSOR[cik]) if cik in C.PREDECESSOR else {}, extra)
+        o = extract(cik, facts) or {"cik": cik}
+        o["filings"] = "|".join(recent_filings(facts, since))
+        return o
     except Exception as e:                      # one odd filing must not stop the run, but it is counted in the report
         return {"cik": cik, "error": f"{type(e).__name__}: {e}"[:120]}

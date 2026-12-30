@@ -75,6 +75,15 @@ def main():
     print("5/5 Ranking", flush=True)
     d = R.rank(d)
     n = int(d["rank"].notna().sum())
+    pc = lambda x: "n/a" if pd.isna(x) else f"{x:.0%}"
+    top = d[d["rank"] <= 40].sort_values("rank")
+    txt += "\n".join(["", "## 8. Top 40", ""] + DC.table([[int(r["rank"]), r.symbol, r["name"], f"{r.score:.0f}", f"{r.pe:.1f}", pc(r.needed_growth), pc(r.expected_growth), pc(r.revenue_growth_3y), pc(r.revenue_recent_growth), pc(r.share_growth), f"{int(r.yes)}/{int(r.answered)}",
+                      "n/a" if pd.isna(r.price_score) else f"{r.price_score:.0f}", r.industry, r["alerts"].replace("|", ", ")] for _, r in top.iterrows()],
+                     ["Rank", "Ticker", "Company", "Score", "P/E", "Needs", "Est.", "Sales 3y", "Sales recent", "Shares", "Checklist", "Price", "Industry", "Flags"]))
+    sp = d[d.spec_rank <= 15].sort_values("spec_rank")
+    txt += "\n".join(["", "## 9. Speculative top 15", ""] + DC.table([[int(r.spec_rank), r.symbol, r["name"], f"{r.spec_score:.0f}", pc(r.sales_growth_needed), pc(r.sales_growth_est), f"{r.cash_years:.1f}", pc(r.share_growth), r.industry] for _, r in sp.iterrows()],
+                     ["Rank", "Ticker", "Company", "Score", "Sales growth needed", "Est.", "Cash years", "Shares", "Industry"]))
+    Path("reports/data_check.md").write_text(txt)
     if n == 0:
         S.stop("no stock could be ranked, so the last ranking was kept. Send Claude reports/data_check.md.")
     old = sorted(p for p in (S.DATA / "history").glob("*.csv") if p.stem < str(now.date()))

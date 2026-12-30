@@ -1,7 +1,7 @@
 """Joins the two sources, screens every stock, and reports whether the data can be trusted."""
 import os, sys
 from concurrent.futures import ProcessPoolExecutor
-from datetime import date
+from datetime import date, timedelta
 from pathlib import Path
 import numpy as np, pandas as pd
 sys.path.insert(0, str(Path(__file__).parent))
@@ -15,7 +15,9 @@ def kind(ind, rh_type=""):
     s = str(ind or "").lower()
     if "real estate investment trust" in s or rh_type == "reit":
         return "REIT"
-    if "bank" in s or "savings" in s:
+    if "investment banks" in s or "financial conglomerates" in s or "finance/rental" in s or "savings" in s:
+        return "Lender/Broker"
+    if "bank" in s:
         return "Bank"
     if "insurance" in s and "broker" not in s and "service" not in s:
         return "Insurer"
@@ -33,10 +35,16 @@ def build(u, f, tick, facts_path):
     d["key"] = d.symbol.map(S.norm)
     d = d.merge(tick, on="key", how="left")
     ciks = sorted(d.cik.dropna().astype(int).unique())
+    since = str(date.today() - timedelta(460))
     with ProcessPoolExecutor(os.cpu_count()) as ex:
-        res = [r for r in ex.map(F.one, [(str(facts_path), c) for c in ciks], chunksize=20) if r]
+        res = {r["cik"]: r for r in ex.map(F.one, [(str(facts_path), c, since, None) for c in ciks], chunksize=20)}
+        vol = d.average_volume_30_days.fillna(d.average_volume) * d.market_cap / d.shares_outstanding
+        want = d[(d.market_cap >= C.MIN_MARKET_CAP) & (vol >= C.MIN_DOLLAR_VOLUME) & d.cik.notna()].cik.astype(int).unique()
+        extra, gaps = S.fill_gaps({int(c): set(res[c].get("filings", "").split("|")) for c in want}, since)
+        res.update({r["cik"]: r for r in ex.map(F.one, [(str(facts_path), c, since, x) for c, x in extra.items()])})
+    res = [{k: v for k, v in r.items() if k != "filings"} for r in res.values()]
     fin = pd.DataFrame(res, columns=None if res else ["cik"])
-    for c in ("error", "years", "data_through", "currency", "share_growth", "revenue", "net_income", "net_income_3y_avg", "fcf", "roic", "revenue_growth_3y", "standard", "ebit", "da"):
+    for c in ("error", "years", "data_through", "currency", "share_growth", "revenue", "net_income", "net_income_3y_avg", "fcf", "roic", "revenue_growth_3y", "standard", "ebit", "da", "revenue_recent_growth", "ocf"):
         if c not in fin:
             fin[c] = np.nan
     for c in fin:
@@ -50,7 +58,9 @@ def build(u, f, tick, facts_path):
     d["kind"] = [kind(i, t) for i, t in zip(d.industry, d.type)]
     d["age"] = (pd.Timestamp(date.today()) - pd.to_datetime(d.data_through)).dt.days
     d["foreign"] = (d.type == "adr") | (d.standard == "IFRS") | (d.currency.fillna("USD") != "USD")
-    return d.copy()
+    d = d.copy()
+    d.attrs["gaps"] = gaps
+    return d
 
 
 def screen(d):
@@ -64,6 +74,10 @@ def screen(d):
     spike = reg & (d.net_income_3y_avg > 0) & (used > ceiling)
     used = used.where(~spike, ceiling)
     d["spike_trimmed"] = spike
+    # One bad year from write-offs (Gilead 2026): judge the P/E on the 3-year average profit while cash flow still supports it
+    charge = reg & usd & (d.net_income_3y_avg > 0) & (d.net_income < 0.6 * d.net_income_3y_avg) & (d.fcf >= 0.8 * d.net_income_3y_avg) & (d.revenue_recent_growth > -0.05)
+    used = used.where(~charge, d.net_income_3y_avg)
+    d["charge_smoothed"] = charge
     ffo = (d.kind == "REIT") & d.da.notna()
     used = used.where(~ffo, d.net_income + d.da)             # REITs: profit plus depreciation, close to FFO
     d["pe"] = (d.market_cap / used).where((used > 0) & usd)
@@ -76,15 +90,15 @@ def screen(d):
     d["exit_pe"] = pd.concat([d.pe, d.industry_pe], axis=1).min(axis=1).clip(upper=C.EXIT_PE_CAP).where(d.pe.notna())   # a higher P/E is never assumed
     d["needed_growth"] = needed_growth(d.pe, d.exit_pe, d.share_growth.fillna(0), d.dividend_yield.fillna(0) / 100)
     old = d.age > np.where(d.foreign, C.MAX_REPORT_AGE_FOREIGN, C.MAX_REPORT_AGE_US)
-    unprof = ~((d.net_income > 0) & (d.net_income_3y_avg > 0)) & ~((d.kind == "REIT") & (d.net_income + d.da.fillna(0) > 0))
+    unprof = ~((d.net_income > 0) & (d.net_income_3y_avg > 0)) & ~charge & ~((d.kind == "REIT") & (d.net_income + d.da.fillna(0) > 0))
     rules = [("No market cap on Robinhood", d.market_cap.isna()), ("Second share class", d.duplicate),
              ("Under $2B market cap", d.market_cap < C.MIN_MARKET_CAP), ("Too thinly traded", ~(d.dollar_volume >= C.MIN_DOLLAR_VOLUME)),
              ("No SEC financials", d.years.isna() | (d.years == 0) | d.net_income.isna()), ("Latest report too old", old),
              ("Under 3 years of filings", d.years < C.MIN_FISCAL_YEARS), ("SPECULATIVE", unprof),
-             ("Diluting over 5% a year", d.share_growth > C.MAX_SHARE_GROWTH),
-             ("Negative free cash flow", (d.kind == "Regular") & ~(d.fcf > 0)),
+             ("Diluting over 5% a year", d.share_growth > np.where(d.kind == "REIT", C.MAX_SHARE_GROWTH_REIT, C.MAX_SHARE_GROWTH)),
+             ("Negative free cash flow", reg & ~(d.fcf > 0) & ~(C.HEAVY_INVESTORS & (d.ocf > 0) & (d.roic >= C.HEAVY_MIN_ROIC))),
              ("No usable P/E", d.pe.isna()), (TOO_MUCH, d.needed_growth > C.MAX_NEEDED_GROWTH)]
-    d["status"] = np.select([m.fillna(False).to_numpy(bool) for _, m in rules], [n for n, _ in rules], "CORE")
+    d["status"] = np.select([pd.Series(m, index=d.index).fillna(False).to_numpy(bool) for _, m in rules], [n for n, _ in rules], "CORE")
     return d.copy()
 
 
@@ -98,15 +112,20 @@ def table(rows, head):
 
 def report(allrows, d, failed, backup):
     big = d[(d.market_cap >= C.MIN_MARKET_CAP) & ~d.duplicate]
+    big = big[big.status != "Too thinly traded"]
     usable = big[~big.status.isin(["No SEC financials", "Latest report too old"])]
-    t = big[(big.currency == "USD") & (big.type != "adr") & (big.net_income > 0) & (big.pe_ratio > 0)]
+    t = big[(big.kind != "REIT") & (big.currency == "USD") & (big.type != "adr") & (big.net_income > 0) & (big.pe_ratio > 0)]
     off = (t.market_cap / t.net_income / t.pe_ratio - 1).abs()
     ok1, ok2 = len(usable) / max(len(big), 1), (off <= C.PE_TOLERANCE).mean() if len(t) else 0
     good = ok1 >= C.PASS_USABLE and ok2 >= C.PASS_PE_MATCH and failed == 0
     L = [f"# Data check, {date.today()}", "", f"## Verdict: {'PASS' if good else 'NEEDS WORK'}", ""]
-    L += table([["$2B+ stocks with usable, current SEC data", f"{ok1:.0%} ({len(usable):,} of {len(big):,})", f"{C.PASS_USABLE:.0%}"],
-                [f"My P/E within {C.PE_TOLERANCE:.0%} of Robinhood's", f"{ok2:.0%} of {len(t):,}", f"{C.PASS_PE_MATCH:.0%}"],
+    L += table([["$2B+ stocks that trade enough, with usable, current SEC data", f"{ok1:.1%} ({len(usable):,} of {len(big):,})", f"{C.PASS_USABLE:.0%}"],
+                [f"P/E from filings within {C.PE_TOLERANCE:.0%} of Robinhood's (REITs excluded)", f"{ok2:.1%} of {len(t):,}", f"{C.PASS_PE_MATCH:.0%}"],
                 ["Robinhood batches that failed", failed, 0]], ["Test", "Result", "Needed"])
+    g = d.attrs.get("gaps") or {}
+    if g:
+        names = big[big.cik.isin(g["unread"])].sort_values("market_cap", ascending=False).symbol.head(15)
+        L += [f"Filings missing from the SEC's bulk file: {g['found']:,}. Read directly: {g['filled']:,}. Couldn't be read: {len(g['unread'])}" + (f" ({', '.join(names)})" if len(names) else "") + f". Companies not checked: {g['unchecked']}.", ""]
     if backup:
         L += ["**Robinhood's list didn't load, so this used the saved backup.**", ""]
     L += ["## 1. What Robinhood lists", ""]
@@ -117,9 +136,9 @@ def report(allrows, d, failed, backup):
     L += ["## 2. Where stocks leave", ""]
     order = d.status.value_counts()
     L += table([[k, f"{v:,}", ", ".join(d[d.status == k].sort_values("market_cap", ascending=False).symbol.head(5))] for k, v in order.items()], ["Result", "Stocks", "Largest"])
-    L += ["`CORE` gets ranked. `SPECULATIVE` gets its own list and score.", "", "## 3. Data available, $2B+ stocks", ""]
+    L += ["`CORE` gets ranked. `SPECULATIVE` gets its own list and score.", "", "## 3. Data available, $2B+ stocks that trade enough", ""]
     names = {"revenue": "1, 2, 12", "gross_profit": "2, 11, 13", "ebit": "11", "net_income": "11", "fcf": "2, 11", "roic": "2, 11, 13, 15", "rnd": "6, 7, 8", "sbc": "14", "share_growth": "14", "revenue_growth_3y": "1, 2"}
-    ks = ["Regular", "Bank", "Insurer", "REIT"]
+    ks = ["Regular", "Bank", "Lender/Broker", "Insurer", "REIT"]
     L += table([[n, q] + [pct(big[(big.kind == k)].get(n, pd.Series(dtype=float)).notna().sum(), (big.kind == k).sum()) for k in ks] for n, q in names.items()], ["Number", "Checklist"] + [f"{k} ({(big.kind == k).sum():,})" for k in ks])
     L += ["Missing R&D usually means the company reports none.", "", "## 4. Growth needed for 2.1x, CORE plus those needing too much", ""]
     q = d[d.status.isin(["CORE", TOO_MUCH])]
@@ -129,7 +148,7 @@ def report(allrows, d, failed, backup):
     L += ["## 5. CORE by sector", ""] + table([[k, v] for k, v in d[d.status == "CORE"].sector.value_counts().items()], ["Sector", "Stocks"])
     L += ["## 6. Spot check", ""]
     m = lambda x: "n/a" if pd.isna(x) else f"{x / 1e9:,.1f}B"
-    s = d[d.symbol.isin(["AAPL", "MSFT", "JPM", "COST", "NVDA", "O", "PGR", "TSM", "ASML", "SHOP", "PLTR", "CROX"])]
+    s = d[d.symbol.isin(["AAPL", "MSFT", "JPM", "COST", "NVDA", "O", "PGR", "TSM", "ASML", "SHOP", "PLTR", "CROX", "XOM", "C", "NEE", "GILD", "MS"])]
     L += table([[r.symbol, r.currency, r.data_through, m(r.market_cap), m(r.revenue), m(r.net_income), m(r.fcf), "n/a" if pd.isna(r.pe) else f"{r.pe:.1f}", r.pe_ratio, r.status] for r in s.itertuples()],
                ["Ticker", "Currency", "Data through", "Market cap", "Revenue", "Net income", "FCF", "My P/E", "Robinhood P/E", "Result"])
     L += ["## 7. Largest problems to fix", ""]

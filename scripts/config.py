@@ -10,6 +10,10 @@ MAX_NEEDED_GROWTH = 0.50             # per year
 EXIT_PE_CAP = 35                     # year-5 P/E is never assumed above this
 TOP_N_FLAG = 25                      # flag the largest companies
 VALUE_CHECKS = 15                    # how many get the full /value checklist
+MAX_SHARE_GROWTH_REIT = 0.05         # REITs must pay out most profit, so they issue shares to grow. 0.10 would let more in
+HEAVY_INVESTORS = False              # True = keep profitable companies whose free cash flow is negative only because of heavy investment
+HEAVY_MIN_ROIC = 0.10                # ...if they earn at least this on their capital
+PREDECESSOR = {2115436: 34088}       # company re-registered under a new SEC number: new -> old (Exxon Mobil, July 2026)
 INDUSTRY_BAR = 0.08                  # checklist question 1
 WEIGHTS = dict(gap=0.50, checklist=0.35, price=0.15)
 SPEC_WEIGHTS = dict(growth=0.40, margin=0.20, cash=0.20, dilution=0.20)

@@ -125,3 +125,67 @@ def spy_price():
         return float(js["results"][0]["last_trade_price"])
     except (TypeError, KeyError, IndexError, ValueError):
         return None
+
+
+_ses = requests.Session()
+
+
+def sec_get(url, tries=4):
+    """One SEC page, kept under its limit of 10 requests a second."""
+    for k in range(tries):
+        time.sleep(0.13)
+        try:
+            r = _ses.get(url, headers=UA_SEC, timeout=60)
+            if r.ok:
+                return r
+            if r.status_code == 404:
+                return None
+        except requests.RequestException:
+            pass
+        time.sleep(3 * (k + 1))
+    return None
+
+
+def fill_gaps(have, since):
+    """The SEC's bulk file permanently lacks some filings (Citigroup, TSMC...). Finds them and reads each from the filing itself.
+    have = {cik: set of filing numbers in the bulk file}. Returns {cik: facts} plus counts."""
+    import financials as F
+    cache_file = DATA / "filled.json"
+    cache = json.loads(cache_file.read_text()) if cache_file.exists() else {}
+    keep, extra, st = {}, {}, dict(found=0, filled=0, unread=[], unchecked=0)
+    for i, (cik, got) in enumerate(sorted(have.items())):
+        if i % 250 == 0:
+            print(f"   checking for missing filings: {i:,} of {len(have):,}", flush=True)
+        r = sec_get(f"https://data.sec.gov/submissions/CIK{cik:010d}.json")
+        try:
+            q = r.json()["filings"]["recent"]
+        except (AttributeError, ValueError, KeyError):
+            st["unchecked"] += 1
+            continue
+        for j, form in enumerate(q["form"]):
+            accn = q["accessionNumber"][j]
+            if form not in ("10-K", "10-Q", "20-F", "40-F") or q["filingDate"][j] < since or accn in got or not q["isXBRL"][j]:
+                continue
+            st["found"] += 1
+            facts = cache.get(accn)
+            if facts is None:
+                base = f"https://www.sec.gov/Archives/edgar/data/{cik}/{accn.replace('-', '')}/"
+                x = sec_get(base + q["primaryDocument"][j].rsplit(".", 1)[0] + "_htm.xml", 2)
+                if x is None:
+                    ix = sec_get(base + "index.json", 2)
+                    names = [y["name"] for y in ix.json()["directory"]["item"]] if ix else []
+                    pick = [n for n in names if n.endswith("_htm.xml")]
+                    x = sec_get(base + pick[0], 2) if pick else None
+                try:
+                    facts = F.instance(x.content, cik, form, q["filingDate"][j], accn) if x else {}
+                except Exception as e:
+                    print(f"   could not read {base}: {type(e).__name__}", flush=True)
+                    facts = {}
+            if facts:
+                keep[accn] = facts
+                extra[cik] = F.merge(extra.get(cik), facts)
+                st["filled"] += 1
+            else:
+                st["unread"].append(cik)
+    cache_file.write_text(json.dumps(keep, separators=(",", ":")))
+    return extra, st

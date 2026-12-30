@@ -78,7 +78,7 @@ def checklist(d, P):
     roic = lambda e, q, b, h: ratio(e * .79, q + b.fillna(0) - h.fillna(0)).clip(-1, 1)
     d_roic = roic(e0, q0, b0, h0) - roic(e3, q3, b3, h3)
     R = col(d, "roic").clip(-1, 1)
-    money = d.kind.isin(["Bank", "Insurer"])
+    money = d.kind.isin(["Bank", "Insurer", "Lender/Broker"])
     d_roe = ratio(col(d, "net_income_y0"), q0) - ratio(back(d, "net_income")[1], q3)
     q = pd.DataFrame(index=d.index)
     q["Q1"] = line(P.median(col(d, "revenue_growth_3y")), 0, 2 * C.INDUSTRY_BAR)
@@ -150,7 +150,7 @@ def rank(d):
     big["score"] = (W["gap"] * big.gap_score + W["checklist"] * big.checklist + W["price"] * big.price_score.fillna(50)).where(core)
 
     # Speculative: judged on sales growth, margin progress, cash and dilution, only against each other
-    sp = (big.status == "SPECULATIVE") & (big.kind == "Regular") & usd & (big.revenue >= C.SPEC_MIN_SALES)
+    sp = (big.status == "SPECULATIVE") & big.kind.isin(["Regular", "Lender/Broker"]) & usd & (big.revenue >= C.SPEC_MIN_SALES)
     nm = ratio(big.net_income, big.revenue)
     margin = P.median(nm.where(nm > 0)).fillna(.10).clip(.05, .25)
     exitpe = big.industry_pe.fillna(25).clip(upper=C.EXIT_PE_CAP)
@@ -178,7 +178,7 @@ def rank(d):
     d["why"] = [why(r) if r.status == "CORE" else "" for _, r in d.iterrows()]
     topcap = d[~d.duplicate].market_cap.rank(ascending=False) <= C.TOP_N_FLAG
     off = (d.market_cap / d.net_income / d.pe_ratio - 1).abs() > .5
-    F = [("Top 25 size", topcap.reindex(d.index, fill_value=False)), ("Foreign filer", d.foreign), ("One-time gain trimmed", d.gain_trimmed), ("Profit spike trimmed", d.spike_trimmed),
+    F = [("Top 25 size", topcap.reindex(d.index, fill_value=False)), ("Foreign filer", d.foreign), ("One-time gain trimmed", d.gain_trimmed), ("Profit spike trimmed", d.spike_trimmed), ("One-time charge smoothed", d.charge_smoothed),
          ("P/E mismatch", off & (d.currency == "USD") & (d.net_income > 0) & (d.pe_ratio > 0)), ("Few checklist answers", d.answered < 6)]
     d["alerts"] = ""
     for n, m in F:
