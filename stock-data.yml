@@ -1,0 +1,38 @@
+name: Stock data
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: "15 8 * * 1,5"
+      timezone: "America/Chicago"
+    - cron: "43 8 * * 1,5"
+      timezone: "America/Chicago"
+permissions:
+  contents: write
+concurrency:
+  group: stock-data
+  cancel-in-progress: false
+jobs:
+  rank:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v5
+        with: { ref: "${{ github.ref_name }}" }
+      - uses: actions/setup-python@v6
+        with: { python-version: "3.12" }
+      - run: pip install -q pandas numpy requests
+      - name: Rank stocks
+        env:
+          EVENT: ${{ github.event_name }}
+          SEC_CONTACT: ${{ secrets.SEC_CONTACT }}
+          DISCORD_WEBHOOK: ${{ secrets.DISCORD_WEBHOOK }}
+        run: python scripts/run.py
+      - name: Save results
+        if: always()
+        run: |
+          git config user.name "ranker-bot"; git config user.email "ranker-bot@users.noreply.github.com"
+          [ -d data ] && git add data
+          [ -d reports ] && git add reports
+          [ -f reports/data_check.md ] && cat reports/data_check.md >> "$GITHUB_STEP_SUMMARY"
+          git diff --cached --quiet && { echo "nothing new"; exit 0; }
+          git commit -q -m "Rankings"; git pull -q --rebase --autostash || true; git push

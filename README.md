@@ -1,4 +1,4 @@
-# Gameplan-Ranker, v1.0
+# Gameplan-Ranker, v1.1
 
 Ranks Robinhood-tradable stocks by how plausibly each can reach **2.1x in 5 years (16.0% a year)**. Runs itself Mondays and Fridays before 9 AM Central. The scoring design is in `PLAN.md`.
 
@@ -9,7 +9,7 @@ Already set up v0.1? Do steps 2 and 3 again (they replace the old files), then c
 2. **Files:** unzip, then Add file → Upload files → drag in everything inside the folder → Commit.
 3. **Workflow:** Add file → Create new file → name it exactly `.github/workflows/stock-data.yml` → paste everything from `stock-data.yml` → Commit. (From v0.1: open that file, pencil icon, replace everything.)
 4. **Permission:** Settings → Actions → General → Workflow permissions → Read and write → Save.
-5. **First run:** Actions → Stock data → Run workflow. When it's green, open `reports/data_check.md` and send the page to Claude.
+5. **SEC contact email, then first run:** Settings → Secrets and variables → Actions → New repository secret → name `SEC_CONTACT` → value: a real email address of yours (not a GitHub noreply one). The SEC requires one; the secret keeps it out of the public repo. Then Actions → Stock data → Run workflow. When it's green, open `reports/data_check.md` and send the page to Claude.
 6. **Token for the Run now button:** GitHub profile picture → Settings → Developer settings → Personal access tokens → Fine-grained tokens → Generate new token. Repository access: Only select repositories → `Gameplan-Ranker`. Permissions → Actions → **Read and write**. Copy it. Don't share it, including with Claude.
 7. **Site:** share.streamlit.io → Create app → pick the repo, branch `main`, file `app.py` → Advanced settings → Secrets, paste this with your token → Deploy:
    ```
@@ -44,7 +44,8 @@ Already set up v0.1? Do steps 2 and 3 again (they replace the old files), then c
 | Problem | Fix |
 |---|---|
 | `STOPPED: Robinhood's stock list didn't load` | Run again in an hour. If it repeats, Robinhood may be blocking GitHub: tell Claude |
-| `STOPPED: The SEC...` | Same |
+| `STOPPED: the SEC_CONTACT secret...` | Setup step 5 |
+| `STOPPED: The SEC...` | Send Claude the lines above it |
 | `Save results` fails (403) | Setup step 4 |
 | Run now says GitHub refused | Redo step 6; the token needs Actions: Read and write, and tokens expire |
 | A scheduled run is late | GitHub's timer can lag. A backup starts at 8:43; Run now always works |
