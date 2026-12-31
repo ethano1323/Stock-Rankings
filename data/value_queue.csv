@@ -44,7 +44,7 @@ rank,symbol,name,data_through,needs_check,reason
 47,DAVE,Dave,2026-09-30,no,
 48,TMDX,TransMedics Group,2026-09-30,no,new to the top 50
 50,HALO,Halozyme Therapeutics,2026-09-30,no,
-51,USLM,United States Lime & Minerals,2026-09-30,yes,new to the top 50
+51,USLM,United States Lime & Minerals,2026-09-30,no,new to the top 50
 53,PLMR,Palomar Holdings,2026-09-30,no,
 54,AFRM,Affirm,2026-09-30,no,
 55,GOOGL,Alphabet Class A,2026-09-30,yes,new to the top 50
