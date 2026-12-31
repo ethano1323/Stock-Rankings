@@ -42,7 +42,7 @@ OVERALL POSITION: Overweight
 BASE: 1.9x
 BULL: 3.5x
 CONVICTION: B- (deep moat, but peak-cycle uncertainty, control weaknesses and open federal probes)
-SUMMARY: Dominant AI platform at about 8x next-year profit even after a 20% estimate cut; key risks are an AI spending peak, custom chips and the export and CEO probes.
+SUMMARY: Dominant AI platform at about 10x next-year profit even after a 20% estimate cut; key risks are an AI spending peak, custom chips and the export and CEO probes.
 
 5-YEAR MATH: Start with FY28 consensus EPS $16.62, cut 20% to $13.30; grow 6% a year for 4 years (about 3% profit growth plus 3% buybacks) to $16.79 in FY32; at 15x = $252, plus about $6 of dividends = $258 / $136.58 = 1.9x. Bull: $16.62 growing 10% a year to $24.33, at 20x = $487 plus $6 = 3.6x, rounded down to 3.5x. Consensus is normalized EPS, so the $25.5B of nine-month equity gains is excluded.
 
