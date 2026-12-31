@@ -33,7 +33,7 @@ rank,symbol,name,data_through,needs_check,reason
 35,APP,AppLovin,2026-09-30,no,new to the top 50
 36,PODD,Insulet,2026-09-30,no,new to the top 50
 37,TGTX,TG Therapeutics,2026-09-30,no,new to the top 50
-38,MNDY,Monday.com,2025-12-31,yes,new to the top 50
+38,MNDY,Monday.com,2025-12-31,no,new to the top 50
 39,HRMY,Harmony Biosciences,2026-09-30,yes,rating rules changed
 40,RMBS,Rambus,2026-09-30,yes,new to the top 50
 41,DELL,Dell,2026-10-30,yes,new to the top 50
