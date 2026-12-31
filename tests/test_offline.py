@@ -50,7 +50,7 @@ assert S.norm("BRK.B") == S.norm("BRK-B")
 
 # negative free cash flow: kept only if operations make cash and capital earns 10%+; REITs may issue up to 10% a year
 def row(**k): return dict(dict(url="u", symbol="S", type="stock", kind="Regular", industry="I", currency="USD", market_cap=1e10, pe_ratio=20., net_income=5e8, net_income_3y_avg=4.5e8, ebit=7e8, da=1e8, fcf=-1e8, ocf=9e8, roic=.2,
-    revenue_growth_3y=.1, revenue_recent_growth=.1, share_growth=0., dividend_yield=0., duplicate=False, sector="Tech", revenue=5e9, sales_drop=None, usual_margin=.1, debt=0., cash=0., st_inv=0., equity=4e9, gross_profit=2e9, dollar_volume=1e8, years=5, age=90, foreign=False), **k)
+    revenue_growth_3y=.1, revenue_recent_growth=.1, share_growth=0., dividend_yield=0., duplicate=False, sector="Tech", share_growth_1y=np.nan, forward_pe=20., eps_run=1., no_estimate=False, forward_eps_growth=.2, revenue=5e9, sales_drop=None, usual_margin=.1, debt=0., cash=0., st_inv=0., equity=4e9, gross_profit=2e9, dollar_volume=1e8, years=5, age=90, foreign=False), **k)
 z = DC.screen(pd.DataFrame([row(), row(roic=.05), row(ocf=-1e8), row(kind="REIT", share_growth=.08), row(kind="REIT", share_growth=.12), row(fcf=4e8, share_growth=.08)]))
 assert z.status.tolist() == ["CORE", "Negative free cash flow", "Negative free cash flow", "CORE", "Diluting too fast", "Diluting too fast"], z.status.tolist()
 assert z.heavy.tolist() == [True, False, False, False, False, False]
@@ -86,6 +86,11 @@ near(one(.161, .37, True), .5); near(one(.243, .37, True), .25, 1e-3); assert on
 v = company(share_mult=1.02)["facts"]["us-gaap"]; r_ = v["Revenues"]["units"]["USD"]; ly = max(x["end"][:4] for x in r_ if x["form"] == "10-K")
 for y, n in ((int(ly), 100.), (int(ly) + 1, 130.)): r_.append(fx(n, f"{y}-07-01", f"{y}-09-30", "10-Q", f"{int(ly) + 1}-11-01", "Q"))
 o = F.extract(1, {"us-gaap": v}); near(o["revenue_quarter_growth"], .3); near(o["share_growth_1y"], .02, 1e-3)
+
+# forward numbers: NU's real figures give a forward P/E near 13; a jump in estimates counts; missing estimates are flagged
+z = DC.forward(pd.DataFrame(dict(symbol=["NU", "NONE"], market_cap=[6.198e10, 1e10], shares_outstanding=[4.83e9, 1e8], revenue_quarter_growth=[np.nan, .2], revenue_recent_growth=[.37, .2], revenue_growth_3y=[.49, .2])),
+    {"NU": [[2025, 3, .15, .17], [2025, 4, .18, .181], [2026, 1, .19, .178], [2026, 2, .19, .216], [2026, 3, .22, .22], [2026, 4, .24, None]]})
+assert 12 < z.forward_pe[0] < 14 and z.no_estimate.tolist() == [False, True]; near(z.eps_growth_next[0], .24 / .181 - 1); near(z.forward_growth[1], .16)
 
 # full run
 co = {1: company(), 2: company(ni=-1e9), 3: company(share_mult=1.12), 4: company(cash_ok=False), 5: company(tax="ifrs-full", unit="EUR"), 6: company(), 7: company(), 8: {"facts": {"us-gaap": {"Assets": {"units": {"USD": [{"val": 1}]}}}}}}
@@ -124,7 +129,7 @@ if __name__ == "__main__":
     with zipfile.ZipFile("f.zip", "w") as z:
         for c, js in co.items(): z.writestr(f"CIK{c:010d}.json", json.dumps(js))
     S.sec_get = fake_sec
-    S.eps_estimates = lambda syms: ({s: [[2025, 4, .2, .2], [2026, 1, .2, .2], [2026, 2, .2, .2], [2026, 3, .2, .2], [2026, 4, .25, None]] for s in syms}, 0)
+    S.eps_estimates = lambda syms: ({s: [[2025, 4, 2.4, 2.4], [2026, 1, 2.5, 2.5], [2026, 2, 2.5, 2.5], [2026, 3, 2.6, 2.6], [2026, 4, 2.7, None]] for s in syms}, 0)
     S.get_json, S.sec_facts, S.time.sleep = fake, lambda p: Path("f.zip"), lambda s: None
     S.CONTACT = "123+me@users.noreply.github.com"
     try: S.check_contact(); raise AssertionError("noreply address accepted")
@@ -134,7 +139,7 @@ if __name__ == "__main__":
     RUN.main()
     r = pd.read_csv("data/rankings.csv").set_index("symbol")
     want = {"GOOD": "CORE", "GOOD.B": "Second share class", "LOSS": "SPECULATIVE", "DILU": "Diluting too fast", "BURN": "Negative free cash flow", "EURO": "CORE", "TINY": "Under $2B market cap",
-            "RICH": "Needs over 50% growth a year", "NOFIL": "No SEC financials", "ODD": "No SEC financials"}
+            "RICH": "Forward P/E over 60", "NOFIL": "No SEC financials", "ODD": "No SEC financials"}
     got = r.status.to_dict(); assert got == want, {k: (got.get(k), v) for k, v in want.items() if got.get(k) != v}
     assert "Read directly: 1." in Path("reports/data_check.md").read_text() and list(json.loads(Path("data/filled.json").read_text())) == ["X-2"]
     g = r.loc["GOOD"]
@@ -144,7 +149,7 @@ if __name__ == "__main__":
     assert r["rank"].notna().sum() == 2 and r.spec_rank.notna().sum() == 1 and "Foreign filer" in r.loc["EURO"].alerts
     qd = pd.read_csv("data/value_queue.csv"); assert len(qd) == 0        # neither made-up stock is a candidate
     # a checked stock isn't repeated until earnings or 30 days
-    t = date.today(); vc = pd.DataFrame([dict(symbol="A", date=str(t), data_through="x", rules=2), dict(symbol="B", date=str(t), data_through="old", rules=2), dict(symbol="E", date=str(t - timedelta(31)), data_through="x", rules=2), dict(symbol="R", date=str(t), data_through="x", rules="")])
+    t = date.today(); vc = pd.DataFrame([dict(symbol="A", date=str(t), data_through="x", rules=3), dict(symbol="B", date=str(t), data_through="old", rules=3), dict(symbol="E", date=str(t - timedelta(31)), data_through="x", rules=3), dict(symbol="R", date=str(t), data_through="x", rules="")])
     z = RUN.queue(pd.DataFrame([dict(rank=i + 1, symbol=k, name=k, data_through="x", candidate=k != "Z") for i, k in enumerate("AZBENR")]), vc, t)
     assert z.needs_check.tolist() == ["no", "yes", "yes", "yes", "yes"] and "Z" not in set(z.symbol) and z.reason.iloc[-1] == "rating rules changed", z
     S.robinhood_list = lambda: None                                    # Robinhood down: backup list is used

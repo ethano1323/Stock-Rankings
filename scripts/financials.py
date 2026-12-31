@@ -192,6 +192,8 @@ def extract(cik, facts):
         prior = [k for k in qs if abs(days(k[1], last[1]) - 365) <= 12 and ev[k][0] > 0]
         o["revenue_quarter_growth"] = ev[last][0] / ev[prior[-1]][0] - 1 if prior else None
     o["share_growth_1y"] = share_growth_1y(tax, SHARES[ix])
+    forms = [(x["end"], str(x.get("form", ""))) for g in ("Assets", "ProfitLoss", "NetIncomeLoss") for xs in (tax.get(g) or {}).get("units", {}).values() for x in xs if str(x.get("form", "")).startswith(ANNUAL)]
+    o["files_abroad"] = float(bool(forms) and max(forms)[1].startswith(("20-F", "40-F")))      # yearly filers get the longer deadline
     o["years"] = max(len(yr["revenue"]), len(yr["net_income"]))
     o["data_through"] = max((o[f + "_asof"] for f in ("revenue", "net_income") if o[f + "_asof"]), default=None)
     o["share_growth"] = share_growth(tax, SHARES[ix])

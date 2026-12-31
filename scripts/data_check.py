@@ -8,7 +8,7 @@ sys.path.insert(0, str(Path(__file__).parent))
 import config as C, sources as S, financials as F
 
 
-TOO_MUCH = f"Needs over {C.MAX_NEEDED_GROWTH:.0%} growth a year"
+TOO_MUCH = f"Forward P/E over {C.GATE_FORWARD_PE}"
 
 
 def kind(ind, rh_type=""):
@@ -44,7 +44,7 @@ def build(u, f, tick, facts_path):
         res.update({r["cik"]: r for r in ex.map(F.one, [(str(facts_path), c, since, x) for c, x in extra.items()])})
     res = [{k: v for k, v in r.items() if k != "filings"} for r in res.values()]
     fin = pd.DataFrame(res, columns=None if res else ["cik"])
-    for c in ("error", "years", "data_through", "currency", "share_growth", "revenue", "net_income", "net_income_3y_avg", "fcf", "roic", "revenue_growth_3y", "standard", "ebit", "da", "revenue_recent_growth", "ocf", "sales_drop", "growth_from_peak", "revenue_growth_5y", "usual_margin", "debt", "cash", "st_inv", "equity", "gross_profit", "revenue_quarter_growth", "share_growth_1y"):
+    for c in ("error", "years", "data_through", "currency", "share_growth", "revenue", "net_income", "net_income_3y_avg", "fcf", "roic", "revenue_growth_3y", "standard", "ebit", "da", "revenue_recent_growth", "ocf", "sales_drop", "growth_from_peak", "revenue_growth_5y", "usual_margin", "debt", "cash", "st_inv", "equity", "gross_profit", "revenue_quarter_growth", "share_growth_1y", "files_abroad"):
         if c not in fin:
             fin[c] = np.nan
     for c in fin:
@@ -57,9 +57,33 @@ def build(u, f, tick, facts_path):
     d["duplicate"] = d.cik.notna() & d.duplicated("cik")
     d["kind"] = [kind(i, t) for i, t in zip(d.industry, d.type)]
     d["age"] = (pd.Timestamp(date.today()) - pd.to_datetime(d.data_through)).dt.days
-    d["foreign"] = (d.type == "adr") | (d.standard == "IFRS") | (d.currency.fillna("USD") != "USD")
+    d["foreign"] = (d.type == "adr") | (d.standard == "IFRS") | (d.currency.fillna("USD") != "USD") | (d.files_abroad == 1)
     d = d.copy()
     d.attrs["gaps"] = gaps
+    return d
+
+
+def forward(d, est):
+    """Forward numbers from free data: analyst EPS for the next quarter (Robinhood) plus the newest sales growth (SEC).
+    Checked against Ethan's Dec 9 sheet: forward P/E within a median 7% for 133 stocks; sales growth is rougher (rank correlation 0.5)."""
+    rows = {}
+    for sym, q in (est or {}).items():
+        done, nxt = [x for x in q if x[3] is not None], [x for x in q if x[3] is None and x[2] is not None]
+        if not nxt or len(done) < 4:
+            continue
+        n = nxt[0]
+        ly = [x for x in q if x[0] == n[0] - 1 and x[1] == n[1]] or [done[-4]]
+        base = max(v for v in ly[0][2:4] if v is not None)
+        rows[sym] = (sum(max(v for v in x[2:4] if v is not None) for x in done[-3:]) + n[2], n[2] / base - 1 if base > 0 else np.nan)
+    e = pd.DataFrame.from_dict(rows, orient="index", columns=["eps_run", "eps_growth_next"]) if rows else pd.DataFrame(columns=["eps_run", "eps_growth_next"], dtype=float)
+    d["eps_run"], d["eps_growth_next"] = d.symbol.map(e.eps_run).astype(float), d.symbol.map(e.eps_growth_next).astype(float)
+    q = d.revenue_quarter_growth.fillna(d.revenue_recent_growth)
+    now = pd.concat([q, d.revenue_recent_growth.fillna(q)], axis=1).mean(axis=1)
+    d["forward_growth"] = (0.03 + 0.50 * now.clip(-.3, 1.2) + 0.15 * d.revenue_growth_3y.clip(-.3, 1)).where(now.notna() & d.revenue_growth_3y.notna())
+    price, g = d.market_cap / d.shares_outstanding, d.eps_growth_next.clip(-.5, 1)
+    d["forward_pe"] = (price / d.eps_run.where(d.eps_run > 0)) * np.exp(-.05 - .15 * now.clip(-.2, 1).fillna(.1) - .15 * g.fillna(0))
+    d["no_estimate"] = d.eps_run.isna()
+    d["forward_eps_growth"] = (.10 + .45 * d.forward_growth.clip(0, .8) + .15 * g.fillna(.1)).clip(.02, .8)
     return d
 
 
@@ -120,13 +144,16 @@ def screen(d):
     old = d.age > np.where(d.foreign, C.MAX_REPORT_AGE_FOREIGN, C.MAX_REPORT_AGE_US)
     unprof = ~((d.net_income > 0) & (d.net_income_3y_avg > 0)) & ~charge & ~((d.kind == "REIT") & (d.net_income + d.da.fillna(0) > 0))
     d["heavy"] = C.HEAVY_INVESTORS & reg & (d.fcf <= 0) & (d.ocf > 0) & (d.roic >= C.HEAVY_MIN_ROIC)
+    unprof = unprof & ~((d.net_income > 0) & (d.eps_run > 0))                 # profitable now and expected to stay so: judged normally even if it lost money before
+    d["forward_pe"] = d.forward_pe.fillna((d.pe / 1.4).where(d.no_estimate))      # no analyst estimate: trailing P/E, scaled by the usual gap
+    d["peg"] = d.forward_pe / (100 * d.forward_eps_growth)
     rules = [("No market cap on Robinhood", d.market_cap.isna()), ("Second share class", d.duplicate),
              ("Under $2B market cap", d.market_cap < C.MIN_MARKET_CAP), ("Too thinly traded", ~(d.dollar_volume >= C.MIN_DOLLAR_VOLUME)),
              ("No SEC financials", d.years.isna() | (d.years == 0) | d.net_income.isna()), ("Latest report too old", old),
              ("Under 3 years of filings", d.years < C.MIN_FISCAL_YEARS), ("High-inflation currency", d.currency.isin(C.HIGH_INFLATION)), ("SPECULATIVE", unprof),
-             ("Diluting too fast", d.share_growth > np.where(d.kind == "REIT", C.MAX_SHARE_GROWTH_REIT, C.MAX_SHARE_GROWTH)),
+             ("Diluting too fast", d.share_growth_1y.fillna(d.share_growth) > np.where(d.kind == "REIT", C.MAX_SHARE_GROWTH_REIT, C.GATE_SHARES)),
              ("Negative free cash flow", reg & (d.sector != "Finance") & ~(d.fcf > 0) & ~d.heavy),
-             ("No usable P/E", d.pe.isna()), (TOO_MUCH, d.needed_growth > C.MAX_NEEDED_GROWTH)]
+             ("No usable P/E", d.pe.isna()), (TOO_MUCH, d.forward_pe > C.GATE_FORWARD_PE)]
     d["status"] = np.select([pd.Series(m, index=d.index).fillna(False).to_numpy(bool) for _, m in rules], [n for n, _ in rules], "CORE")
     return d.copy()
 
@@ -177,7 +204,7 @@ def report(allrows, d, failed, backup):
     L += ["## 5. CORE by sector", ""] + table([[k, v] for k, v in d[d.status == "CORE"].sector.value_counts().items()], ["Sector", "Stocks"])
     L += ["## 6. Spot check", ""]
     m = lambda x: "n/a" if pd.isna(x) else f"{x / 1e9:,.1f}B"
-    s = d[d.symbol.isin(["AAPL", "MSFT", "JPM", "COST", "NVDA", "O", "PGR", "TSM", "ASML", "SHOP", "PLTR", "CROX", "XOM", "C", "NEE", "GILD", "MS", "TM", "MU", "NU", "TOST", "PLTR", "MELI", "SOFI", "IBKR", "AMZN", "ORCL", "WELL"])]
+    s = d[d.symbol.isin(["AAPL", "MSFT", "JPM", "COST", "NVDA", "O", "PGR", "TSM", "ASML", "SHOP", "PLTR", "CROX", "XOM", "C", "NEE", "GILD", "MS", "TM", "MU", "NU", "TOST", "PLTR", "MELI", "SOFI", "APP", "AVGO", "WSE", "GLBE", "RDDT", "IBKR", "AMZN", "ORCL", "WELL"])]
     L += table([[r.symbol, r.currency, r.data_through, m(r.market_cap), m(r.revenue), m(r.net_income), m(r.fcf), "n/a" if pd.isna(r.pe) else f"{r.pe:.1f}", r.pe_ratio, r.status] for r in s.itertuples()],
                ["Ticker", "Currency", "Data through", "Market cap", "Revenue", "Net income", "FCF", "My P/E", "Robinhood P/E", "Result"])
     L += ["## 7. Largest problems to fix", ""]

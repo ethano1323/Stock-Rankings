@@ -1,4 +1,4 @@
-# Gameplan-Ranker, v1.7
+# Gameplan-Ranker, v1.8
 
 Ranks Robinhood-tradable stocks by how plausibly each can reach **2.1x in 5 years (16.0% a year)**. Runs itself Mondays and Fridays before 9 AM Central. The scoring design is in `PLAN.md`.
 

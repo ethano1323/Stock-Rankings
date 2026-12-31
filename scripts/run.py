@@ -8,7 +8,7 @@ sys.path.insert(0, str(Path(__file__).parent))
 import config as C, sources as S, data_check as DC, rank as R
 
 CT = ZoneInfo("America/Chicago")
-OUT = ["rank", "spec_rank", "symbol", "name", "status", "score", "spec_score", "est_multiple", "needed_growth", "expected_growth", "growth_shown", "gap", "odds", "odds_score", "candidate", "quality", "checklist_score", "checklist", "yes", "answered", "price_score", "price_pct",
+OUT = ["rank", "spec_rank", "symbol", "name", "status", "score", "spec_score", "est_multiple", "needed_growth", "expected_growth", "growth_shown", "gap", "odds", "candidate", "missed", "forward_growth", "forward_pe", "peg", "forward_eps_growth", "eps_growth_next", "returns", "s_forward", "s_growth", "s_peg", "s_returns", "s_checklist", "s_odds", "quality", "checklist", "yes", "answered", "price_score",
        "pe", "exit_pe", "industry_pe", "market_cap", "price", "shares_outstanding", "dividend_yield", "share_growth", "revenue", "net_income", "fcf", "roic", "revenue_growth_3y", "revenue_recent_growth", "revenue_quarter_growth", "share_growth_1y", "gross_profit", "ebit", "equity", "usual_margin", "cyclical", "heavy", "sector", "industry", "kind", "type", "market", "foreign",
        "trends", "alerts", "why", "data_through", "sales_growth_needed", "sales_growth_est", "margin_change", "cash_years", "old_rank"] + list(R.QTEXT)
 
@@ -73,20 +73,25 @@ def main():
     want = d[(d.market_cap >= C.MIN_MARKET_CAP) & (d.dollar_volume >= C.MIN_DOLLAR_VOLUME) & ~d.duplicate]
     est, bad = S.eps_estimates(want.symbol.tolist())
     print(f"   estimates for {len(est):,} of {len(want):,}; {bad} failed", flush=True)
-    if est:
+    old_est = S.DATA / "eps_estimates.json"
+    if len(est) < 0.5 * len(want) and old_est.exists():
+        print("::warning::Analyst estimates didn't load, so the last saved ones were used.")
+        est = json.loads(old_est.read_text())
+    elif est:
         (S.DATA / "eps_estimates.json").write_text(json.dumps(est, separators=(",", ":")))
-    d = DC.screen(d)
+    d = DC.screen(DC.forward(d, est))
     txt, good = DC.report(rows, d, failed, backup)
     Path("reports/data_check.md").write_text(txt)
     print("5/5 Ranking", flush=True)
     d = R.rank(d)
     n = int(d["rank"].notna().sum())
     pc = lambda x: "n/a" if pd.isna(x) else f"{x:.0%}"
-    txt += f"\n**Candidates (strong, growing 8%+): {int(d.candidate.sum())} of {n:,} ranked. With 40%+ odds of 2.1x: {int((d.candidate & (d.odds >= .4)).sum())}.**\n"
+    txt += f"\n**Candidates that pass every gate: {int(d.candidate.sum())} of {n:,} ranked. Analyst estimates: {int((~d.no_estimate & d["rank"].notna()).sum()):,}.**\n"
+    m = d[d["rank"].notna() & ~d.candidate].missed.str.split("|").explode().value_counts()
+    txt += "\n" + "\n".join(DC.table([[k, v] for k, v in m.items()], ["Gate missed", "Stocks"]))
     top = d[d["rank"] <= 40].sort_values("rank")
-    txt += "\n".join(["", "## 8. Top 40", ""] + DC.table([[int(r["rank"]), r.symbol, r["name"], f"{r.score:.0f}", f"{r.pe:.1f}", pc(r.odds), pc(r.needed_growth), pc(r.expected_growth), pc(r.revenue_growth_3y), pc(r.revenue_recent_growth), pc(r.share_growth), f"{int(r.yes)}/{int(r.answered)}",
-                      "n/a" if pd.isna(r.price_score) else f"{r.price_score:.0f}", r.industry, r["alerts"].replace("|", ", ")] for _, r in top.iterrows()],
-                     ["Rank", "Ticker", "Company", "Score", "P/E", "Odds", "Needs", "Est.", "Sales 3y", "Sales recent", "Shares", "Checklist", "Price", "Industry", "Flags"]))
+    txt += "\n".join(["", "## 8. Top 40", ""] + DC.table([[int(r["rank"]), r.symbol, r["name"][:30], f"{r.score:.0f}", pc(r.forward_growth), pc(r.revenue_growth_3y), f"{r.forward_pe:.0f}", f"{r.peg:.1f}", pc(r.returns), pc(r.share_growth_1y), pc(r.odds), f"{int(r.yes)}/{int(r.answered)}", r.industry, r["alerts"].replace("|", ", ")] for _, r in top.iterrows()],
+                     ["Rank", "Ticker", "Company", "Score", "Fwd growth", "Sales 3y", "Fwd P/E", "PEG", "ROIC/ROE", "Shares 1y", "Odds", "Checklist", "Industry", "Flags"]))
     sp = d[d.spec_rank <= 15].sort_values("spec_rank")
     txt += "\n".join(["", "## 9. Speculative top 15", ""] + DC.table([[int(r.spec_rank), r.symbol, r["name"], f"{r.spec_score:.0f}", pc(r.sales_growth_needed), pc(r.sales_growth_est), f"{r.cash_years:.1f}", pc(r.share_growth), r.industry, r["alerts"].replace("|", ", ")] for _, r in sp.iterrows()],
                      ["Rank", "Ticker", "Company", "Score", "Sales growth needed", "Est.", "Cash years", "Shares", "Industry", "Flags"]))
@@ -103,7 +108,7 @@ def main():
     h[["list", "rank", "symbol", "score", "price", "market_cap", "shares_outstanding", "spy"]].to_csv(S.DATA / "history" / f"{now.date()}.csv", index=False, float_format="%.8g")
     vc = S.DATA / "value_checks.csv"
     if not vc.exists():
-        vc.write_text("symbol,date,data_through,rating,yes_count,summary,rules\n")
+        vc.write_text("symbol,date,data_through,rating,yes_count,base,bull,conviction,summary,rules\n")
     queue(d, pd.read_csv(vc, keep_default_na=False), now.date()).to_csv(S.DATA / "value_queue.csv", index=False)
     if prev is not None:
         was = set(prev[(prev.list == "core") & (prev["rank"] <= 20)].symbol)

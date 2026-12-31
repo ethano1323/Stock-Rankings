@@ -132,7 +132,7 @@ QTEXT = {"Q1": "industry growth", "Q2": "gaining on rivals", "Q6": "continuous i
 def why(r):
     up = [QTEXT[k] for k in sorted((k for k in QTEXT if pd.notna(r[k]) and r[k] >= 65), key=lambda k: -r[k])[:2]]
     dn = [QTEXT[k] for k in sorted((k for k in QTEXT if pd.notna(r[k]) and r[k] <= 35), key=lambda k: r[k])[:1]]
-    s = f"{r.odds:.0%} odds of 2.1x: needs {r.needed_growth:.0%}/yr, similar companies grew {r.expected_growth:.0%}/yr"
+    s = f"Forward sales growth about {r.forward_growth:.0%}, forward P/E about {r.forward_pe:.0f}, PEG {r.peg:.1f}, {r.odds:.0%} odds of 2.1x" if pd.notna(r.forward_growth) and pd.notna(r.forward_pe) else "Limited forward data"
     return s + (f". Strong: {', '.join(up)}" if up else "") + (f". Weak: {dn[0]}" if dn else "")
 
 
@@ -169,14 +169,30 @@ def rank(d):
     big["price_score"] = average(vs_peers, vs_all)
     core = (big.status == "CORE") & big.gap.notna()
     big["odds"] = odds(big.needed_growth, shown, big.quality, big.cyclical)
-    big["odds_score"] = line(big.odds.where(core), 0, C.FULL_ODDS)
     W = C.WEIGHTS
-    # Odds count at face value (50% is far better than 25%). Checklist and price become percentiles, or they would barely vary between stocks.
+    # Ethan's Dec 9 quant gates. "missed" lists the ones a stock fails.
+    fin = (big.sector == "Finance") & (big.kind != "REIT")
+    ret = big.roic.where(~fin, big.roe).fillna(big.roe)
+    big["returns"] = ret
+    fg, g3 = big.forward_growth, col(big, "revenue_growth_3y")
+    ind = big.industry.fillna("").str.lower()
+    gates = [("sales growth", ((g3 >= C.GATE_GROWTH_3Y) & (fg >= C.GATE_FORWARD)) | (fg >= C.GATE_FORWARD_ALONE)),
+             ("3-yr growth below industry", (g3 >= P.median(g3)) | (fg >= C.STRONG_FORWARD)),
+             ("returns below industry", (ret >= C.NEAR * P.median(ret)) | (ret >= np.where(fin, C.STRONG_RETURN_FIN, C.STRONG_RETURN))),
+             ("free cash flow", (col(big, "fcf") > 0) | fin | (big.kind == "REIT")),
+             ("PEG over 3", big.peg <= C.GATE_PEG), ("forward P/E", (big.forward_pe > 0) & (big.forward_pe <= C.GATE_FORWARD_PE)),
+             ("commodity or memory", ~(ind.map(lambda x: any(w in x for w in C.CYCLICAL)) | big.symbol.isin(C.MEMORY))),
+             ("too few checklist answers", big.answered >= C.MIN_CANDIDATE_ANSWERS)]
+    miss = pd.Series("", index=big.index)
+    for n, ok in gates:
+        miss = miss.where(ok.fillna(False).astype(bool), miss + n + "|")
+    big["missed"] = miss.str.strip("|")
+    big["candidate"] = core & (big.missed == "")
     pc = lambda x: x.where(core).rank(pct=True) * 100
-    big["checklist_score"], big["price_pct"] = pc(big.checklist), pc(big.price_score.fillna(50))
-    big["score"] = (W["odds"] * big.odds_score + W["checklist"] * big.checklist_score + W["price"] * big.price_pct).where(core)
-    # Candidates: a strong business, growing past the 8% bar, with enough answers to judge. They rank first; everyone else follows.
-    big["candidate"] = core & big.quality.fillna(False).astype(bool) & (shown >= C.INDUSTRY_BAR) & (col(big, "revenue_growth_3y") >= C.INDUSTRY_BAR) & (big.answered >= C.MIN_ANSWERS)
+    parts = dict(forward=pc(fg), growth=pc(g3), peg=100 - pc(big.peg), returns=pc(ret), checklist=pc(big.checklist), odds=line(big.odds.where(core), 0, C.FULL_ODDS))
+    for k, v in parts.items():
+        big["s_" + k] = v
+    big["score"] = sum(C.WEIGHTS[k] * v.fillna(35) for k, v in parts.items()).where(core)
 
     # Speculative: judged on sales growth, margin progress, cash and dilution, only against each other
     sp = (big.status == "SPECULATIVE") & (big.kind == "Regular") & (big.sector != "Finance") & usd & (big.revenue >= C.SPEC_MIN_SALES)
@@ -209,7 +225,7 @@ def rank(d):
     d["spec_rank"] = d.spec_score.rank(ascending=False, method="first")
     d["why"] = [why(r) if r.status == "CORE" else "" for _, r in d.iterrows()]
     topcap = d[~d.duplicate].market_cap.rank(ascending=False) <= C.TOP_N_FLAG
-    F = [("Top 25 size", topcap.reindex(d.index, fill_value=False)), ("Foreign filer", d.foreign), ("One-time gain trimmed", d.gain_trimmed), ("Profit spike trimmed", d.spike_trimmed), ("One-time charge smoothed", d.charge_smoothed), ("Heavy investment", d.heavy), ("Cyclical", d.cyclical), ("High debt", d.high_debt), ("Share count unknown", d.share_growth.isna() & d.net_income.notna()),
+    F = [("Top 25 size", topcap.reindex(d.index, fill_value=False)), ("Foreign filer", d.foreign), ("One-time gain trimmed", d.gain_trimmed), ("Profit spike trimmed", d.spike_trimmed), ("One-time charge smoothed", d.charge_smoothed), ("Heavy investment", d.heavy), ("Cyclical", d.cyclical), ("High debt", d.high_debt), ("No analyst estimate", d.no_estimate & d.net_income.notna()), ("China or Hong Kong", d.country.isin(["CN", "HK"])), ("Share count unknown", d.share_growth.isna() & d.net_income.notna()),
          ("P/E from Robinhood", d.pe_from_robinhood & (d.currency == "USD") & (d.net_income > 0) & (d.pe_ratio > 0)), ("Few checklist answers", d.answered < C.MIN_ANSWERS)]
     d["alerts"] = ""
     for n, m in F:
