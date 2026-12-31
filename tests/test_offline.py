@@ -154,9 +154,9 @@ if __name__ == "__main__":
     assert z.needs_check.tolist() == ["no", "yes", "yes", "yes", "yes"] and not {"Z", "U"} & set(z.symbol) and z.reason.iloc[-1] == "rating rules changed", z
     # lasting edge: steady high returns beat a one-year boom; too little history isn't scored
     yrs_ = lambda m, n=6: {**{f"revenue_y{i}": 100. for i in range(n)}, **{f"ebit_y{i}": m[i] for i in range(n)}, **{f"equity_y{i}": 80. for i in range(n)}, **{f"cost_y{i}": 60. for i in range(n)}}
-    dd = pd.DataFrame([dict(kind="Regular", industry="I", sector="T", revenue=100., ebit=25., net_income=20., **yrs_([25.] * 6)), dict(kind="Regular", industry="I", sector="T", revenue=100., ebit=25., net_income=20., **yrs_([25., 6, 5, 5, 4, 5])),
-                       dict(kind="Regular", industry="I", sector="T", revenue=100., ebit=25., net_income=20., **yrs_([25.] * 3, 3))])
-    u_ = RK.durability(dd, RK.Peers(dd)); assert u_[0] > u_[1] + 40 and pd.isna(u_[2]), u_.tolist()
+    dd = pd.DataFrame([dict(kind="Regular", industry="I", sector="T", revenue=100., ebit=25., net_income=20., **yrs_([25.] * 6)), dict(kind="Regular", industry="I", sector="T", revenue=100., ebit=25., net_income=20., **yrs_([25., 4, 14, 5, 15, 5])),
+                       dict(kind="Regular", industry="I", sector="T", revenue=100., ebit=25., net_income=20., **yrs_([25.] * 3, 3)), dict(kind="Regular", industry="I", sector="T", revenue=100., ebit=25., net_income=20., **yrs_([25., 22., 20., 8., -5., -20.]))])
+    u_ = RK.durability(dd, RK.Peers(dd)); assert u_[0] > u_[1] + 30 and pd.isna(u_[2]) and u_[3] > u_[0] - 10, u_.tolist()
     # real forecasts: replace the estimate, move PEG, fail the growth gate when too low, expire, and can be redone without a download
     import rerank
     sc = pd.DataFrame([dict(symbol=k, status="CORE", market_cap=1e10, net_income=1e9, sector="T", industry="I", kind="Regular", type="stock", returns=.3, fcf=1e9, revenue_growth_3y=.2, forward_growth=.3, forward_eps_growth=.25, forward_pe=20., answered=11, yes=8, checklist=c_, durability=60., odds=.3, **{q_: 70. for q_ in RK.QTEXT}) for k, c_ in (("HI", 60.), ("LOW", 90.), ("OLD", 50.))])

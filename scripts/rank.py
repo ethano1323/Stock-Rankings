@@ -126,22 +126,21 @@ def checklist(d, P):
 
 
 def durability(d, P):
-    """Lasting edge, 0-100: returns that held in the worst year, today's margin close to the usual one, and pricing power (gross margin vs. rivals over the years)."""
+    """Lasting edge, 0-100: returns that held through the last 3 full years, profit margin that hasn't slipped, and pricing power (gross margin vs. rivals over the years).
+    Early losses on the way to steady profit don't count against a company (Nu, AppLovin); falling back does."""
     money = d.kind.isin(["Bank", "Insurer", "Lender/Broker"])
     N = range(6)
     rev = [col(d, f"revenue_y{i}") for i in N]
     prof = [col(d, f"ebit_y{i}").where(~money).fillna(col(d, f"net_income_y{i}")) for i in N]
     cap = [col(d, f"equity_y{i}") + (col(d, f"debt_y{i}").fillna(0) - col(d, f"cash_y{i}").fillna(0)).where(~money, 0) for i in N]
-    ret = pd.concat([ratio(p * np.where(money, 1, .79), c).clip(-1, 1).where(c.isna() | (c > 0), np.where(p > 0, 1.0, np.nan)) for p, c in zip(prof, cap)], axis=1)      # capital below zero with a profit: needs no capital
+    # Capital below zero with a profit means the business needs none, so it counts as a full return
+    ret = pd.concat([ratio(p * np.where(money, 1, .79), c).clip(-1, 1).where(~(c <= 0), (p > 0).astype(float)) for p, c in zip(prof, cap)], axis=1)
     mar = pd.concat([ratio(p, r) for p, r in zip(prof, rev)], axis=1)
     gm = pd.concat([ratio(col(d, f"gross_profit_y{i}").fillna(rev[i] - col(d, f"cost_y{i}")), rev[i]) for i in N], axis=1)
-    enough = lambda x: x.notna().sum(axis=1) >= C.DURABLE_YEARS
-    now = ratio(col(d, "ebit").where(~money).fillna(d.net_income), d.revenue)
-    usual = mar.median(axis=1)
-    close = pd.concat([ratio(usual, now), ratio(now, usual)], axis=1).min(axis=1).clip(lower=0).where(now.notna() & usual.notna(), np.nan)
-    close = close.fillna(0).where(enough(mar) & now.notna())
-    out = average(line(ret.min(axis=1), 0, .20).where(enough(ret)), line(close, .3, 1), P.pct(gm.mean(axis=1).where(enough(gm) & ~money)))
-    return out.where(enough(mar))
+    enough = mar.notna().sum(axis=1) >= C.DURABLE_YEARS
+    low = ret.iloc[:, :3].min(axis=1).where(ret.iloc[:, :3].notna().sum(axis=1) == 3)
+    slip = pd.concat([mar[i + 1] - mar[i] for i in range(5)], axis=1).max(axis=1).clip(lower=0)      # biggest one-year fall in profit margin
+    return average(line(low, 0, .20), line(slip, .10, 0), P.pct(gm.mean(axis=1).where(~money))).where(enough)
 
 
 QTEXT = {"Q1": "industry growth", "Q2": "gaining on rivals", "Q6": "continuous improvement", "Q7": "R&D commitment", "Q8": "R&D pays off", "Q11": "economic value", "Q12": "growth makes cash",

@@ -106,6 +106,7 @@ def main():
     print("5/5 Ranking", flush=True)
     fc = read_forecasts()
     d = R.rank(d, fc)
+    d[(d.market_cap >= C.MIN_MARKET_CAP) & ~d.duplicate & d.net_income.notna()][["symbol"] + [c for c in d if __import__("re").search(r"_y[0-5]$", c)]].to_csv(S.DATA / "debug_years.csv.gz", index=False, float_format="%.5g")      # test only
     n = int(d["rank"].notna().sum())
     pc = lambda x: "n/a" if pd.isna(x) else f"{x:.0%}"
     txt += f"\n**Candidates that pass every gate: {int(d.candidate.sum())} of {n:,} ranked. Analyst estimates: {int((~d.no_estimate & d["rank"].notna()).sum()):,}.**\n"
