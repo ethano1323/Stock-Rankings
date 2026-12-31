@@ -30,7 +30,7 @@ rank,symbol,name,data_through,needs_check,reason
 31,NBIX,Neurocrine,2026-09-30,no,
 33,HUBS,HubSpot,2026-09-30,no,new to the top 50
 34,ANET,Arista,2026-09-30,no,new to the top 50
-35,APP,AppLovin,2026-09-30,yes,new to the top 50
+35,APP,AppLovin,2026-09-30,no,new to the top 50
 36,PODD,Insulet,2026-09-30,yes,new to the top 50
 37,TGTX,TG Therapeutics,2026-09-30,yes,new to the top 50
 38,MNDY,Monday.com,2025-12-31,yes,new to the top 50
