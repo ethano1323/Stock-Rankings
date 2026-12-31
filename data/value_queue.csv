@@ -5,7 +5,7 @@ rank,symbol,name,data_through,needs_check,reason
 4,ATAT,Atour Lifestyle,2025-12-31,no,rating rules changed
 5,VRT,Vertiv,2026-09-30,no,rating rules changed
 6,STRL,Sterling Infrastructure,2026-09-30,no,rating rules changed
-7,HALO,Halozyme Therapeutics,2026-09-30,yes,rating rules changed
+7,HALO,Halozyme Therapeutics,2026-09-30,no,rating rules changed
 8,FICO,Fair Isaac,2026-09-30,yes,rating rules changed
 9,ALNY,Alnylam Pharmaceuticals,2026-09-30,yes,rating rules changed
 10,IESC,IES,2026-09-30,yes,rating rules changed
