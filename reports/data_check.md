@@ -4,7 +4,7 @@
 
 | Test | Result | Needed |
 |---|---|---|
-| $2B+ stocks that trade enough, with usable, current SEC data | 91.9% (1,866 of 2,031) | 85% |
+| $2B+ stocks that trade enough, with usable, current SEC data | 92.1% (1,866 of 2,027) | 85% |
 | P/E from filings within 15% of Robinhood's (REITs excluded) | 87.2% of 1,322 | 85% |
 | Robinhood batches that failed | 0 | 0 |
 
@@ -51,10 +51,10 @@ Filings missing from the SEC's bulk file: 196. Read directly: 186. Couldn't be r
 |---|---|---|
 | Under $2B market cap | 3,386 | NYAX, TRAX, BKE, ULCC, MBIN |
 | CORE | 1,332 | AAPL, GOOGL, MSFT, NVDA, AMZN |
-| Too thinly traded | 605 | IDCBY, ACGBY, BACHY, CIHKY, CSUAY |
+| Too thinly traded | 609 | IDCBY, ACGBY, BACHY, CIHKY, CSUAY |
 | SPECULATIVE | 257 | INTC, SONY, NET, BA, BTI |
-| No SEC financials | 159 | ANT, SPCX, SKHY, TCEHY, RHHBY |
 | Diluting too fast | 156 | PANW, ORCL, STX, MRVL, WDC |
+| No SEC financials | 155 | ANT, SPCX, SKHY, TCEHY, RHHBY |
 | Negative free cash flow | 76 | DUK, WMB, SU, SRE, EXC |
 | Second share class | 42 | GOOG, BRK.A, PBR.A, HEI.A, FOX |
 | Forward P/E over 60 | 24 | TSLA, PLTR, CRWD, SHOP, ARM |
@@ -67,18 +67,18 @@ Filings missing from the SEC's bulk file: 196. Read directly: 186. Couldn't be r
 
 ## 3. Data available, $2B+ stocks that trade enough
 
-| Number | Checklist | Regular (1,629) | Bank (124) | Lender/Broker (116) | Insurer (73) | REIT (89) |
+| Number | Checklist | Regular (1,625) | Bank (124) | Lender/Broker (116) | Insurer (73) | REIT (89) |
 |---|---|---|---|---|---|---|
 | revenue | 1, 2, 12 | 90% | 76% | 87% | 92% | 96% |
-| gross_profit | 2, 11, 13 | 66% | 2% | 20% | 7% | 24% |
+| gross_profit | 2, 11, 13 | 67% | 2% | 20% | 7% | 24% |
 | ebit | 11 | 86% | 13% | 42% | 30% | 73% |
 | net_income | 11 | 92% | 86% | 94% | 92% | 98% |
 | fcf | 2, 11 | 92% | 86% | 94% | 90% | 98% |
-| roic | 2, 11, 13, 15 | 81% | 10% | 41% | 30% | 73% |
+| roic | 2, 11, 13, 15 | 82% | 10% | 41% | 30% | 73% |
 | rnd | 6, 7, 8 | 51% | 3% | 8% | 1% | 1% |
 | sbc | 14 | 87% | 70% | 80% | 81% | 93% |
 | share_growth | 14 | 89% | 84% | 85% | 89% | 97% |
-| revenue_growth_3y | 1, 2 | 88% | 73% | 85% | 90% | 94% |
+| revenue_growth_3y | 1, 2 | 89% | 73% | 85% | 90% | 94% |
 
 Missing R&D usually means the company reports none.
 
@@ -130,15 +130,15 @@ Missing R&D usually means the company reports none.
 | APP | USD | 2026-09-30 | 164.0B | 7.6B | 5.0B | 4.9B | 50.6 | 33.24382 | CORE |
 | JPM | USD | 2026-09-30 | 818.5B | 203.2B | 66.0B | -84.2B | 12.4 | 13.055517 | CORE |
 | COST | USD | 2026-11-22 | 467.5B | 311.6B | 9.7B | 9.5B | 48.0 | 48.217887 | CORE |
-| XOM | USD | 2026-09-30 | 659.9B | 396.6B | 40.6B | 43.0B | 16.7 | 16.731913 | CORE |
 | ASML | EUR | 2025-12-31 | 533.7B | 32.7B | 9.6B | 11.1B | 33.8 | 33.841134 | CORE |
-| GILD | USD | 2026-09-30 | 204.1B | 31.0B | -3.9B | 13.8B | 41.8 | -52.69 | CORE |
+| XOM | USD | 2026-09-30 | 659.9B | 396.6B | 40.6B | 43.0B | 16.7 | 16.731913 | CORE |
 | C | USD | 2026-09-30 | 183.1B | 93.1B | 19.3B | -1.7B | 11.2 | 10.889554 | CORE |
+| GILD | USD | 2026-09-30 | 204.1B | 31.0B | -3.9B | 13.8B | 41.8 | -52.27 | CORE |
 | MS | USD | 2026-09-30 | 257.0B | 80.2B | 20.5B | -58.3B | 13.1 | 13.225126 | CORE |
-| WELL | USD | 2026-09-30 | 192.0B | 13.8B | 1.7B | 3.3B | 44.4 | -453.66 | CORE |
 | NEE | USD | 2026-09-30 | 174.3B | 26.9B | 11.6B | 14.8B | 20.1 | 15.146061 | CORE |
-| NU | USD | 2025-12-31 | 62.0B | 15.8B | 2.9B | 3.5B | 16.1 | 16.127834 | CORE |
+| WELL | USD | 2026-09-30 | 192.0B | 13.8B | 1.7B | 3.3B | 44.4 | -451.32 | CORE |
 | SOFI | USD | 2026-09-30 | 16.5B | 4.7B | 0.7B | -10.5B | 22.3 | 23.514259 | Diluting too fast |
+| NU | USD | 2025-12-31 | 62.0B | 15.8B | 2.9B | 3.5B | 16.1 | 16.127834 | CORE |
 | MELI | USD | 2026-09-30 | 74.3B | 38.5B | 1.9B | 12.3B | 39.3 | 40.066416 | CORE |
 | PGR | USD | 2026-09-30 | 133.8B | 91.7B | 11.6B | 15.2B | 11.5 | 11.701924 | CORE |
 | RDDT | USD | 2026-09-30 | 20.8B | 3.1B | 1.0B | 1.2B | 41.9 | 21.9654 | CORE |
@@ -227,46 +227,46 @@ Filings that couldn't be read: 0
 
 | Rank | Ticker | Company | Score | Fwd growth | Sales 3y | Fwd P/E | PEG | ROIC/ROE | Shares 1y | Odds | Checklist | Industry | Flags |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| 1 | NVDA | NVIDIA | 98 | 68% | 101% | 10 | 0.2 | 70% | -1% | 59% | 8/11 | Semiconductors | Top 25 size |
-| 2 | FIX | Comfort Systems | 93 | 34% | 30% | 19 | 0.6 | 135% | -1% | 54% | 8/8 | Engineering & Construction |  |
-| 3 | FUTU | Futu Holdings | 93 | 44% | 44% | 6 | 0.2 | 28% | 1% | 62% | 6/8 | Investment Banks/Brokers | Foreign filer, No analyst estimate, China or Hong Kong |
-| 4 | ATAT | Atour Lifestyle | 92 | 33% | 62% | 14 | 0.5 | 625% | 0% | 53% | 6/8 | Hotels/Resorts/Cruise lines | Foreign filer, China or Hong Kong, P/E from Robinhood |
-| 5 | VRT | Vertiv | 89 | 31% | 22% | 20 | 0.6 | 42% | 1% | 45% | 9/11 | Electronic Production Equipment |  |
-| 6 | STRL | Sterling Infrastructure | 89 | 63% | 12% | 10 | 0.2 | 45% | 0% | 27% | 8/8 | Engineering & Construction | Profit spike trimmed |
-| 7 | HALO | Halozyme Therapeutics | 89 | 28% | 28% | 10 | 0.4 | 29% | -3% | 59% | 6/11 | Biotechnology |  |
-| 8 | FICO | Fair Isaac | 89 | 19% | 19% | 12 | 0.5 | 86% | -6% | 44% | 8/9 | Financial Publishing/Services |  |
-| 9 | ALNY | Alnylam Pharmaceuticals | 88 | 28% | 53% | 6 | 0.2 | 31% | 2% | 48% | 7/11 | Pharmaceuticals: Major | One-time gain trimmed |
-| 10 | IESC | IES | 88 | 25% | 23% | 12 | 0.4 | 38% | -0% | 47% | 6/8 | Engineering & Construction |  |
-| 11 | ONON | On Holding | 88 | 24% | 35% | 14 | 0.7 | 49% | n/a | 44% | 6/8 | Apparel/Footwear | Foreign filer, Share count unknown |
-| 12 | NU | Nu | 88 | 29% | 49% | 13 | 0.5 | 25% | 1% | 49% | 4/6 | Regional Banks | Foreign filer, P/E from Robinhood |
-| 13 | LRCX | Lam Research Corp | 87 | 32% | 10% | 17 | 0.5 | 75% | -1% | 31% | 10/11 | Industrial Machinery | Profit spike trimmed |
-| 14 | APH | Amphenol | 86 | 38% | 22% | 27 | 0.6 | 24% | 1% | 39% | 9/11 | Electronic Components |  |
-| 15 | HG | Hamilton Insurance Group | 86 | 17% | 33% | 6 | 0.5 | 31% | -0% | 39% | 4/5 | Multi-Line Insurance | P/E from Robinhood, Few checklist answers |
-| 16 | GCT | GigaCloud Technology | 85 | 23% | 38% | 9 | 0.4 | 77% | -5% | 8% | 7/9 | Wholesale Distributors |  |
-| 17 | SEZL | Sezzle Inc. | 85 | 32% | 53% | 22 | 0.8 | 66% | -1% | 30% | 5/7 | Finance/Rental/Leasing |  |
-| 18 | AVGO | Broadcom | 85 | 48% | 44% | 21 | 0.4 | 31% | 1% | 33% | 7/11 | Semiconductors | Top 25 size |
-| 19 | RDDT | Reddit | 85 | 39% | 49% | 16 | 0.5 | 32% | 2% | 0% | 10/11 | Internet Software/Services | One-time gain trimmed, Cyclical |
-| 20 | TSM | Taiwan Semiconductor Manufactu | 85 | 24% | 18% | 16 | 0.5 | 59% | 0% | 35% | 7/11 | Semiconductors | Top 25 size, Foreign filer, P/E from Robinhood |
-| 21 | EME | Emcor | 84 | 18% | 15% | 17 | 0.7 | 47% | -2% | 48% | 8/8 | Engineering & Construction |  |
-| 22 | DAVE | Dave | 83 | 25% | 39% | 11 | 0.4 | 71% | -5% | 33% | 3/5 | Major Banks | Few checklist answers |
-| 23 | AFRM | Affirm | 83 | 26% | 39% | 19 | 0.6 | 35% | 3% | 35% | 4/7 | Finance/Rental/Leasing |  |
-| 24 | PLMR | Palomar Holdings | 83 | 38% | 39% | 15 | 0.5 | 22% | -1% | 38% | 5/5 | Property/Casualty Insurance | Few checklist answers |
-| 25 | NBIX | Neurocrine | 83 | 27% | 24% | 13 | 0.5 | 22% | 2% | 38% | 6/11 | Biotechnology |  |
-| 26 | KSPI | Joint Stock Company Kaspi | 82 | 40% | 47% | 6 | 0.2 | 43% | 0% | 68% | 2/7 | Finance/Rental/Leasing | Foreign filer |
-| 27 | SII | Sprott | 82 | 37% | 25% | 19 | 0.7 | 18% | -0% | 42% | 5/5 | Investment Managers | Foreign filer, P/E from Robinhood, Few checklist answers |
-| 28 | HRMY | Harmony Biosciences | 82 | 15% | 26% | 7 | 0.3 | 30% | 1% | 35% | 6/11 | Pharmaceuticals: Major |  |
-| 29 | CELH | Celsius | 82 | 25% | 57% | 20 | 0.9 | 26% | -2% | 40% | 6/9 | Beverages: Non-Alcoholic | P/E from Robinhood |
-| 30 | AGX | Argan | 81 | 38% | 28% | 22 | 0.8 | 182% | 1% | 2% | 8/8 | Engineering & Construction | Profit spike trimmed, Cyclical, No analyst estimate |
-| 31 | ENVA | Enova International | 81 | 18% | 22% | 9 | 0.4 | 24% | -0% | 53% | 4/7 | Finance/Rental/Leasing |  |
-| 32 | ALAB | Astera Labs, Inc. | 80 | 78% | 120% | 32 | 0.5 | 18% | 4% | 0% | 9/11 | Semiconductors | One-time gain trimmed, Profit spike trimmed, Cyclical |
-| 33 | PODD | Insulet | 80 | 18% | 28% | 18 | 0.9 | 24% | -1% | 44% | 10/11 | Medical Specialties |  |
-| 34 | SGHC | Super Group | 80 | 17% | 20% | 11 | 0.5 | 27% | 1% | 12% | 5/5 | Casinos/Gaming | Foreign filer, P/E from Robinhood, Few checklist answers |
-| 35 | LLY | Eli Lilly | 80 | 29% | 32% | 31 | 1.0 | 68% | -1% | 35% | 6/9 | Pharmaceuticals: Major | Top 25 size |
-| 36 | KLIC | Kulicke & Soffa | 80 | 56% | 17% | 8 | 0.1 | 22% | -1% | 0% | 7/11 | Industrial Machinery | Profit spike trimmed, Cyclical |
-| 37 | PDD | PDD Holdings | 80 | 17% | 48% | 7 | 0.4 | 24% | 1% | 38% | 5/9 | Department Stores | Foreign filer, One-time gain trimmed |
-| 38 | APP | AppLovin | 80 | 35% | 25% | 25 | 0.8 | 128% | -1% | 2% | 7/10 | Packaged Software | Profit spike trimmed, Cyclical |
-| 39 | YOU | Clear Secure | 79 | 20% | 27% | 25 | 0.9 | 262% | n/a | 31% | 6/9 | Packaged Software | Share count unknown, P/E from Robinhood |
-| 40 | BZ | Kanzhun | 79 | 15% | 22% | 8 | 0.3 | 12% | 2% | 34% | 7/9 | Commercial Printing/Forms | Foreign filer, One-time gain trimmed, China or Hong Kong, P/E from Robinhood |
+| 1 | NVDA | NVIDIA | 95 | 68% | 101% | 10 | 0.2 | 70% | -1% | 59% | 8/11 | Semiconductors | Top 25 size |
+| 2 | ATAT | Atour Lifestyle | 92 | 33% | 62% | 14 | 0.5 | 625% | 0% | 53% | 6/8 | Hotels/Resorts/Cruise lines | Foreign filer, China or Hong Kong, P/E from Robinhood |
+| 3 | LRCX | Lam Research Corp | 91 | 32% | 10% | 17 | 0.5 | 75% | -1% | 31% | 10/11 | Industrial Machinery | Profit spike trimmed |
+| 4 | FICO | Fair Isaac | 91 | 19% | 19% | 12 | 0.5 | 86% | -6% | 44% | 8/9 | Financial Publishing/Services |  |
+| 5 | FUTU | Futu Holdings | 91 | 44% | 44% | 6 | 0.2 | 28% | 1% | 62% | 6/8 | Investment Banks/Brokers | Foreign filer, No analyst estimate, China or Hong Kong |
+| 6 | GCT | GigaCloud Technology | 88 | 23% | 38% | 9 | 0.4 | 77% | -5% | 8% | 7/9 | Wholesale Distributors |  |
+| 7 | FIX | Comfort Systems | 87 | 34% | 30% | 19 | 0.6 | 135% | -1% | 54% | 8/8 | Engineering & Construction |  |
+| 8 | STRL | Sterling Infrastructure | 86 | 63% | 12% | 10 | 0.2 | 45% | 0% | 27% | 8/8 | Engineering & Construction | Profit spike trimmed |
+| 9 | HALO | Halozyme Therapeutics | 86 | 28% | 28% | 10 | 0.4 | 29% | -3% | 59% | 6/11 | Biotechnology |  |
+| 10 | APH | Amphenol | 86 | 38% | 22% | 27 | 0.6 | 24% | 1% | 39% | 9/11 | Electronic Components |  |
+| 11 | TSM | Taiwan Semiconductor Manufactu | 85 | 24% | 18% | 16 | 0.5 | 59% | 0% | 35% | 7/11 | Semiconductors | Top 25 size, Foreign filer, P/E from Robinhood |
+| 12 | IESC | IES | 84 | 25% | 23% | 12 | 0.4 | 38% | -0% | 47% | 6/8 | Engineering & Construction |  |
+| 13 | RDDT | Reddit | 84 | 39% | 49% | 16 | 0.5 | 32% | 2% | 0% | 10/11 | Internet Software/Services | One-time gain trimmed, Cyclical |
+| 14 | AGX | Argan | 83 | 38% | 28% | 22 | 0.8 | 182% | 1% | 2% | 8/8 | Engineering & Construction | Profit spike trimmed, Cyclical, No analyst estimate |
+| 15 | AVGO | Broadcom | 83 | 48% | 44% | 21 | 0.4 | 31% | 1% | 33% | 7/11 | Semiconductors | Top 25 size |
+| 16 | HRMY | Harmony Biosciences | 82 | 15% | 26% | 7 | 0.3 | 30% | 1% | 35% | 6/11 | Pharmaceuticals: Major |  |
+| 17 | WHD | Cactus | 82 | 35% | 16% | 14 | 0.5 | 24% | 1% | 0% | 4/7 | Oilfield Services/Equipment | Cyclical, Share count unknown, P/E from Robinhood |
+| 18 | NBIX | Neurocrine | 82 | 27% | 24% | 13 | 0.5 | 22% | 2% | 38% | 6/11 | Biotechnology |  |
+| 19 | KEYS | Keysight Technologies | 82 | 22% | 9% | 19 | 0.6 | 21% | -1% | 15% | 7/11 | Electronic Equipment/Instruments | Profit spike trimmed |
+| 20 | SII | Sprott | 82 | 37% | 25% | 19 | 0.7 | 18% | -0% | 42% | 5/5 | Investment Managers | Foreign filer, P/E from Robinhood, Few checklist answers |
+| 21 | ONON | On Holding | 81 | 24% | 35% | 14 | 0.7 | 49% | n/a | 44% | 6/8 | Apparel/Footwear | Foreign filer, Share count unknown |
+| 22 | VRT | Vertiv | 81 | 31% | 22% | 20 | 0.6 | 42% | 1% | 45% | 9/11 | Electronic Production Equipment |  |
+| 23 | EME | Emcor | 81 | 18% | 15% | 17 | 0.7 | 47% | -2% | 48% | 8/8 | Engineering & Construction |  |
+| 24 | NVMI | Nova | 80 | 21% | 16% | 22 | 0.9 | 18% | 3% | 18% | 8/11 | Electronic Equipment/Instruments | Foreign filer, One-time gain trimmed |
+| 25 | ENVA | Enova International | 80 | 18% | 22% | 9 | 0.4 | 24% | -0% | 53% | 4/7 | Finance/Rental/Leasing |  |
+| 26 | ALAB | Astera Labs, Inc. | 80 | 78% | 120% | 32 | 0.5 | 18% | 4% | 0% | 9/11 | Semiconductors | One-time gain trimmed, Profit spike trimmed, Cyclical |
+| 27 | MNDY | Monday.com | 80 | 21% | 33% | 9 | 0.3 | 10% | 3% | 28% | 8/10 | Packaged Software | Foreign filer |
+| 28 | META | Meta Platforms | 79 | 20% | 20% | 22 | 1.2 | 18% | 1% | 48% | 11/11 | Internet Software/Services | Top 25 size |
+| 29 | NTAP | NetApp | 79 | 20% | 3% | 17 | 0.7 | 70% | -2% | 11% | 9/11 | Computer Peripherals | Profit spike trimmed |
+| 30 | LPLA | LPL Financial | 78 | 18% | 25% | 10 | 0.5 | 24% | -2% | 32% | 3/5 | Investment Banks/Brokers | Few checklist answers |
+| 31 | CAMT | Camtek | 78 | 30% | 16% | 18 | 0.6 | 23% | 1% | 13% | 6/11 | Electronic Components | Foreign filer, P/E from Robinhood |
+| 32 | ASML | ASML Holding NV | 78 | 13% | 16% | 24 | 0.9 | 95% | -1% | 22% | 9/11 | Semiconductors | Top 25 size, Foreign filer |
+| 33 | SGHC | Super Group | 77 | 17% | 20% | 11 | 0.5 | 27% | 1% | 12% | 5/5 | Casinos/Gaming | Foreign filer, P/E from Robinhood, Few checklist answers |
+| 34 | ALNY | Alnylam Pharmaceuticals | 77 | 28% | 53% | 6 | 0.2 | 31% | 2% | 48% | 7/11 | Pharmaceuticals: Major | One-time gain trimmed |
+| 35 | HG | Hamilton Insurance Group | 77 | 17% | 33% | 6 | 0.5 | 31% | -0% | 39% | 4/5 | Multi-Line Insurance | P/E from Robinhood, Few checklist answers |
+| 36 | ECG | Everus Construction Group | 77 | 23% | 12% | 13 | 0.5 | 26% | 0% | 20% | 5/8 | Engineering & Construction | Profit spike trimmed |
+| 37 | LLY | Eli Lilly | 77 | 29% | 32% | 31 | 1.0 | 68% | -1% | 35% | 6/9 | Pharmaceuticals: Major | Top 25 size |
+| 38 | KLIC | Kulicke & Soffa | 77 | 56% | 17% | 8 | 0.1 | 22% | -1% | 0% | 7/11 | Industrial Machinery | Profit spike trimmed, Cyclical |
+| 39 | BZ | Kanzhun | 77 | 15% | 22% | 8 | 0.3 | 12% | 2% | 34% | 7/9 | Commercial Printing/Forms | Foreign filer, One-time gain trimmed, China or Hong Kong, P/E from Robinhood |
+| 40 | PLMR | Palomar Holdings | 77 | 38% | 39% | 15 | 0.5 | 22% | -1% | 38% | 5/5 | Property/Casualty Insurance | Few checklist answers |
 
 ## 9. Speculative top 15
 
