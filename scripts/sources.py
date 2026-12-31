@@ -190,3 +190,44 @@ def fill_gaps(have, since):
                 st.setdefault("reasons", []).append("no data file" if x is None else "no usable numbers")
     cache_file.write_text(json.dumps(keep, separators=(",", ":")))
     return extra, st
+
+
+def eps_estimates(symbols):
+    """Analyst EPS estimates from Robinhood: about 7 past quarters and the next one. Returns {symbol: [[year, quarter, estimate, actual], ...]} and how many failed."""
+    out, failed, streak = {}, 0, 0
+    num = lambda x: None if x in (None, "") else float(x)
+    for i, sym in enumerate(symbols):
+        if i % 300 == 0:
+            print(f"   analyst estimates: {i:,} of {len(symbols):,}", flush=True)
+        time.sleep(0.12)
+        js = None
+        for k in range(3):
+            try:
+                r = _ses.get(f"{RH}/marketdata/earnings/?symbol={sym}", timeout=30)
+                if r.ok:
+                    js = r.json()
+                    break
+                if r.status_code == 404:
+                    js = {}
+                    break
+                if r.status_code == 429:
+                    time.sleep(20 * (k + 1))
+            except (requests.RequestException, ValueError):
+                pass
+            time.sleep(1.5 * (k + 1))
+        if js is None:
+            failed, streak = failed + 1, streak + 1
+            if streak >= 25:                      # the feed is down or blocking us: stop asking
+                failed += len(symbols) - i - 1
+                break
+            continue
+        streak = 0
+        rows = js.get("results") if isinstance(js, dict) else js
+        q = []
+        for x in rows or []:
+            if x and x.get("year") and x.get("quarter"):
+                e = x.get("eps") or {}
+                q.append([int(x["year"]), int(x["quarter"]), num(e.get("estimate", x.get("eps_estimate"))), num(e.get("actual", x.get("eps_actual")))])
+        if q:
+            out[sym] = sorted(q)
+    return out, failed

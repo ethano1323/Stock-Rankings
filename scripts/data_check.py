@@ -44,7 +44,7 @@ def build(u, f, tick, facts_path):
         res.update({r["cik"]: r for r in ex.map(F.one, [(str(facts_path), c, since, x) for c, x in extra.items()])})
     res = [{k: v for k, v in r.items() if k != "filings"} for r in res.values()]
     fin = pd.DataFrame(res, columns=None if res else ["cik"])
-    for c in ("error", "years", "data_through", "currency", "share_growth", "revenue", "net_income", "net_income_3y_avg", "fcf", "roic", "revenue_growth_3y", "standard", "ebit", "da", "revenue_recent_growth", "ocf", "sales_drop", "growth_from_peak", "revenue_growth_5y", "usual_margin", "debt", "cash", "st_inv", "equity", "gross_profit"):
+    for c in ("error", "years", "data_through", "currency", "share_growth", "revenue", "net_income", "net_income_3y_avg", "fcf", "roic", "revenue_growth_3y", "standard", "ebit", "da", "revenue_recent_growth", "ocf", "sales_drop", "growth_from_peak", "revenue_growth_5y", "usual_margin", "debt", "cash", "st_inv", "equity", "gross_profit", "revenue_quarter_growth", "share_growth_1y"):
         if c not in fin:
             fin[c] = np.nan
     for c in fin:

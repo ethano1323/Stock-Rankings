@@ -82,6 +82,11 @@ near(z.pe[0], 2e10 / 5.4e8, .02); assert z.pe[1] > 100 and z.quality[0] and 25 <
 one = lambda n, g_, q_: float(RK.odds(pd.Series([n]), pd.Series([g_]), pd.Series([q_]), pd.Series([False]))[0])
 near(one(.161, .37, True), .5); near(one(.243, .37, True), .25, 1e-3); assert one(.10, .37, True) > one(.20, .37, True) and one(.12, .24, True) > one(.12, .24, False)
 
+# newest quarter vs. a year earlier; one-year share growth from a single filing
+v = company(share_mult=1.02)["facts"]["us-gaap"]; r_ = v["Revenues"]["units"]["USD"]; ly = max(x["end"][:4] for x in r_ if x["form"] == "10-K")
+for y, n in ((int(ly), 100.), (int(ly) + 1, 130.)): r_.append(fx(n, f"{y}-07-01", f"{y}-09-30", "10-Q", f"{int(ly) + 1}-11-01", "Q"))
+o = F.extract(1, {"us-gaap": v}); near(o["revenue_quarter_growth"], .3); near(o["share_growth_1y"], .02, 1e-3)
+
 # full run
 co = {1: company(), 2: company(ni=-1e9), 3: company(share_mult=1.12), 4: company(cash_ok=False), 5: company(tax="ifrs-full", unit="EUR"), 6: company(), 7: company(), 8: {"facts": {"us-gaap": {"Assets": {"units": {"USD": [{"val": 1}]}}}}}}
 U = [("GOOD", "stock", 1, 15e9), ("GOOD.B", "stock", 1, 15e9), ("LOSS", "stock", 2, 9e9), ("DILU", "stock", 3, 15e9), ("BURN", "stock", 4, 15e9), ("EURO", "adr", 5, 20e9), ("TINY", "stock", 6, 1e9),
@@ -119,6 +124,7 @@ if __name__ == "__main__":
     with zipfile.ZipFile("f.zip", "w") as z:
         for c, js in co.items(): z.writestr(f"CIK{c:010d}.json", json.dumps(js))
     S.sec_get = fake_sec
+    S.eps_estimates = lambda syms: ({s: [[2025, 4, .2, .2], [2026, 1, .2, .2], [2026, 2, .2, .2], [2026, 3, .2, .2], [2026, 4, .25, None]] for s in syms}, 0)
     S.get_json, S.sec_facts, S.time.sleep = fake, lambda p: Path("f.zip"), lambda s: None
     S.CONTACT = "123+me@users.noreply.github.com"
     try: S.check_contact(); raise AssertionError("noreply address accepted")

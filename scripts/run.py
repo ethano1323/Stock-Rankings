@@ -9,7 +9,7 @@ import config as C, sources as S, data_check as DC, rank as R
 
 CT = ZoneInfo("America/Chicago")
 OUT = ["rank", "spec_rank", "symbol", "name", "status", "score", "spec_score", "est_multiple", "needed_growth", "expected_growth", "growth_shown", "gap", "odds", "odds_score", "candidate", "quality", "checklist_score", "checklist", "yes", "answered", "price_score", "price_pct",
-       "pe", "exit_pe", "industry_pe", "market_cap", "price", "shares_outstanding", "dividend_yield", "share_growth", "revenue", "net_income", "fcf", "roic", "revenue_growth_3y", "sector", "industry", "kind", "type", "market", "foreign",
+       "pe", "exit_pe", "industry_pe", "market_cap", "price", "shares_outstanding", "dividend_yield", "share_growth", "revenue", "net_income", "fcf", "roic", "revenue_growth_3y", "revenue_recent_growth", "revenue_quarter_growth", "share_growth_1y", "gross_profit", "ebit", "equity", "usual_margin", "cyclical", "heavy", "sector", "industry", "kind", "type", "market", "foreign",
        "trends", "alerts", "why", "data_through", "sales_growth_needed", "sales_growth_est", "margin_change", "cash_years", "old_rank"] + list(R.QTEXT)
 
 
@@ -69,7 +69,13 @@ def main():
     if path is None:
         S.stop("The SEC bulk file didn't download. Run it again in an hour.")
     print("4/5 Reading financials", flush=True)
-    d = DC.screen(DC.build(u, f, tick, path))
+    d = DC.build(u, f, tick, path)
+    want = d[(d.market_cap >= C.MIN_MARKET_CAP) & (d.dollar_volume >= C.MIN_DOLLAR_VOLUME) & ~d.duplicate]
+    est, bad = S.eps_estimates(want.symbol.tolist())
+    print(f"   estimates for {len(est):,} of {len(want):,}; {bad} failed", flush=True)
+    if est:
+        (S.DATA / "eps_estimates.json").write_text(json.dumps(est, separators=(",", ":")))
+    d = DC.screen(d)
     txt, good = DC.report(rows, d, failed, backup)
     Path("reports/data_check.md").write_text(txt)
     print("5/5 Ranking", flush=True)

@@ -124,6 +124,24 @@ def share_growth(tax, tags):
     return p ** (1 / len(last)) - 1
 
 
+def share_growth_1y(tax, tags):
+    """Newest filing's average share count against the same period a year earlier, taken inside that one filing so splits don't matter."""
+    best = None
+    for tag in tags:
+        by = {}
+        for x in (tax.get(tag) or {}).get("units", {}).get("shares", []):
+            if "start" in x and x.get("val"):
+                by.setdefault((x.get("filed", ""), x.get("accn")), {})[(x["start"], x["end"])] = x["val"]
+        for key in sorted(by, reverse=True)[:3]:
+            f = by[key]
+            now = max(f, key=lambda k: (k[1], k[0]))                       # latest end, shortest period
+            then = [k for k in f if abs(days(k[1], now[1]) - 365) <= 12 and abs(days(*k) - days(*now)) <= 12]
+            if then and 0.05 < f[now] / f[then[0]] < 20 and (best is None or now[1] > best[0]):
+                best = (now[1], f[now] / f[then[0]] - 1)
+                break
+    return best[1] if best else None
+
+
 def extract(cik, facts):
     us, foreign = facts.get("us-gaap") or {}, facts.get("ifrs-full") or {}
 
@@ -166,6 +184,14 @@ def extract(cik, facts):
             if near:
                 v = at[min(near, key=lambda x: abs(days(e, x)))]
                 o[f"{f}_y{i}"] = next(v[t] for t in tags[ix] if t in v)
+    # Newest quarter against the same quarter a year earlier, and share count over the last year (both straight from one filing where possible)
+    ev = flows(tax, FLOW["revenue"][1 + ix], "max", unit)[0]
+    qs = sorted((k for k in ev if 80 <= days(*k) <= 100), key=lambda k: k[1])
+    if qs:
+        last = qs[-1]
+        prior = [k for k in qs if abs(days(k[1], last[1]) - 365) <= 12 and ev[k][0] > 0]
+        o["revenue_quarter_growth"] = ev[last][0] / ev[prior[-1]][0] - 1 if prior else None
+    o["share_growth_1y"] = share_growth_1y(tax, SHARES[ix])
     o["years"] = max(len(yr["revenue"]), len(yr["net_income"]))
     o["data_through"] = max((o[f + "_asof"] for f in ("revenue", "net_income") if o[f + "_asof"]), default=None)
     o["share_growth"] = share_growth(tax, SHARES[ix])
