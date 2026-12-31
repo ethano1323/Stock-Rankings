@@ -1,61 +1,78 @@
 /value Vertiv Holdings (VRT) — Stock
-Checked 2026-12-30 | price $180.58 | market cap $69.5B | data through 2026-09-30
 
-REAL FORWARD NUMBERS
-────────────────────
-- Sales: consensus $14.7B for 2026, $19.6B for 2027 (+33%) and $23.8B for 2028 (+21%) [1].
-- EPS (GAAP): consensus $6.35 for 2026, $9.16 for 2027 (+44%) and $12.05 for 2028 (+32%) [1]. On the adjusted basis, 2027 is $9.91 and 2028 is $12.53 [2].
-- Forward P/E: 28.4x 2026, 19.7x 2027 (GAAP). PEG: about 0.6 (28.4 / 44).
-- Shares: +0.8% over the last year (SEC data in the ranker).
-- Gates: all pass (3-year sales growth 22%, forward 33%, PEG 0.6, P/E 28, shares +0.8%, free cash flow $3.15B).
+Checked 2026-12-30 · data through 2026-09-30 · price used $180.58 · 14 of 21 Y
+
+FORWARD NUMBERS (real, not the ranker's)
+─────────────────
+| Item | Figure | Gate |
+|---|---|---|
+| Forward sales growth (2027) | about 23% to 29% ($18.86B vs $15.35B consensus or the $14.65B company guide) ([Business Quant](https://businessquant.com/stocks/vrt/estimates/), [Q3 release](https://www.sec.gov/Archives/edgar/data/0001674101/000162828026067707/q32026exhibit991vrt10282026.htm)) | Pass |
+| Next-year EPS | $9.18 ([High Water, Nov 8](https://highwaterinvesting.substack.com/p/vertiv-vrt-the-toll-booth-on-every)) to $10.45 (Business Quant). $9.80 used, +37% on the $7.15 guide | Pass |
+| Forward P/E | 25.3x 2026 guide, about 18.4x 2027 | Pass |
+| PEG | about 0.7 | Pass |
+| Share count, 1 year | +0.8% (ranker, SEC data) | Pass |
+| Free cash flow | $2.23B adjusted in 9 months (Q3 release) | Pass |
+
+Business Quant's 2026 sales figure is above the top of the company's own guide ($14.85B), so its numbers may run high. That is why a middle figure is used.
 
 CHECKLIST RESULTS
 ─────────────────
-1. Industrial growth room → Y. Consensus sales growth is 33% for 2027. The liquid cooling market alone is forecast to grow about 19% a year to 2035 [3].
-2. Market share growth → Y. Sales rose 61% last quarter against 44% at nVent, 28% at Eaton and 17% organic at Schneider [4]. Return on invested capital is 42% against 14% at nVent and 7% at Eaton.
-3. International expansion → Y. It sells worldwide: organic sales rose 48% in Asia-Pacific and 19% in Europe, the Middle East and Africa [5].
-4. Adjacent market entry → Y. It moved from backup power into liquid cooling and fluid services, spending about $1.14B on PurgeRite and $1.45B on UIG [6].
-5. Product timelessness → Y. Every data center needs power and cooling whichever chip wins. Demand levels will still swing with construction.
-6. Continuous improvement → Y. Its 800-volt direct-current power line is in testing, with first sales expected in 2027 [7].
-7. R&D commitment → L. It spent $441.7M in 2025, about 4% of sales [6]. Comparable peer figures were not found.
-8. R&D to profitability → Y. New products have come with a rise in operating margin from about 6% in its usual years to 20% over the last four quarters.
-9. Forward-thinking management → Y. It is adding factories in the Americas, Slovakia and Malaysia and developing the next power standard before customers deploy it [7].
-10. Management hunger → Y. Orders more than doubled last quarter, and every key 2026 target was raised [5].
-11. Economic value creation → Y. 42% return on invested capital, 38% gross margin and a 24% free cash flow margin.
-12. Growth generates cash → Y. Free cash flow of $3.15B is above net income of $2.10B over four quarters. Customer prepayments help, and inventory has more than doubled this year [6].
-13. Durable margins → Y. Adjusted operating margin rose 2.9 points to 25.2% [5]. The caveat: these are boom conditions, so the math below assumes a step down from consensus.
-14. Dilution discipline → Y. The share count rose only 0.8% while sales rose 61%.
-15. Capital allocation → Y. Spending on factories is about 4% of sales, and it has more cash than debt after two large purchases [5].
-16. Executive honesty → L. The CEO admitted on quality that "we are not perfect" [7]. But the company is stopping order disclosure, and hasn't given a dollar backlog since $15.0B at the end of 2025 [6].
-17. Elite talent attraction → L. Mike Risha joined as head of manufacturing and logistics [7], but average management tenure is only 1.9 years [1].
-18. Customer satisfaction → L. No independent rating was found. An analyst raised quality and share-loss concerns on the call, which the CEO called industry-wide [7].
-19. Moat depth → L. The combined power and cooling range and service network are hard to match, but Schneider and Eaton are bigger and can.
-20. Competitive advantage growth → L. It leads liquid cooling with about 16% share against Schneider's 11% [3], but Schneider's data center orders are also growing triple digits [4].
-21. Distinct advantage → L. Focus and breadth in data centers are a real strength, but no single thing locks rivals out.
+1. Industrial growth room → Y. Q3 sales grew 61% and organic orders more than doubled. Consensus has over 20% growth in 2027.
+2. Market share growth → Y. Organic growth was 55% vs 19% at Eaton, and operating margin rose 2.9 points to 25.2%. On data centers alone the gap is small: Eaton's US data center sales grew 54%.
+3. International expansion potential → Y. It already sells worldwide: Asia Pacific +50%, Europe and Middle East +23%, with new capacity in Malaysia, Slovakia and Ireland.
+4. Adjacent market entry → Y. Recent deals added microgrids, on-site power and fluid management.
+5. Product/service timelessness → Y. Data centers will need power and cooling in 10 years, though designs are shifting toward liquid cooling.
+6. Continuous improvement → Y. It is ramping liquid cooling and preparing 800-volt power for the next AI systems.
+7. R&D commitment → L. An R&D figure was not found in the release or the call. The ranker places its spending in the bottom quarter of its group.
+8. R&D → profitability → Y. The ranker's history shows R&D growth followed by higher sales and margins, and operating margin is now above 25%.
+9. Forward-thinking management → Y. It added capacity and long-term supplier agreements ahead of demand.
+10. Management hunger → Y. It raised every full-year target in Q3 and keeps building capacity on three continents.
+11. Economic value creation → Y. Trailing ROIC is about 42% and it holds net cash.
+12. Growth generates cash → Y. Trailing free cash flow of $3.15B exceeds net income of $2.10B, helped by customer deposits ($4.1B of deferred revenue).
+13. Durable profit margins → Y. Margins are rising and the products are engineered systems. The caveat is that the ranker's usual margin is about 6%, so today's level is untested in a downturn.
+14. Dilution discipline → Y. Shares rose only 0.8%.
+15. Capital allocation → Y. Capital spending is about 4% of sales, deals are small and the balance sheet moved to net cash.
+16. Executive honesty → L. Management openly discussed Q2 supply delays, ramp inefficiency and early failure rates on new products. But it stopped reporting orders and gave no clear reason.
+17. Elite talent attraction → L. The CFO came from Wabtec and GE and a new manufacturing head has joined. Solid hires, not standout ones.
+18. Customer satisfaction → L. Gartner shows 4.1 of 5 from 27 reviews vs 4.4 from 6 for Eaton, and only for software tools. Nothing broad was found on power and cooling equipment.
+19. Moat depth → L. Few can deliver full systems at this scale, but Eaton (now with Boyd cooling) and Schneider can.
+20. Competitive advantage growth → L. Management says the gap is widening. Eaton's similar data center growth and at least $2.7B of expected 2027 Boyd sales say it is contested.
+21. Distinct advantage → L. Breadth across power, cooling and service is a real plus, but main rivals now offer the same bundle.
 
 ─────────────────
-5-YEAR MATH: Consensus 2028 GAAP EPS of $12.05, cut 12% to $10.60 for a possible spending plateau and boom-level margins, then +9% a year for 2029-2031 = $13.73. At 20x (down from 28x, close to a normal quality industrial multiple) that is $275, plus about $1.50 of dividends = $276 / $180.58 = 1.5x base. Bull: the full $12.05, then +18%, +15% and +12% = $18.3 at 26x = $476 = 2.6x.
-One-time items: GAAP figures are used, so the $96M of deal-related charges this year already reduce profit. No large one-time gains were found.
-BASE: 1.5x | BULL: 2.6x | CONVICTION: B | YES: 14/21
-DISTINCT EDGE: The broadest focused power-and-cooling range for data centers, and the largest share in liquid cooling. Strong, but Schneider is close.
-KEY RISK: Capex growth for hyperscalers and neoclouds is forecast to slow from about 40% in 2027 to high single digits in 2028 [8], just as Vertiv stops reporting orders. A 25% cut to 2028 EPS instead of 12% would lower the base to about 1.3x.
-
 OVERALL POSITION: Hold
+BASE: 1.6x
+BULL: 3.0x
+CONVICTION: B (net cash and strong orders, but margins at a record and less disclosure)
+SUMMARY: Leading data center power and cooling supplier with orders up over 100%, but record margins and strong rivals leave about a market return; key risk is an AI building pause.
 
-KEY BULL CASE: Sales are up 61%, orders have more than doubled and margins are still rising, yet the stock trades near 20x next year's earnings after falling about half from its peak. If 2028 consensus holds, returns could easily top the market.
-KEY BEAR CASE: Nearly all growth depends on AI data center budgets. A plateau would hit earnings and the multiple together, and investors will now see less order data to warn them.
-IDEAL FUTURE OUTLOOK: 800-volt power systems become standard from 2028, service revenue grows on the installed base, and operating margins hold above 20% through a slowdown.
-CLOSEST COMPETITOR COMPARISON: Eaton: Q3 sales +28%, 11.5% operating margin, 35x earnings. nVent: +44%, 18%, 28x. Vertiv: +61%, 20%, 33x trailing. It is growing fastest at a similar price, but is the most dependent on data centers. (Peer figures: SEC filings via the ranker.)
+5-YEAR MATH: Start with 2027 EPS $9.80 (middle of two consensus readings); grow 18%, 12%, 10% and 9% to $15.53 in 2031; cut 15% to $13.20 for margin normalization; at 22x = $290, plus about $2 of dividends = $292 / $180.58 = 1.6x. Bull: $10.45 growing 28%, 20%, 15% and 12% to $20.67, at 27x = $558 plus $2 = 3.1x, set at 3.0x. Adjusted EPS excludes one-time deal charges.
+
+RISK ADJUSTMENTS:
+- Data center building peak → profit estimate only: -15% on year-5 EPS. Evidence: 25.2% operating margin vs a usual level near 6%, inventory up over 100%, and Apollo's call that building is "poised to slow down" in 2027. The same cut was used for Comfort Systems.
+- Growth slowing to 9% and a 22x P/E (Eaton trades near 21x 2027 profit) are normal maturing assumptions, not extra cuts.
+
+GATES: all passed on real numbers.
+
+DISTINCT EDGE: broadest focused lineup in data center power and cooling, with rivals close behind.
+KEY RISK: a pause in AI data center spending while capacity and inventory are being built up.
+
+KEY BULL CASE: Organic orders more than doubled and next quarter is guided to about 50% organic growth. With net cash, 30-35% incremental margins and about 18x 2027 profit, continued AI building would drive strong returns.
+KEY BEAR CASE: Orders are no longer disclosed, so a slowdown would be harder to see early. Margins are about four times their usual level, and Eaton is matching its data center growth.
+IDEAL FUTURE OUTLOOK: Margins hold above 22% through a slower year, service grows as the installed base ages, and Europe catches up with the Americas.
+CLOSEST COMPETITOR COMPARISON: Eaton: Q3 sales $8.9B (+28%, 19% organic), 25.3% segment margin, electrical backlog above $20B (+46%), about 21x 2027 profit. Vertiv: $4.3B (+61%, 55% organic), 25.2% margin, about 18x. Vertiv is growing faster at a similar margin, but is less diversified.
+
+NOT FOUND: R&D dollars; backlog and book-to-bill (not in the Q3 release); customer concentration; a broad customer satisfaction score. The two consensus sources disagree on 2027.
 
 SOURCES
-[1] https://simplywall.st/stocks/us/capital-goods/nyse-vrt/vertiv-holdings-co
-[2] https://www.tikr.com/blog/vertiv-sinks-12-in-a-week-on-ai-spending-fears-is-a-capex-plateau-already-in-the-price
-[3] https://www.globenewswire.com/news-release/2026/12/02/3414175/0/en/vertiv-schneider-electric-nvent-coolit-systems-and-boyd-lead-the-data-center-liquid-cooling-market-as-it-heads-to-usd-25-80-billion-by-2035.html
-[4] https://www.sotkn.com/catalyst/schneider-q3-2026-1146b-data-center-demand-triple-digit/
-[5] https://www.sec.gov/Archives/edgar/data/0001674101/000162828026067707/q32026exhibit991vrt10282026.htm
-[6] https://nashvance.com/companies/vrt/
-[7] https://www.benzinga.com/news/26/10/62664069/vertiv-holdings-q3-2026-earnings-call-transcript
-[8] https://uk.finance.yahoo.com/news/ai-computing-neoclouds-set-spend-050400364.html
-Price, share count and unsourced ratios: SEC filings via data/rankings.csv.
-Not found: current dollar backlog; customer concentration; independent customer ratings; peer R&D ratios.
-Research tool, not personalized financial advice.
+1. [Q3 2026 release, SEC](https://www.sec.gov/Archives/edgar/data/0001674101/000162828026067707/q32026exhibit991vrt10282026.htm) (sales, margin, guidance, cash)
+2. [Q3 2026 call transcript, Motley Fool](https://www.fool.com/earnings/call-transcripts/2026/10/28/vertiv-vrt-q3-2026-earnings-call-transcript/) (orders, delays, capacity, hires)
+3. [Business Quant estimates](https://businessquant.com/stocks/vrt/estimates/) (consensus)
+4. [High Water Investing, Nov 8](https://highwaterinvesting.substack.com/p/vertiv-vrt-the-toll-booth-on-every) (consensus, peers, risks)
+5. [Yahoo/MarketBeat on Eaton Q3](https://finance.yahoo.com/markets/stocks/articles/eaton-q3-earnings-call-highlights-051410047.html) (Eaton figures)
+6. [TradingKey, Dec 4](https://www.tradingkey.com/news/market-movers/262335756-market-movers-vrt-20261204) (7.5% one-day drop; a director sold over $3M of stock)
+7. [Gartner Peer Insights](https://www.gartner.com/reviews/market/data-center-infrastructure-management-tools/compare/eaton-vs-vertiv) (customer ratings)
+8. [Vertiv CFO announcement](https://www.vertiv.com/en-us/about/news-and-events/corporate-news/vertiv-names-craig-chamberlin-as-chief-financial-officer/) (executive hire)
+9. [Yahoo Finance on Apollo's 2027 view](https://finance.yahoo.com/markets/stocks/articles/data-center-build-poised-slow-110519736.html) (building slowdown)
+
+Trailing figures not linked come from the ranker's SEC data. Base and bull are judgment estimates, not forecasts. Research tool, not personalized financial advice.

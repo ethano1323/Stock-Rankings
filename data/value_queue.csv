@@ -3,7 +3,7 @@ rank,symbol,name,data_through,needs_check,reason
 2,FIX,Comfort Systems,2026-09-30,no,rating rules changed
 3,FUTU,Futu Holdings,2025-12-31,no,rating rules changed
 4,ATAT,Atour Lifestyle,2025-12-31,no,rating rules changed
-5,VRT,Vertiv,2026-09-30,yes,rating rules changed
+5,VRT,Vertiv,2026-09-30,no,rating rules changed
 6,STRL,Sterling Infrastructure,2026-09-30,yes,rating rules changed
 7,HALO,Halozyme Therapeutics,2026-09-30,yes,rating rules changed
 8,FICO,Fair Isaac,2026-09-30,yes,rating rules changed
