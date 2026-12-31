@@ -18,7 +18,7 @@ rank,symbol,name,data_through,needs_check,reason
 17,SEZL,Sezzle Inc.,2026-09-30,no,rating rules changed
 18,AVGO,Broadcom,2026-11-01,no,rating rules changed
 19,RDDT,Reddit,2026-09-30,no,rating rules changed
-20,TSM,Taiwan Semiconductor Manufacturing,2025-12-31,yes,rating rules changed
+20,TSM,Taiwan Semiconductor Manufacturing,2025-12-31,no,rating rules changed
 21,EME,Emcor,2026-09-30,yes,rating rules changed
 22,DAVE,Dave,2026-09-30,yes,rating rules changed
 23,AFRM,Affirm,2026-09-30,yes,rating rules changed
