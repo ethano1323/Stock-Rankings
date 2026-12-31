@@ -20,32 +20,32 @@ rank,symbol,name,data_through,needs_check,reason
 19,AMAT,Applied Materials,2026-10-25,yes,new to the top 50
 20,AVGO,Broadcom,2026-11-01,no,
 22,YOU,Clear Secure,2026-09-30,yes,new to the top 50
-24,NVMI,Nova,2025-12-31,yes,new to the top 50
-25,LLY,Eli Lilly,2026-09-30,yes,new to the top 50
-26,ENVA,Enova International,2026-09-30,yes,new to the top 50
-27,CAMT,Camtek,2025-12-31,yes,new to the top 50
-29,IESC,IES,2026-09-30,no,
-30,BX,Blackstone,2026-09-30,yes,new to the top 50
-31,UBER,Uber,2026-09-30,yes,new to the top 50
-32,NBIX,Neurocrine,2026-09-30,no,
-34,HUBS,HubSpot,2026-09-30,yes,new to the top 50
-35,ANET,Arista,2026-09-30,yes,new to the top 50
-37,APP,AppLovin,2026-09-30,yes,new to the top 50
-38,PODD,Insulet,2026-09-30,yes,new to the top 50
-39,TGTX,TG Therapeutics,2026-09-30,yes,new to the top 50
-40,MNDY,Monday.com,2025-12-31,yes,new to the top 50
-41,RMBS,Rambus,2026-09-30,yes,new to the top 50
-42,HRMY,Harmony Biosciences,2026-09-30,yes,rating rules changed
-43,DELL,Dell,2026-10-30,yes,new to the top 50
-44,APPF,AppFolio,2026-09-30,yes,new to the top 50
-45,GEV,GE Vernova,2026-09-30,yes,new to the top 50
-46,LPLA,LPL Financial,2026-09-30,yes,new to the top 50
-48,GRND,Grindr,2026-09-30,yes,new to the top 50
-49,DAVE,Dave,2026-09-30,no,
-50,TMDX,TransMedics Group,2026-09-30,yes,new to the top 50
-52,HALO,Halozyme Therapeutics,2026-09-30,no,
-53,USLM,United States Lime & Minerals,2026-09-30,yes,new to the top 50
-56,PLMR,Palomar Holdings,2026-09-30,no,
-57,AFRM,Affirm,2026-09-30,no,
-58,GOOGL,Alphabet Class A,2026-09-30,yes,new to the top 50
-59,SE,Sea Limited,2025-12-31,yes,new to the top 50
+23,NVMI,Nova,2025-12-31,yes,new to the top 50
+24,LLY,Eli Lilly,2026-09-30,yes,new to the top 50
+25,ENVA,Enova International,2026-09-30,yes,new to the top 50
+26,CAMT,Camtek,2025-12-31,yes,new to the top 50
+28,IESC,IES,2026-09-30,no,
+29,BX,Blackstone,2026-09-30,yes,new to the top 50
+30,UBER,Uber,2026-09-30,yes,new to the top 50
+31,NBIX,Neurocrine,2026-09-30,no,
+33,HUBS,HubSpot,2026-09-30,yes,new to the top 50
+34,ANET,Arista,2026-09-30,yes,new to the top 50
+35,APP,AppLovin,2026-09-30,yes,new to the top 50
+36,PODD,Insulet,2026-09-30,yes,new to the top 50
+37,TGTX,TG Therapeutics,2026-09-30,yes,new to the top 50
+38,MNDY,Monday.com,2025-12-31,yes,new to the top 50
+39,HRMY,Harmony Biosciences,2026-09-30,yes,rating rules changed
+40,RMBS,Rambus,2026-09-30,yes,new to the top 50
+41,DELL,Dell,2026-10-30,yes,new to the top 50
+42,APPF,AppFolio,2026-09-30,yes,new to the top 50
+43,GEV,GE Vernova,2026-09-30,yes,new to the top 50
+44,LPLA,LPL Financial,2026-09-30,yes,new to the top 50
+46,GRND,Grindr,2026-09-30,yes,new to the top 50
+47,DAVE,Dave,2026-09-30,no,
+48,TMDX,TransMedics Group,2026-09-30,yes,new to the top 50
+50,HALO,Halozyme Therapeutics,2026-09-30,no,
+51,USLM,United States Lime & Minerals,2026-09-30,yes,new to the top 50
+53,PLMR,Palomar Holdings,2026-09-30,no,
+54,AFRM,Affirm,2026-09-30,no,
+55,GOOGL,Alphabet Class A,2026-09-30,yes,new to the top 50
+56,SE,Sea Limited,2025-12-31,yes,new to the top 50
