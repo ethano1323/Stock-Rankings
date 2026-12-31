@@ -19,7 +19,7 @@ rank,symbol,name,data_through,needs_check,reason
 18,EME,Emcor,2026-09-30,no,
 19,AMAT,Applied Materials,2026-10-25,no,new to the top 50
 20,AVGO,Broadcom,2026-11-01,no,
-22,YOU,Clear Secure,2026-09-30,yes,new to the top 50
+22,YOU,Clear Secure,2026-09-30,no,new to the top 50
 23,NVMI,Nova,2025-12-31,yes,new to the top 50
 24,LLY,Eli Lilly,2026-09-30,yes,new to the top 50
 25,ENVA,Enova International,2026-09-30,yes,new to the top 50
