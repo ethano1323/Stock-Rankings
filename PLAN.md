@@ -48,7 +48,7 @@ Robinhood public feed (list, sector, industry, market cap, P/E, volume) and SEC 
 Example: $5B company, $500M sales, 15% mature margin, year-5 P/E 25, 3% dilution = needs 45.4% sales growth a year.
 
 ## /value on the top 25
-Rules version 3 (`VALUE_TASK.md`) follows his Dec 9 deep pass: Y/N/L answers, base and bull multiples, conviction, Overweight from about 1.7x, and Hold caps. At most 6 stocks a run. A stock is rechecked if it's new to the top 25, reported earnings, or was checked over 30 days ago.
+Rules version 4 (`VALUE_TASK.md`) follows his Dec 9 deep pass: Y/N/L answers, base and bull multiples, conviction, Overweight from about 1.7x, and Hold caps. Version 4 (Dec 30, 2026) counts each risk once and needs 8+ sources a stock, because version 3 averaged 0.39x below Dec 9 on the 19 stocks both rated: 18 of 25 cut the profit estimate, and most also lowered growth or the P/E. At most 6 stocks a run. A stock is rechecked if it's new to the top 25, reported earnings, or was checked over 30 days ago.
 
 ## Steps
 1. **Data check (built; runs every time).** First real run Dec 30, 2026: PASS, but it exposed gaps. The SEC's bulk file lacks some filings (Citigroup, TSMC, NextEra), so v1.2 reads those directly. Passes if 85%+ of $2B+ stocks have usable data and 85%+ of P/Es are within 15% of Robinhood's.

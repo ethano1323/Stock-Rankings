@@ -1,9 +1,11 @@
-# Scheduled Claude task: /value on the top 25 (rules version 3)
+# Scheduled Claude task: /value on the top 25 (rules version 4)
 Mondays and Fridays, 9:30 AM Central. Repo: `ethano1323/Stock-Rankings`. At most 6 stocks a run. Follows the deep pass in Ethan's Dec 9, 2026 market screen.
 
 1. **Check the forward numbers first:** analyst forward sales growth, next-year EPS growth, forward P/E, PEG, share count change. The ranker only estimates these. If the real numbers fail a gate (3-year sales growth 8%+ and forward 10%+, or forward 15%+; PEG 3 or less; forward P/E 60 or less; shares +4% or less; positive free cash flow unless financial), say so.
 2. **21 questions:** Y (yes), N (no) or L (lean: leaning yes, not settled). Compare with the closest competitors, adjusted for size. Only Y counts.
 3. **Base and bull 5-year price multiples**, from consensus growth, today's multiple and competitive position. Goal: 2.1x base, 3.0x bull. Show the math. Remove one-time gains.
+   - **Count each risk once:** a risk may lower the profit estimate, the growth rate or the year-5 P/E, but only one of them. List each adjustment and its risk. Normal slowing of growth and a normal mature P/E need no extra cut on top.
+   - **At least 8 different sources per stock**, linked in the report.
 4. **Conviction:** A, A-, B+, B, B- or C+.
 5. **Rating:**
 | Rating | Guide |
