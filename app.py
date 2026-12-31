@@ -135,7 +135,7 @@ with t1:
         r = x[x.symbol == s].iloc[0]
         a, b, c, e = st.columns(4)
         a.metric("Score", f"{r.score:.0f}"); b.metric("Forward P/E", "n/a" if pd.isna(r.forward_pe) else f"{r.forward_pe:.0f}"); c.metric("PEG", "n/a" if pd.isna(r.peg) else f"{r.peg:.1f}"); e.metric("Odds of 2.1x", "n/a" if pd.isna(r.odds) else f"{r.odds * 100:.0f}%")
-        parts = {"Checklist data (30%)": r.s_checklist, "Forward sales growth (20%)": r.s_forward, "PEG (20%)": r.s_peg, "Lasting edge (15%)": r.s_durability, "ROIC or ROE (5%)": r.s_returns, "3-year sales growth (5%)": r.s_growth, "Odds of 2.1x (5%)": r.s_odds}
+        parts = {"Checklist data (30%)": r.s_checklist, "Forward sales growth (20%)": r.s_forward, "PEG (20%)": r.s_peg, "Lasting edge (15%)": r.s_durability, "ROIC or ROE (5%)": r.s_returns, "Sales growth, 3 years weighted (5%)": r.s_growth, "Odds of 2.1x (5%)": r.s_odds}
         st.dataframe(pd.DataFrame([{"Score part": k, "Points out of 100": None if pd.isna(v) else round(v)} for k, v in parts.items()]), hide_index=True, width="stretch")
         if r.missed:
             st.warning("Missed: " + r.missed.replace("|", ", "))
@@ -194,9 +194,9 @@ Built on your Dec 9, 2026 market screen.
 | 30% | Checklist data: 11 of your 21 questions |
 | 20% | Forward sales growth |
 | 20% | PEG |
-| 15% | Lasting edge: returns that held up in the worst year, margins close to their usual level, and gross margin vs. rivals, over 4-6 years |
+| 15% | Lasting edge: returns on capital, profit margin that hasn't slipped, and gross margin vs. rivals. Weighted 60% last 12 months, 25% months 13-24, 15% months 25-36 |
 | 5% | ROIC or ROE |
-| 5% | 3-year sales growth |
+| 5% | 3-year sales growth, weighted the same way |
 | 5% | Odds of 2.1x: how often similar companies grew as fast as this one needs (19,018 past cases) |
 
 **Real forecasts.** Free data has no analyst sales forecasts for every stock, so the first ranking uses estimates. Those are about right on average but usually too high for the top-ranked stocks. Claude then looks up the real forecasts for the top 75 and the list is re-ranked before any checklist. Forward P/E comes from analyst EPS for the next quarter and landed within about 7% of your Dec 9 sheet for the typical stock.

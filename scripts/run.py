@@ -8,7 +8,7 @@ sys.path.insert(0, str(Path(__file__).parent))
 import config as C, sources as S, data_check as DC, rank as R
 
 CT = ZoneInfo("America/Chicago")
-OUT = ["rank", "spec_rank", "symbol", "name", "status", "score", "spec_score", "est_multiple", "needed_growth", "expected_growth", "growth_shown", "gap", "odds", "candidate", "missed", "forward_growth", "forward_pe", "peg", "forward_eps_growth", "forward_growth_est", "forward_eps_growth_est", "forecast_date", "eps_growth_next", "returns", "s_checklist", "s_forward", "s_peg", "s_durability", "s_returns", "s_growth", "s_odds", "durability", "quality", "checklist", "yes", "answered", "price_score",
+OUT = ["rank", "spec_rank", "symbol", "name", "status", "score", "spec_score", "est_multiple", "needed_growth", "expected_growth", "growth_shown", "gap", "odds", "candidate", "missed", "forward_growth", "forward_pe", "peg", "forward_eps_growth", "forward_growth_est", "forward_eps_growth_est", "forecast_date", "eps_growth_next", "returns", "s_checklist", "s_forward", "s_peg", "s_durability", "s_returns", "s_growth", "s_odds", "durability", "growth_recent", "quality", "checklist", "yes", "answered", "price_score",
        "pe", "exit_pe", "industry_pe", "market_cap", "price", "shares_outstanding", "dividend_yield", "share_growth", "revenue", "net_income", "fcf", "roic", "revenue_growth_3y", "revenue_recent_growth", "revenue_quarter_growth", "share_growth_1y", "gross_profit", "ebit", "equity", "usual_margin", "cyclical", "heavy", "sector", "industry", "kind", "type", "market", "foreign",
        "trends", "alerts", "why", "data_through", "sales_growth_needed", "sales_growth_est", "margin_change", "cash_years", "old_rank"] + list(R.QTEXT)
 

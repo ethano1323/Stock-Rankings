@@ -49,6 +49,7 @@ MEMORY = {"MU", "SNDK", "SKHY"}      # memory chips: price-driven, capped at Hol
 MIN_CANDIDATE_ANSWERS = 5
 INDUSTRY_BAR = 0.08                  # checklist question 1
 WEIGHTS = dict(checklist=0.30, forward=0.20, peg=0.20, durability=0.15, returns=0.05, growth=0.05, odds=0.05)   # Ethan, Dec 30, 2026: checklist data 30%
+RECENT = (0.60, 0.25, 0.15)          # backward-looking scores: weight of the last 12 months, months 13-24 and months 25-36 (Ethan, Dec 30, 2026)
 DURABLE_YEARS = 4                    # full years needed to judge a lasting edge
 SPEC_WEIGHTS = dict(growth=0.40, margin=0.20, cash=0.20, dilution=0.20)
 SPEC_MIN_SALES = 50_000_000          # below this there is too little to measure

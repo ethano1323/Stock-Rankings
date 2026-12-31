@@ -152,11 +152,17 @@ if __name__ == "__main__":
     t = date.today(); vc = pd.DataFrame([dict(symbol="A", date=str(t), data_through="x", rules=C.VALUE_RULES), dict(symbol="B", date=str(t), data_through="old", rules=C.VALUE_RULES), dict(symbol="E", date=str(t - timedelta(31)), data_through="x", rules=C.VALUE_RULES), dict(symbol="R", date=str(t), data_through="x", rules="")])
     z = RUN.queue(pd.DataFrame([dict(rank=i + 1, symbol=k, name=k, data_through="x", candidate=k != "Z", forecast_date=None if k == "U" else str(t)) for i, k in enumerate("AZBENRU")]), vc, t)
     assert z.needs_check.tolist() == ["no", "yes", "yes", "yes", "yes"] and not {"Z", "U"} & set(z.symbol) and z.reason.iloc[-1] == "rating rules changed", z
-    # lasting edge: steady high returns beat a one-year boom; too little history isn't scored
-    yrs_ = lambda m, n=6: {**{f"revenue_y{i}": 100. for i in range(n)}, **{f"ebit_y{i}": m[i] for i in range(n)}, **{f"equity_y{i}": 80. for i in range(n)}, **{f"cost_y{i}": 60. for i in range(n)}}
-    dd = pd.DataFrame([dict(kind="Regular", industry="I", sector="T", revenue=100., ebit=25., net_income=20., **yrs_([25.] * 6)), dict(kind="Regular", industry="I", sector="T", revenue=100., ebit=25., net_income=20., **yrs_([25., 4, 14, 5, 15, 5])),
-                       dict(kind="Regular", industry="I", sector="T", revenue=100., ebit=25., net_income=20., **yrs_([25.] * 3, 3)), dict(kind="Regular", industry="I", sector="T", revenue=100., ebit=25., net_income=20., **yrs_([25., 22., 20., 8., -5., -20.]))])
-    u_ = RK.durability(dd, RK.Peers(dd)); assert u_[0] > u_[1] + 30 and pd.isna(u_[2]) and u_[3] > u_[0] - 10, u_.tolist()
+    # lasting edge, mostly the last 12 months: an old loss barely hurts, a recent fall hurts more than the same fall years ago, too little history isn't scored
+    def co_(now, years, kind="Regular", ni=None):
+        n = len(years)
+        return dict(kind=kind, industry="I", sector="T", revenue=100., ebit=now, net_income=ni or now * .8, equity=80., gross_profit=40., fy_offset=1., revenue_recent_growth=.2,
+                    **{f"revenue_y{i}": 100. for i in range(n)}, **{f"ebit_y{i}": y for i, y in enumerate(years)}, **{f"net_income_y{i}": y * .8 for i, y in enumerate(years)}, **{f"equity_y{i}": 80. for i in range(n)}, **{f"cost_y{i}": 60. for i in range(n)})
+    dd = pd.DataFrame([co_(25., [25.] * 5), co_(25., [22., 5., -10., -20.]), co_(10., [25.] * 5), co_(10., [10., 10., 25., 25., 25.]), co_(25., [25.] * 3), co_(4., [30., 4., 4., 4., 4.], "Lender/Broker", 40.), co_(4., [4.] * 5, "Lender/Broker", 3.2), co_(18., [50., 48., 45., 40., 35.], "Lender/Broker", 40.)])          # sixth: tax gain; last: steady lender whose operating profit is reported low
+    dd.loc[5, "ebit_y0"] = 4.
+    u_ = RK.durability(dd, RK.Peers(dd)); assert u_[0] - u_[1] < 20 and u_[2] < u_[3] < u_[0] and pd.isna(u_[4]) and u_[5] < u_[7] - 20, u_.tolist()
+    near(RK.weighted([pd.Series([1.]), pd.Series([0.]), pd.Series([0.])])[0], .60); near(RK.weighted([pd.Series([1.]), pd.Series([0.]), pd.Series([np.nan])])[0], .6 / .85)
+    near(RK.by_year(pd.DataFrame(dict(fy_offset=[.75])), pd.Series([9.]), [pd.Series([v_]) for v_ in (4., 8., 8., 8.)])[1][0], 5.)          # months 13-24: 75% newest full year, 25% the one before
+    near(F.extract(1, company()["facts"])["fy_offset"], .75, 1e-2)
     # real forecasts: replace the estimate, move PEG, fail the growth gate when too low, expire, and can be redone without a download
     import rerank
     sc = pd.DataFrame([dict(symbol=k, status="CORE", market_cap=1e10, net_income=1e9, sector="T", industry="I", kind="Regular", type="stock", returns=.3, fcf=1e9, revenue_growth_3y=.2, forward_growth=.3, forward_eps_growth=.25, forward_pe=20., answered=11, yes=8, checklist=c_, durability=60., odds=.3, **{q_: 70. for q_ in RK.QTEXT}) for k, c_ in (("HI", 60.), ("LOW", 90.), ("OLD", 50.))])

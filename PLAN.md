@@ -31,7 +31,7 @@ Robinhood public feed (list, sector, industry, market cap, P/E, volume) and SEC 
 
 **Score (Ethan, Dec 30, 2026: checklist data 30%):** checklist data 30%, forward growth 20%, PEG 20%, lasting edge 15%, ROIC/ROE 5%, 3-year growth 5%, odds of 2.1x 5% (`reports/growth_study.md`).
 
-**Lasting edge:** worst return over the last 3 full years, biggest one-year fall in profit margin, and gross margin vs. rivals, over 4-6 years. Early losses on the way to profit don't count against a company.
+**Lasting edge:** return on capital, falls in profit margin, and gross margin vs. rivals. Weighted 60% last 12 months, 25% months 13-24, 15% months 25-36 (Ethan, Dec 30, 2026: past years shouldn't punish companies like Toast that are strong now). The 3-year growth score uses the same weights; his 3-year growth gate is unchanged. Lenders' one-time tax gains don't count.
 
 **Real forecasts:** Claude looks up analyst sales forecasts for the top 75 (`data/forecasts.csv`), then `scripts/rerank.py` re-ranks in seconds. Only stocks with a real forecast can take a checklist spot. Refreshed after earnings or 45 days. The ranker's own estimates are about right on average but too high for the top-ranked stocks.
 
