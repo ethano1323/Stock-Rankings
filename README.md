@@ -1,4 +1,4 @@
-# Gameplan-Ranker, v1.9
+# Gameplan-Ranker, v1.10
 
 Ranks Robinhood-tradable stocks by how plausibly each can reach **2.1x in 5 years (16.0% a year)**. Runs itself Mondays before 9 AM Central. The scoring design is in `PLAN.md`.
 
@@ -25,7 +25,7 @@ Already set up v0.1? Do steps 2 and 3 again (they replace the old files), then c
 | Tab | Shows |
 |---|---|
 | Rankings | Top 20/50/100/All, with filters at left and a closer look at any stock |
-| Top 50 checklist | Claude's full 21-question results |
+| Checklists | Claude's full 21-question results for the top 50 and your watchlist |
 | Speculative | Unprofitable companies, ranked only against each other |
 | All stocks | Every stock and why it was or wasn't ranked |
 | Track record | Each past top 20 against the S&P 500 |
@@ -38,7 +38,10 @@ Already set up v0.1? Do steps 2 and 3 again (they replace the old files), then c
 | `scripts/financials.py` | Turns filings into yearly and last-12-month numbers |
 | `scripts/data_check.py` · `rank.py` | Screen and report · scoring |
 | `scripts/run.py` | Runs everything in order |
+| `scripts/rerank.py` | Re-ranks in seconds with the real forecasts |
 | `app.py` | The site |
+| `data/watchlist.csv` | Your watchlist: one ticker per line, checked whatever the rank |
+| `data/buyouts.csv` | Companies being bought for cash, kept out of the ranking |
 | `data/filled.json` | Filings the SEC's bulk file lacks, read directly |
 | `data/` | Rankings, history and checklist results (made by the runs; don't delete) |
 | `tests/test_offline.py` | 10 made-up companies with known answers |

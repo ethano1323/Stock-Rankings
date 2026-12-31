@@ -9873,7 +9873,7 @@ GFN,General Finance,https://api.robinhood.com/instruments/b1597a97-f443-4fc8-bd0
 SNCA,Seneca Biopharma,https://api.robinhood.com/instruments/b1580674-d7ec-4b2e-92ef-0e37e8e4052a/,stock,US,2007-08-27,XNAS,False,False
 AFTR,AfterNext HealthTech Acquisition,https://api.robinhood.com/instruments/b1568936-5bf9-4a3f-a87a-23caac2b0337/,stock,US,2021-10-04,XNYS,True,False
 AVOL,Avolon Holdings Limited,https://api.robinhood.com/instruments/b15394ba-b70a-4b36-bead-8dbbd550d4dc/,stock,IE,2014-12-12,XNYS,False,False
-LANV,Lanvin Group,https://api.robinhood.com/instruments/b14f078d-5c20-4a49-a6c2-5040e5b40a3f/,stock,CN,2022-12-15,XNYS,False,True
+LANV,Lanvin Group,https://api.robinhood.com/instruments/b14f078d-5c20-4a49-a6c2-5040e5b40a3f/,stock,CN,2022-12-15,XNYS,False,False
 CLPXY,China Longyuan Power Group,https://api.robinhood.com/instruments/b14c5fad-60e8-4151-8932-c4d5d3254e4e/,adr,CN,2010-04-26,OTCM,False,True
 SYRA,Syra Health Corp.,https://api.robinhood.com/instruments/b14b68a2-c7cb-41a5-9a03-081258fda8d7/,stock,US,2023-09-29,OTCM,False,False
 GNLN,Greenlane Holdings,https://api.robinhood.com/instruments/b14b1e46-bad7-4b24-91d7-3c1f9ce0738b/,stock,US,2019-04-18,XNAS,False,True
@@ -14352,7 +14352,7 @@ QNST,QuinStreet,https://api.robinhood.com/instruments/8d803821-f6e4-4388-bacc-b0
 ONDR,Sushi Ginza Onodera,https://api.robinhood.com/instruments/8d7deb01-0bca-4af3-92a7-c739a4c7777b/,stock,JP,2024-04-19,XASE,False,False
 ULTI,REX ETF Trust REX IncomeMax Option Strategy ETF,https://api.robinhood.com/instruments/8d7d8f68-0bf1-4d4c-90bd-a4bd5b076dce/,etp,US,2025-10-31,XNAS,False,False
 ADRA+,"Adara Acquisition Corp. Redeemable Warrants, each whole warrant exercisable for one share of Class A Common Stock at an exercise price of $11.50",https://api.robinhood.com/instruments/8d7c615c-1acf-4fb5-8826-6d0a278cc3d6/,wrt,US,2021-03-24,OTCM,False,False
-ZTG,Zenta Group Co Ltd Class A,https://api.robinhood.com/instruments/8d76768a-0db3-492e-beed-c4254accfac2/,stock,MO,2025-09-09,XNAS,False,True
+ZTG,Zenta Group Co Ltd Class A,https://api.robinhood.com/instruments/8d76768a-0db3-492e-beed-c4254accfac2/,stock,MO,2025-09-09,XNAS,False,False
 NVTX,Tradr 2X Long NVTS Daily ETF,https://api.robinhood.com/instruments/8d74c19e-8c25-4aff-84c2-b831952b0f8b/,etp,US,2025-09-09,BATS,False,False
 GARD,Reality Shares DIVCON Dividend Guard ETF,https://api.robinhood.com/instruments/8d74001f-1f9a-4137-8f92-5be52461f2c4/,etp,US,2005-09-15,BATS,False,False
 CUSD,Trust for Professional Managers CrossingBridge Ultra-Short Duration ETF,https://api.robinhood.com/instruments/8d73a9c9-d6f8-4ba0-ac25-209670a6c73b/,etp,US,2021-09-21,XNAS,False,False
@@ -16884,7 +16884,7 @@ OBICY,OBIC CO LTD American Depositary Shares - Unsponsored (Japan),https://api.r
 DVUT,WEBs Utilities XLU Defined Volatility ETF,https://api.robinhood.com/instruments/7961afd1-aba7-4404-97e9-4f791ee876fe/,etp,US,2025-07-23,XNAS,False,False
 REFA,Invesco International Revenue ETF,https://api.robinhood.com/instruments/7960d74d-03a1-42cb-b93d-48f98187d3dc/,etp,US,2017-07-13,BATS,False,False
 SETM,Sprott Funds Trust Sprott Critical Materials ETF,https://api.robinhood.com/instruments/795f68dc-0fb8-400a-ab13-a2baab8a964c/,etp,US,2023-02-02,XNAS,False,True
-OMSW,Ohmyswift Limited,https://api.robinhood.com/instruments/795e29a8-6d8e-4d4b-8795-f8cfff820ac9/,stock,SG,2023-03-21,XNAS,False,True
+OMSW,Ohmyswift Limited,https://api.robinhood.com/instruments/795e29a8-6d8e-4d4b-8795-f8cfff820ac9/,stock,SG,2023-03-21,XNAS,False,False
 KFRC,Kforce,https://api.robinhood.com/instruments/795bd68b-52c7-44e4-b383-09704dbcea71/,stock,US,1995-08-15,XNYS,False,True
 ISF,ING Group Perp Hybrid Cap Secs,https://api.robinhood.com/instruments/7959ae94-48ab-46dd-b06d-504862c66803/,pfd,NL,2007-06-13,XNYS,False,False
 SWJ,Stanley Black & Decker 5.75% Jr. Sub. Debt. due 2052,https://api.robinhood.com/instruments/79556227-4677-4cc5-8522-00893e4294ea/,pfd,US,2012-07-26,XNYS,False,False
@@ -24542,7 +24542,7 @@ EP^,Empire Petroleum Non Transferable Right,https://api.robinhood.com/instrument
 RBZ,Reebonz,https://api.robinhood.com/instruments/3c401745-e293-4ffd-895c-f4f4218c0139/,stock,SG,2018-12-20,XNAS,False,False
 ALV,Autoliv,https://api.robinhood.com/instruments/3c3e5952-34dc-4273-8836-88d3399ef8c6/,stock,SE,1997-04-28,XNYS,False,True
 SWAGU,Software Acquisition Group Inc. III Unit,https://api.robinhood.com/instruments/3c3ba665-dc99-41f0-a3e1-70f2c785da55/,unit,US,2021-08-02,XNAS,True,False
-WHLR,Wheeler Real Estate Investment Trust,https://api.robinhood.com/instruments/3c33ed5a-5106-40e4-b9d0-18fbc43b1095/,reit,US,2012-11-19,XNAS,False,True
+WHLR,Wheeler Real Estate Investment Trust,https://api.robinhood.com/instruments/3c33ed5a-5106-40e4-b9d0-18fbc43b1095/,reit,US,2012-11-19,XNAS,False,False
 HALMY,Halma PLC American Depositary Shares - Unsponsored (United Kingdom),https://api.robinhood.com/instruments/3c2f7f4a-0649-4aae-a03b-e87916a8a2dc/,adr,GB,2000-05-26,OTCM,False,True
 ANPDY,Anta Sports Products,https://api.robinhood.com/instruments/3c2f5c4c-fb4b-48bb-b1de-c2abd72a23dd/,adr,CN,2013-04-08,OTCM,False,False
 MGLN,Magellan Health,https://api.robinhood.com/instruments/3c2b2701-8e5c-49a9-a99c-1d39d05177f3/,stock,US,2004-01-06,XNAS,False,False

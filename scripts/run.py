@@ -8,9 +8,9 @@ sys.path.insert(0, str(Path(__file__).parent))
 import config as C, sources as S, data_check as DC, rank as R
 
 CT = ZoneInfo("America/Chicago")
-OUT = ["rank", "spec_rank", "symbol", "name", "status", "score", "spec_score", "est_multiple", "needed_growth", "expected_growth", "growth_shown", "gap", "odds", "candidate", "missed", "forward_growth", "forward_pe", "peg", "forward_eps_growth", "forward_growth_est", "forward_eps_growth_est", "forward_pe_est", "forecast_date", "eps_growth_next", "returns", "s_checklist", "s_forward", "s_peg", "s_durability", "s_returns", "s_growth", "s_odds", "durability", "growth_recent", "quality", "checklist", "yes", "answered", "price_score",
+OUT = ["rank", "spec_rank", "symbol", "name", "status", "score", "spec_score", "five_year", "est_multiple", "needed_growth", "expected_growth", "growth_shown", "gap", "odds", "candidate", "missed", "forward_growth", "forward_pe", "peg", "forward_eps_growth", "forward_growth_est", "forward_eps_growth_est", "forward_pe_est", "forecast_date", "eps_growth_next", "returns", "s_checklist", "s_forward", "s_peg", "s_durability", "s_returns", "s_growth", "s_odds", "durability", "growth_recent", "quality", "checklist", "yes", "answered", "price_score",
        "pe", "exit_pe", "industry_pe", "market_cap", "price", "shares_outstanding", "dividend_yield", "share_growth", "revenue", "net_income", "fcf", "roic", "revenue_growth_3y", "revenue_recent_growth", "revenue_quarter_growth", "share_growth_1y", "gross_profit", "ebit", "equity", "usual_margin", "cyclical", "heavy", "sector", "industry", "kind", "type", "market", "foreign",
-       "trends", "alerts", "why", "data_through", "sales_growth_needed", "sales_growth_est", "margin_change", "cash_years", "old_rank"] + list(R.QTEXT)
+       "trends", "alerts", "why", "data_through", "deal_filing", "buyout", "sales_growth_needed", "sales_growth_est", "margin_change", "cash_years", "old_rank"] + list(R.QTEXT)
 
 
 def read_forecasts():
@@ -18,33 +18,73 @@ def read_forecasts():
     return pd.read_csv(p, dtype=dict(symbol=str, data_through=str, date=str), keep_default_na=False, na_values=[""]) if p.exists() else None
 
 
-def forecast_queue(d, fc, today):
-    """Stocks whose real analyst forecast is still needed: the top 75, plus any that would be there on the ranker's own estimate."""
+def read_list(name, *cols):
+    """A small hand-kept table in data/, empty if it doesn't exist yet."""
+    p = S.DATA / name
+    x = pd.read_csv(p, dtype=str, keep_default_na=False) if p.exists() else pd.DataFrame(columns=cols)
+    x["symbol"] = x.symbol.str.strip().str.upper()
+    return x[x.symbol != ""].drop_duplicates("symbol", keep="last")
+
+
+def buyouts(today):
+    """Stocks Claude confirmed are being bought for cash (data/buyouts.csv, pending = yes)."""
+    b = read_list("buyouts.csv", "symbol", "pending", "date", "price", "source", "note")
+    old = (pd.Timestamp(today) - pd.to_datetime(b.date, errors="coerce")).dt.days > C.BUYOUT_DAYS
+    return set(b[(b.pending.str.lower() == "yes") & ~old].symbol), set(b.symbol)
+
+
+def forecast_queue(d, fc, today, watch=(), known=frozenset()):
+    """Stocks Claude must look up: real forecasts for the top 75, anything that would be there on the ranker's own estimate, and the watchlist. Also merger filings to confirm."""
     best = lambda x: x[x.candidate & x["rank"].notna()].sort_values("rank").head(C.FORECASTS)
     a, b = best(d), best(R.score(d))
     x = pd.concat([a, b[~b.symbol.isin(a.symbol)]])
+    x = pd.concat([x, d[d.symbol.isin(watch) & ~d.symbol.isin(x.symbol)]])
     old = {r.symbol: r for r in fc.itertuples()} if fc is not None else {}
     rows = []
     for r in x.itertuples():
         f = old.get(r.symbol)
         need = "never looked up" if f is None else "new earnings" if str(f.data_through) != str(r.data_through) else \
             f"over {C.FORECAST_REFRESH} days old" if (today - date.fromisoformat(str(f.date))).days > C.FORECAST_REFRESH else ""
-        if need:
-            rows.append(dict(symbol=r.symbol, name=r.name, data_through=r.data_through, estimate=round(r.forward_growth_est, 3), reason=need))
-    return pd.DataFrame(rows, columns=["symbol", "name", "data_through", "estimate", "reason"])
+        deal = r.deal_filing if isinstance(getattr(r, "deal_filing", None), str) and r.symbol not in known else ""
+        if need or deal:
+            rows.append(dict(symbol=r.symbol, name=r.name, data_through=r.data_through, estimate=round(r.forward_growth_est, 3), reason=need or "confirm merger only", merger_filing=deal))
+    return pd.DataFrame(rows, columns=["symbol", "name", "data_through", "estimate", "reason", "merger_filing"])
 
 
-def queue(d, checks, today):
-    """Which of the top 50 need a fresh /value run, and why. Only stocks whose real forecast has been looked up can take a spot."""
+def queue(d, checks, today, watch=()):
+    """Which of the top 50 and the watchlist need a fresh /value run, and why. Only stocks whose real forecast has been looked up can take a top 50 spot."""
     top = d[d["rank"].notna() & d.candidate & d.forecast_date.notna()].sort_values("rank").head(C.VALUE_CHECKS)
+    more = d[d.symbol.isin(watch) & ~d.symbol.isin(top.symbol)]
     old = {r.symbol: r for r in checks.itertuples()} if len(checks) else {}
     rows = []
-    for r in top.itertuples():
-        c, days = old.get(r.symbol), C.RECHECK_DAYS if len(rows) < C.VALUE_TOP else C.RECHECK_DAYS_LOWER
-        need = "new to the top 50" if c is None else "rating rules changed" if (pd.to_numeric(getattr(c, "rules", 0), errors="coerce") or 0) != C.VALUE_RULES else "new earnings" if str(c.data_through) != str(r.data_through) else \
+    for r in pd.concat([top, more]).itertuples():
+        mine = len(rows) >= len(top)
+        c, days = old.get(r.symbol), C.RECHECK_DAYS if len(rows) < C.VALUE_TOP and not mine else C.RECHECK_DAYS_LOWER
+        need = ("new on the watchlist" if mine else "new to the top 50") if c is None else "rating rules changed" if (pd.to_numeric(getattr(c, "rules", 0), errors="coerce") or 0) != C.VALUE_RULES else "new earnings" if str(c.data_through) != str(r.data_through) else \
             f"over {days} days old" if (today - date.fromisoformat(str(c.date))).days > days else ""
-        rows.append(dict(rank=int(r.rank), symbol=r.symbol, name=r.name, data_through=r.data_through, needs_check="yes" if need else "no", reason=need))
-    return pd.DataFrame(rows, columns=["rank", "symbol", "name", "data_through", "needs_check", "reason"])
+        rows.append(dict(rank=int(r.rank) if pd.notna(r.rank) else None, symbol=r.symbol, name=r.name, data_through=r.data_through, needs_check="yes" if need else "no", reason=need, list="Watchlist" if mine else "Top 50"))
+    q = pd.DataFrame(rows, columns=["rank", "symbol", "name", "data_through", "needs_check", "reason", "list"])
+    q["rank"] = q["rank"].astype("Int64")
+    return q
+
+
+def save_queues(d, fc, today):
+    """Writes the two to-do lists, and logs what the 5-year estimate said before each check so it can be judged fairly later."""
+    watch = read_list("watchlist.csv", "symbol", "added", "note").symbol.tolist()
+    lost = [s for s in watch if s not in set(d.symbol)]
+    if lost:
+        print("::warning::On the watchlist but not found on Robinhood: " + ", ".join(lost))
+    q = queue(d, pd.read_csv(S.DATA / "value_checks.csv", keep_default_na=False), today, watch)
+    left = forecast_queue(d, fc, today, watch, buyouts(today)[1])
+    q.to_csv(S.DATA / "value_queue.csv", index=False)
+    left.to_csv(S.DATA / "forecast_queue.csv", index=False)
+    p = S.DATA / "estimate_log.csv"
+    log = pd.read_csv(p) if p.exists() else pd.DataFrame(columns=["symbol", "date", "five_year", "score", "used_to_design"])
+    x = d[d.symbol.isin(q[q.needs_check == "yes"].symbol) & d.five_year.notna()]
+    x = pd.DataFrame(dict(symbol=x.symbol, date=str(today), five_year=x.five_year.round(3), score=x.score.round(2), used_to_design=x.symbol.isin(log[log.used_to_design == "yes"].symbol).map({True: "yes", False: "no"})))
+    if len(x):
+        (pd.concat([log, x]) if len(log) else x).drop_duplicates(["symbol", "date"], keep="last").to_csv(p, index=False)
+    return q, left
 
 
 def discord(new, d):
@@ -105,6 +145,7 @@ def main():
     Path("reports/data_check.md").write_text(txt)
     print("5/5 Ranking", flush=True)
     fc = read_forecasts()
+    d["buyout"] = d.symbol.isin(buyouts(now.date())[0])
     d = R.rank(d, fc)
     n = int(d["rank"].notna().sum())
     pc = lambda x: "n/a" if pd.isna(x) else f"{x:.0%}"
@@ -131,8 +172,7 @@ def main():
     vc = S.DATA / "value_checks.csv"
     if not vc.exists():
         vc.write_text("symbol,date,data_through,rating,yes_count,base,bull,conviction,summary,rules\n")
-    queue(d, pd.read_csv(vc, keep_default_na=False), now.date()).to_csv(S.DATA / "value_queue.csv", index=False)
-    forecast_queue(d, fc, now.date()).to_csv(S.DATA / "forecast_queue.csv", index=False)
+    save_queues(d, fc, now.date())
     if prev is not None:
         was = set(prev[(prev.list == "core") & (prev["rank"] <= 20)].symbol)
         discord([s for s in d[d["rank"] <= 20].symbol if s not in was], d)

@@ -119,7 +119,7 @@ def fake_sec(url, tries=4):
     ASKED.append(url)
     if "submissions" in url:
         miss = "0000000007" in url
-        return Page({"filings": {"recent": {"form": ["8-K", "10-Q"] if miss else [], "accessionNumber": ["X-1", "X-2"], "filingDate": [str(date.today())] * 2, "isXBRL": [1, 1], "primaryDocument": ["a.htm", "x-2026.htm"]}}})
+        return Page({"filings": {"recent": {"form": ["8-K", "10-Q"] if miss else ["SC 14D9", "SC 14D9"] if "0000000001" in url else [], "accessionNumber": ["X-1", "X-2"], "filingDate": [str(date.today())] * 2, "isXBRL": [1, 1], "primaryDocument": ["a.htm", "x-2026.htm"]}}})
     return Page(content=XML.encode()) if url.endswith("/7/X2/x-2026_htm.xml") else None
 
 if __name__ == "__main__":
@@ -180,6 +180,15 @@ if __name__ == "__main__":
     try: rerank.main(); raise AssertionError("24 accepted as a growth rate")
     except SystemExit: pass
     fc0.to_csv("data/forecasts.csv", index=False)
+    # merger filing noticed and sent to Claude; a confirmed buyout can't be a candidate; the watchlist is checked whatever its rank; estimates logged before the check
+    assert r.deal_filing["GOOD"].startswith("SC 14D9") and "Merger filing" in r.loc["GOOD"].alerts and pd.isna(r.deal_filing["EURO"])
+    s3 = RK.score(sc.assign(buyout=[True, False, False])).set_index("symbol"); assert not s3.candidate["HI"] and s3.missed["HI"] == "being bought out" and s3.candidate["LOW"]
+    near(RK.five_year(pd.DataFrame(dict(forward_eps_growth=[.08, .08], forward_pe=[18., 36.], dividend_yield=[0., 2.])))[0], 1.08 ** 4); near(RK.five_year(pd.DataFrame(dict(forward_eps_growth=[.08], forward_pe=[36.], dividend_yield=[2.])))[0], 1.08 ** 4 * .75 + .1)
+    Path("data/watchlist.csv").write_text("symbol,added,note\neuro,2026-12-31,\nNOPE,,\n"); Path("data/buyouts.csv").write_text(f"symbol,pending,date,price,source,note\nGOOD,yes,{t},1,s,\nOLDD,yes,2020-01-01,1,s,\nFAIL,no,{t},,s,\n")
+    assert RUN.buyouts(t) == ({"GOOD"}, {"GOOD", "OLDD", "FAIL"}); rerank.main(); wq, fq = pd.read_csv("data/value_queue.csv"), pd.read_csv("data/forecast_queue.csv")
+    assert wq.symbol.tolist() == ["EURO"] and wq.list[0] == "Watchlist" and wq.reason[0] == "new on the watchlist" and "GOOD" not in set(fq.symbol) and pd.read_csv("data/estimate_log.csv").used_to_design.eq("no").all()
+    z = RUN.queue(pd.DataFrame([dict(rank=1, symbol="A", name="A", data_through="x", candidate=True, forecast_date=str(t)), dict(rank=None, symbol="W", name="W", data_through="x", candidate=False, forecast_date=None)]), pd.DataFrame([dict(symbol="W", date=str(t - timedelta(45)), data_through="x", rules=C.VALUE_RULES)]), t, ["W", "A"])
+    assert z.symbol.tolist() == ["A", "W"] and z.needs_check.tolist() == ["yes", "no"]          # watchlist: 60 days, no duplicate
     S.robinhood_list = lambda: None                                    # Robinhood down: backup list is used
     RUN.main(); assert "saved backup" in Path("reports/data_check.md").read_text() and json.loads(Path("data/last_run.json").read_text())["backup"]
     os.environ["EVENT"] = "schedule"; before = Path("data/last_run.json").stat().st_mtime_ns; RUN.main()

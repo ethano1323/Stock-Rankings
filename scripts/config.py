@@ -53,6 +53,10 @@ RECENT = (0.60, 0.25, 0.15)          # backward-looking scores: weight of the la
 DURABLE_YEARS = 4                    # full years needed to judge a lasting edge
 SPEC_WEIGHTS = dict(growth=0.40, margin=0.20, cash=0.20, dilution=0.20)
 SPEC_MIN_SALES = 50_000_000          # below this there is too little to measure
+DEAL_FORMS = ("DEFM14A", "PREM14A", "DEFM14C", "PREM14C", "SC 14D9", "SC 13E3")       # filings that usually mean the company is being bought (or is buying): Claude confirms
+DEAL_DAYS = 270                      # how far back to look for them
+BUYOUT_DAYS = 365                    # a confirmed buyout keeps a stock out this long unless data/buyouts.csv is changed
+EST_PE, EST_GROWTH = 18, 0.08        # 5-year estimate: P/E drifts halfway to this, profit growth fades to this. Shown, not scored (fixed Dec 31, 2026, so it can be tested fairly)
 MIN_ANSWERS = 6                      # checklist answers a stock needs before it can use one of the /value spots
 VALUE_RULES = 4                      # raise by 1 when the /value rating rules change: every stock gets rechecked
 RECHECK_DAYS, RECHECK_DAYS_LOWER = 30, 60                                 # /value results older than this are redone

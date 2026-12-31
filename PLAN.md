@@ -14,7 +14,7 @@
 ## Sources
 Robinhood public feed (list, sector, industry, market cap, P/E, volume) and SEC filings. Nasdaq's screener was dropped (it disallows automated access); Yahoo isn't needed.
 
-## The screen (v1.9, built on Ethan's Dec 9, 2026 market screen)
+## The screen (v1.10, built on Ethan's Dec 9, 2026 market screen)
 **His method:** 3,830 stocks -> quant gates -> 256 -> 21-question deep pass with base and bull 5-year multiples -> 2 Buy, 63 Overweight. NU #1, VRT #3, TSM #4, SE #5, TOST #6.
 
 **Basic screen:** $2B+ cap, $5M+ traded daily, 3+ years of filings, profitable (or newly profitable with positive estimates), forward P/E 60 or less, shares +4% or less over the last year (REITs 10%).
@@ -37,7 +37,13 @@ Robinhood public feed (list, sector, industry, market cap, P/E, volume) and SEC 
 
 **Real forward P/Es (Dec 30, 2026):** looked up with the sales forecasts and moved with the market value each run. On 53 checked stocks the ranker's own P/E was within 25% for 47; Alnylam and Alphabet looked much too cheap because of one-time gains.
 
-**Missed-stock test (Dec 30, 2026):** Toast, MercadoLibre, Meta and 7 drawn at random (seed 20261230) from candidates ranked 51-150 (`data/value_extra.csv`). If they rate about as well as the top 50, the score needs work. Weights stay put until then.
+**Missed-stock test (Dec 31, 2026):** average base case 1.59x for the top 25, 1.48x for ranks 26-50, 1.43x for 7 stocks drawn at random from ranks 51-150 (1.50x without ReNew, a cash buyout), and 1.73x for Toast, MercadoLibre and Meta. Across 65 checked stocks the score had only a 0.15 rank correlation with the base case, and the old v1.8 weights 0.16, so the weights stay as they are.
+
+**5-year estimate (v1.10, shown, not scored):** 4 years of profit growth fading to 8%, P/E moving halfway to 18, plus 5 years of dividends. Correlation 0.35 on the 65 stocks used to design it. `data/estimate_log.csv` records it before each new check; the Track record tab compares it with the score after 20 new stocks. Don't change the formula before then, and don't score it unless it still wins.
+
+**Watchlist (v1.10):** `data/watchlist.csv`, checked whatever the rank, rechecked after earnings or 60 days. Started with TOST, MELI, META, GOOGL and RJF.
+
+**Cash buyouts (v1.10):** merger filings (SEC) from the last 270 days are flagged; Claude confirms them in `data/buyouts.csv`; confirmed ones can't be candidates.
 
 **No limit per industry:** Ethan is fine with crowding (Dec 30, 2026).
 
