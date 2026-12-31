@@ -14,7 +14,7 @@ rank,symbol,name,data_through,needs_check,reason
 13,ALNY,Alnylam Pharmaceuticals,2026-09-30,no,
 14,RDDT,Reddit,2026-09-30,no,
 15,APH,Amphenol,2026-09-30,no,
-16,ASML,ASML Holding NV,2025-12-31,yes,new to the top 50
+16,ASML,ASML Holding NV,2025-12-31,no,new to the top 50
 17,ALAB,"Astera Labs, Inc.",2026-09-30,yes,new to the top 50
 18,EME,Emcor,2026-09-30,no,
 19,AMAT,Applied Materials,2026-10-25,yes,new to the top 50
