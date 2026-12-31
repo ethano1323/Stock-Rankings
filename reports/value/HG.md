@@ -1,57 +1,83 @@
 /value Hamilton Insurance Group (HG) — Stock
-Checked 2026-12-30 | price $36.12 | market cap $3.6B | data through 2026-09-30
 
-REAL FORWARD NUMBERS
-────────────────────
-- Sales: consensus $3.03B for 2026 and $3.10B for 2027 (+2%) [1]. (Estimates dated mid-October.)
-- EPS: consensus $5.09 for 2026 and $4.78 for 2027 (-6%) [1].
-- Forward P/E: 7.1x 2026, 7.6x 2027. PEG: can't be calculated because earnings are expected to fall.
-- Shares: -0.4% over the last year (SEC data in the ranker).
-- Gates: FAILS the sales growth gate. Real forward growth is about 2%, far below the 10% needed and the ranker's 17% estimate. PEG also can't pass with falling earnings. P/E and shares pass; free cash flow is not judged for a financial.
+Checked 2026-12-30 · data through 2026-09-30 · price used $36.13 · 8 of 21 Y
+
+FORWARD NUMBERS (real, not the ranker's)
+─────────────────
+| Item | Figure | Gate |
+|---|---|---|
+| Forward sales growth (2027) | about -3% ($3.32B vs $3.44B in 2026) ([Business Quant](https://businessquant.com/stocks/hg/estimates/)). Management expects low double-digit premium growth for 2026 ([Q3 call](https://www.fool.com/earnings/call-transcripts/2026/10/30/hamilton-insurance-hg-q3-2026-earnings-call-transcript/)) | Fail |
+| Next-year EPS | $4.61 for 2027, down 25% from $6.14 in 2026 (Business Quant). Against an older $5.09 figure for 2026 it is down 9% ([Stock Analysis](https://stockanalysis.com/stocks/hg/forecast/)) | Falling |
+| Forward P/E | 7.8x 2027 | Pass |
+| PEG | not meaningful, because EPS is expected to fall | Fail |
+| Share count, 1 year | -0.4% (ranker, SEC data) | Pass |
+| Free cash flow | $787M trailing (ranker, SEC data). Insurers are exempt | Pass |
+| Price to book value | 1.2x ($29.80 a share) ([Q3 release](https://investors.hamiltongroup.com/news/news-details/2026/Hamilton-Reports-2026-Third-Quarter-Results/default.aspx)) | No gate |
+
+Hamilton's sales include investment gains, so 2027 can fall even if premiums rise. A 2027 premium forecast was not found. The 2027 EPS figure comes from one source only. The $5.09 for 2026 was published before Q3 results; $4.98 had already been earned in nine months.
+
+Normal profit check: the Two Sigma fund made $353M (16.3%) in nine months. At an assumed 10% a year it would have made about $163M. Taking out the extra $190M cuts operating return on equity from 23.4% to about 15%. Catastrophe luck was small: total catastrophe losses were 5.9% of earned premiums, just under the 6% to 7% management plans for. So $4.61 already looks like a normal year, and no further cut is made for the fund.
 
 CHECKLIST RESULTS
 ─────────────────
-1. Industrial growth room → N. Property catastrophe reinsurance prices fell another 15-20% at the January 2027 renewals [2].
-2. Market share growth → L. Premiums rose 17% last quarter [3] against about 7% sales growth at Axis, but its combined ratio worsened to 97.3% from 87.8%.
-3. International expansion → Y. It already writes business through Lloyd's, Bermuda, Ireland and the US.
-4. Adjacent market entry → Y. It is growing in US specialty lines and added casualty reinsurance at the end of 2022 [4].
-5. Product timelessness → Y. Insurance and reinsurance will be needed as long as there is risk.
-6. Continuous improvement → L. It is adding product lines and staff, but insurance offers little lasting product difference.
-7. R&D commitment → N. No R&D spending was found.
-8. R&D to profitability → N. There is no R&D to measure.
-9. Forward-thinking management → L. It is shifting to specialty lines as property prices fall, which is sensible but common.
-10. Management hunger → Y. It won an AM Best upgrade to "A" and is using it to grow [4].
-11. Economic value creation → L. Return on equity was 16.6% a year over nine months, but most of the profit came from investments [3].
-12. Growth generates cash → L. Premiums grew 13-17% while underwriting profit fell to $15.5M from $64.1M last quarter [3].
-13. Durable margins → N. Underwriting margin nearly vanished last quarter, and prices are falling.
-14. Dilution discipline → Y. The share count fell 0.4%, with $44.9M of buybacks this year [3].
-15. Capital allocation → L. It paid a $2.00 special dividend. But about 39% of its investments sit in one hedge fund [4].
-16. Executive honesty → Y. Management gave the size of its Ukraine loss and stated plainly where casualty prices lag costs [4].
-17. Elite talent attraction → L. It added a new head of distribution, but no name was given [4].
-18. Customer satisfaction → L. Management says brokers rate it "neck and neck" with rivals [4]. No independent rating was found.
-19. Moat depth → N. Reinsurance is sold mostly on price and financial strength, and $800B of industry capital competes for it [2].
-20. Competitive advantage growth → N. No sign of a widening edge was found while prices are falling.
-21. Distinct advantage → L. Its access to the Two Sigma fund is unusual and has paid well, but it is an outside manager's skill, not its own.
+1. Industrial growth room → L. Demand for reinsurance (insurance bought by insurers) rose about 5%, but Aon says property catastrophe prices fell 15% to 20% at January 1, 2027.
+2. Market share growth → Y. Q3 gross premiums rose 17% vs +11% at Axis, -0.4% at Arch and -9.5% at RenaissanceRe. Growing faster while prices fall also carries risk.
+3. International expansion potential → L. The International unit grew premiums 20% in Q3. Plans for new countries were not found.
+4. Adjacent market entry → Y. It entered casualty reinsurance at the end of 2022 and is growing Hamilton Select, which covers hard-to-place US risks.
+5. Product/service timelessness → Y. Businesses and insurers will still need to pass on large risks in 10 years.
+6. Continuous improvement → L. Nine-month overhead fell to 8.7% of premiums from 9.8%, helped by a Bermuda tax credit. Basic claims rose to 55.1% from 53.4%.
+7. R&D commitment → L. An R&D or technology spending figure was not found.
+8. R&D → profitability → L. Not found, and no clear link between technology and better underwriting was shown.
+9. Forward-thinking management → L. It is pulling back from casualty lines where prices trail claims costs. But the whole book is still growing in a falling market.
+10. Management hunger → Y. Nine-month premiums grew 15%, and about 9% of starting equity was returned to owners.
+11. Economic value creation → Y. Return on equity was 22.4% in 2025, and about 15% on operating profit after normalizing the fund.
+12. Growth generates cash → Y. Trailing free cash flow of $787M is above the roughly $531M of profit that belonged to shareholders. Some of that cash is held for future claims.
+13. Durable profit margins → N. The Q3 combined ratio (claims and costs as a share of premiums, lower is better) was 97.3%, the weakest of the four peers. The fund made more than underwriting did.
+14. Dilution discipline → Y. Shares fell 0.4% in a year.
+15. Capital allocation → Y. It paid a $2.00 special dividend and bought back $93M of stock in 2025 and $45M in nine months of 2026. Debt is about $150M against $2.9B of equity. Q3 buybacks slowed to $3M.
+16. Executive honesty → L. Management gave the size and cause of the Ukraine claims charge and named the least certain area. But "operating" EPS of $1.78 leaves out bond losses that cut actual EPS to $0.81.
+17. Elite talent attraction → L. Hamilton Select hired a new distribution head, while the head of specialty reinsurance was lost. No standout hire was found.
+18. Customer satisfaction → L. A customer or broker score was not found. The AM Best upgrade to A shows financial strength, not satisfaction.
+19. Moat depth → N. Buyers can switch at each renewal, and record industry capital is pushing prices down.
+20. Competitive advantage growth → N. The Q3 combined ratio worsened by 9.5 points to 97.3%, while Arch was at 82.5% and RenaissanceRe at 79.7%.
+21. Distinct advantage → L. The Two Sigma fund is unusual and has done well. But it is an investment result, not an insurance edge, and it can reverse.
 
 ─────────────────
-5-YEAR MATH: Insurers are better valued on book value. Start from $29.80 a share and grow it 12% a year for five years, dividends included = $52.50. That is below 2026's 16.6% return because prices are falling. At 1.05x book (down from 1.21x today) that is $55 / $36.12 = 1.5x base. Year-5 P/E works out to about 9-10x on an 11% return. Bull: 15% a year = $59.90 at 1.3x book = $78 = 2.2x.
-One-time items: none were removed, but Two Sigma returns ($353M in nine months) are unusually strong, so growth in book value is set below the recent pace.
-BASE: 1.5x | BULL: 2.2x | CONVICTION: C+ | YES: 6/21
-DISTINCT EDGE: A profitable link to Two Sigma's hedge fund. It can end or underperform.
-KEY RISK: Falling reinsurance prices together with a weak year at the hedge fund. Growth of 8% a year and 0.95x book would lower the base to about 1.15x.
-
 OVERALL POSITION: Hold
+BASE: 1.6x
+BULL: 2.5x
+CONVICTION: B- (little debt and a low price, but no clear moat, hard-to-predict fund gains and one source for 2027)
+SUMMARY: Cheap at about 8x 2027 profit with fast premium growth, but profit should fall from a fund-boosted 2026 and there is no clear edge; key risk is falling insurance prices.
 
-KEY BULL CASE: The stock trades at about 7x earnings and 1.2x book, with premiums growing 17%. Even average returns should build book value quickly from here.
-KEY BEAR CASE: Underwriting barely made money last quarter, prices are dropping for a second straight year, and profits lean on an outside fund. Analysts expect lower earnings in 2027.
-IDEAL FUTURE OUTLOOK: Specialty lines hold a combined ratio near 92%, and the fund share of investments shrinks as its own profits grow.
-CLOSEST COMPETITOR COMPARISON: Axis: sales +7%, 7.2x earnings, 1.2x book, shares down 6.4%. Arch: 7.7x earnings, 1.5x book, shares down 9%. Hamilton grows faster, but both rivals return more cash and rely less on one fund. (Peer figures: SEC filings via the ranker.)
+5-YEAR MATH: Start with 2027 EPS $4.61 (consensus, a normal fund year); grow 5% a year to $5.60 in 2031; at 8.5x = $47.60, plus $10 of dividends ($2 a year, matching 2026) = $57.60 / $36.13 = 1.6x. Bull: $5.00 growing 10% a year to $7.32, at 11x = $80.50 plus $10 = $90.50, or 2.5x. As a cross-check, the base puts the 2031 price near 1.0x book value with a 12% return on equity.
+
+RISK ADJUSTMENTS:
+- Falling insurance prices → later growth only: 5% a year instead of the roughly 7% that reinvested profit could support. Evidence: Aon's 15% to 20% price drop for January 2027 and casualty prices trailing claims costs.
+- Two Sigma gains → no extra cut. Consensus already drops from $6.14 to $4.61, which fits a rough build using a 95% combined ratio and a 10% fund return (about $4.40).
+- The 8.5x P/E is a normal assumption, slightly above today's 7.8x. It is not an extra cut.
+
+GATES: failed forward sales growth (about -3% for 2027). PEG also doesn't pass, because EPS is expected to fall. The P/E, share count and cash flow gates passed.
+
+DISTINCT EDGE: none settled. The Two Sigma fund is unusual, but it is not an underwriting edge.
+KEY RISK: insurance prices keep falling while Hamilton is growing quickly, so today's policies prove underpriced.
+
+KEY BULL CASE: Book value plus dividends grew 11.6% in nine months. If the fund keeps earning well and prices level off, a stock at 1.2x book could earn a higher multiple, and special dividends would add to the return.
+KEY BEAR CASE: Underwriting made only $102M in nine months while the fund made $353M. A weak fund year together with a large catastrophe and lower prices would hit profit from three sides.
+IDEAL FUTURE OUTLOOK: The combined ratio holds below 94%, the fund earns about 10% a year, and extra capital goes back to owners instead of into underpriced policies.
+CLOSEST COMPETITOR COMPARISON: Axis is closest: Q3 premiums +11%, combined ratio 94.0%, operating return on equity 15.7%. Arch: -0.4%, 82.5%, 16.0%. RenaissanceRe: -9.5%, 79.7%, 18.9%. Hamilton: +17%, 97.3%, 24.9%. Hamilton grows fastest and shows the highest return, but the fund drives that return; its underwriting is the weakest of the four. Book value per share rose 10% in a year at Hamilton (before the $2.00 dividend), 12% at RenaissanceRe and 7% at Axis.
+
+NOT FOUND: a second 2027 EPS source; a 2027 premium forecast; the Two Sigma fund's long-run average return and fees; technology spending; a customer or broker satisfaction score; peers' forward P/Es; company-specific news from December.
 
 SOURCES
-[1] https://stockanalysis.com/stocks/hg/forecast/
-[2] https://www.reinsurancene.ws/reinsurance-demand-up-5-as-january-2027-renewals-deliver-for-buyers-aon/
-[3] https://www.sec.gov/Archives/edgar/data/0001593275/000159327526000119/hg991pressreleaseq326.htm
-[4] https://www.benzinga.com/news/26/10/62742307/hamilton-insurance-group-q3-2026-earnings-call-transcript
-Price, share count and unsourced ratios: SEC filings via data/rankings.csv.
-Not found: 2028 estimates; independent broker or customer ratings.
-Research tool, not personalized financial advice.
+1. [Q3 2026 release, Hamilton](https://investors.hamiltongroup.com/news/news-details/2026/Hamilton-Reports-2026-Third-Quarter-Results/default.aspx) (premiums, combined ratio, fund, book value, buybacks)
+2. [Q3 2026 call transcript, Motley Fool](https://www.fool.com/earnings/call-transcripts/2026/10/30/hamilton-insurance-hg-q3-2026-earnings-call-transcript/) (pricing, catastrophe plan, staff, fund return)
+3. [Q4 2025 release, SEC](https://www.sec.gov/Archives/edgar/data/1593275/000159327526000007/hg991pressreleaseq425.htm) (2025 profit, return on equity, buybacks)
+4. [Business Quant estimates](https://businessquant.com/stocks/hg/estimates/) (2026 and 2027 consensus)
+5. [Stock Analysis forecast](https://stockanalysis.com/stocks/hg/forecast/) (second 2026 consensus)
+6. [Artemis on Aon's renewal report, Dec 29](https://www.artemis.bm/news/property-catastrophe-reinsurance-rates-fall-15-20-globally-at-1-1-renewal-aon/) (January 2027 prices, demand, capital)
+7. [Two Sigma agreement 8-K, StockTitan](https://www.stocktitan.net/sec-filings/HG/8-k-hamilton-insurance-group-ltd-reports-material-event-459fd4615e3a.html) (Hamilton agreed to try to keep the lesser of $1.8B or 60% of net tangible assets in the fund, and money below that level comes out slowly)
+8. [RenaissanceRe Q3 release, SEC](https://www.sec.gov/Archives/edgar/data/0000913144/000091314426000096/rnrearningsrelease2026q3.htm) (peer figures)
+9. [Axis Q3 release, SEC](https://www.sec.gov/Archives/edgar/data/1214816/000121481626000213/q32026pressrelease.htm) (peer figures)
+10. [Arch Q3 release, Morningstar](https://www.morningstar.com/news/business-wire/20261027789166/arch-capital-group-ltd-reports-2026-third-quarter-results) (peer figures)
+
+Trailing figures not linked come from the ranker's SEC data. Base and bull are judgment estimates, not forecasts. Research tool, not personalized financial advice.
