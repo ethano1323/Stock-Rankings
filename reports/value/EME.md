@@ -1,46 +1,57 @@
-/value Emcor (EME) — Stock
+/value EMCOR Group (EME) — Stock
+Checked 2026-12-30 | price $684.40 | market cap $30.0B | data through 2026-09-30
 
-Checked 2026-12-30 (US Central). Financials through 2026-09-30. Clear yes answers: 10 of 21. "Partial" does not count as a yes.
+REAL FORWARD NUMBERS
+────────────────────
+- Sales: company guidance of $20.6-21.0B for 2026 [1]. Consensus growth of 14.6% for 2027 [2].
+- EPS (adjusted): consensus $34.69 for 2026 and $41.29 for 2027 (+19%) [3]. Company guidance for 2026 is $34.50-35.50 [1].
+- Forward P/E: 19.7x 2026, 16.6x 2027. PEG: about 1.0 (19.7 / 19).
+- Shares: -1.5% over the last year (SEC data in the ranker).
+- Gates: all pass (3-year sales growth 15%, forward 14.6%, PEG 1.0, P/E 20, shares -1.5%, free cash flow $1.48B).
 
 CHECKLIST RESULTS
 ─────────────────
-1. **Industrial growth room** → **Yes.** Organic revenue grew 25.5%, and signed backlog rose 47% to $18.6B.
-2. **Market share growth** → **Partial.** It is outgrowing the wider market. Comfort Systems is growing faster, with revenue +53.7%.
-3. **International expansion potential** → **No.** It is now US-only after selling its UK business in 2025.
-4. **Adjacent market entry** → **Yes.** It has bought and integrated many specialty contractors, spending about $800M so far this year.
-5. **Product/service timelessness** → **Yes.** Buildings, hospitals and data centers will always need electrical and mechanical work.
-6. **Continuous improvement** → **Partial.** It improves how it builds, but it sells a service rather than new products.
-7. **R&D commitment** → **No.** It does not report R&D.
-8. **R&D → profitability** → **No.** Not applicable: growth came from demand and execution.
-9. **Forward-thinking management** → **Yes.** Its data center backlog more than doubled to $8.74B, and it says it mainly serves large cloud companies rather than speculative builders.
-10. **Management hunger** → **Yes.** It raised 2026 EPS guidance again, to $34.50 to $35.50 from $32.00 to $33.25.
-11. **Economic value creation** → **Yes.** ROIC 47% with adjusted operating margin of 10.5%.
-12. **Growth generates cash** → **Yes.** Operating cash flow was $1.09B in nine months, up from $778M.
-13. **Durable profit margins** → **Partial.** Operating margin is at a high. Mechanical margin slipped 0.8 points as more work moved to lower-margin contract types.
-14. **Dilution discipline** → **Yes.** Share count fell 3.4%.
-15. **Capital allocation** → **Yes.** It splits cash between acquisitions ($797M) and $510M of dividends and buybacks.
-16. **Executive honesty** → **Yes.** It disclosed a $34M write-down on a past acquisition and explained the cause.
-17. **Elite talent attraction** → **Partial.** Skilled labor is its key asset. No notable hires were found.
-18. **Customer satisfaction** → **Partial.** Repeat work from large cloud customers is a good sign. No independent rating was found.
-19. **Moat depth** → **Partial.** Scale, safety record and skilled crews are hard to match, but other big contractors have them too.
-20. **Competitive advantage growth** → **Partial.** Backlog is growing quickly, but so is Comfort Systems', up 90% to $17.8B.
-21. **Distinct advantage** → **No.** No structural lock. Work is won bid by bid.
+1. Industrial growth room → Y. Organic sales rose 25.5% last quarter, and contracted work is up 47% to $18.57B [1].
+2. Market share growth → N. Sales rose 29% against 54% at Comfort Systems and 40% at IES, with a lower operating margin than both (10.4% against 16.7% and 13.5%).
+3. International expansion → N. It sold its UK business and is now almost entirely American.
+4. Adjacent market entry → Y. It works across electrical, mechanical, building and industrial services, and spent $797M on acquisitions this year [1].
+5. Product timelessness → Y. Buildings will always need power, cooling and upkeep, and its service work is recurring.
+6. Continuous improvement → L. It is opening fabrication shops, but the CEO says these will never be a large part of sales [4].
+7. R&D commitment → N. No R&D spending was found.
+8. R&D to profitability → N. There is no R&D to measure.
+9. Forward-thinking management → Y. It moved early into data centers while keeping them to about a third of revenue [4].
+10. Management hunger → Y. It raised its guidance again and keeps setting records.
+11. Economic value creation → Y. Return on invested capital is 47%, with very little capital spending.
+12. Growth generates cash → Y. Operating cash flow was $1.09B over nine months, up from $778M [1].
+13. Durable margins → L. The overall margin rose to about 10%, but the mechanical unit slipped to 12.1% on lower-margin contract types [1][4].
+14. Dilution discipline → Y. The share count fell 1.5%, and $500M was added to the buyback [1].
+15. Capital allocation → Y. It balanced $457M of buybacks and $797M of acquisitions while holding $775M of cash [1].
+16. Executive honesty → Y. The CEO explained why mechanical margins fell and refused to call any margin level permanent [4].
+17. Elite talent attraction → L. No notable executive hire was found.
+18. Customer satisfaction → L. Rising contracted work suggests repeat customers, but no independent rating was found.
+19. Moat depth → L. Its size and skilled labor are hard to match, but many contractors bid for the same work.
+20. Competitive advantage growth → N. Its closest rival is growing faster at higher margins.
+21. Distinct advantage → L. Broad national scale is useful, but it isn't a structural barrier.
 
 ─────────────────
-**OVERALL POSITION: Hold**
+5-YEAR MATH: Consensus 2027 EPS of $41.29, then +9% a year for 2028-2031 (about 6% business growth plus buybacks and small deals, the same later pace used for Comfort Systems) = $58.28. At 17.5x (a point below Comfort's 18.5x for lower margins, and down from today's 19.7x) that is $1,020, plus about $8 of dividends = $1,028 / $684.40 = 1.5x base. Bull: $42.50 in 2027, then +15%, +13%, +12% and +10% = $68.00 at 21.5x = $1,463 plus $8 = 2.1x.
+One-time items: Q3 GAAP profit included a $34.0M write-down, which adjusted EPS leaves out. No one-time gain appeared in the Q3 release.
+BASE: 1.5x | BULL: 2.1x | CONVICTION: B | YES: 10/21
+DISTINCT EDGE: Broad national scale with steadier service work than its peers. Not a structural moat.
+KEY RISK: Data centers are 47% of contracted work [4]. A 15% cut to 2027 EPS would lower the base to about 1.3x.
 
-**KEY BULL CASE:** Earnings are growing more than 30%, and the backlog gives good visibility. Returns on capital are excellent and management spends cash well. About 16% yearly profit growth from here would meet the goal.
+OVERALL POSITION: Hold
 
-**KEY BEAR CASE:** Data centers are $8.7B of the backlog, close to half. If cloud spending slows, growth, margins and the 19x multiple could all fall together. Contractors rarely keep peak margins.
+KEY BULL CASE: Contracted work of $18.57B covers close to a year of sales, returns on capital are high, and the business is the most diversified of its group. Service work gives it some cushion.
+KEY BEAR CASE: Margins are twice their usual level of about 5%, and Comfort Systems is outgrowing it. Its bull case is only 2.1x, so there isn't much upside if things go well.
+IDEAL FUTURE OUTLOOK: Data center work levels off gently, service and healthcare projects fill the gap, and margins hold near 10%.
+CLOSEST COMPETITOR COMPARISON: Comfort Systems: sales +54%, 16.7% operating margin, 25x trailing earnings. IES: +40%, 13.5%, 13x. EMCOR is the steadiest, but it is growing the slowest of the three. (Peer figures: SEC filings via the ranker.)
 
-**IDEAL FUTURE OUTLOOK:** Data center work continues through 2030, healthcare and water fill any gaps, and operating margin stays at 10% or higher.
-
-**CLOSEST COMPETITOR COMPARISON:** Comfort Systems: revenue +53.7%, 16.6% operating margin, ROIC 135%, 31x earnings. Quanta: 4.5% net margin, 64x earnings. Emcor is the cheapest of the three but not the best operator.
-
-**SOURCES**
-- Financials, ROIC, P/E, price and share-count change: `data/rankings.csv` in this repo (SEC filings; latest twelve months or latest fiscal year)
-- [EMCOR Q3 2026 results](https://www.sec.gov/Archives/edgar/data/0000105634/000010563426000132/eme-ex991_2026930xq3.htm)
-- [EMCOR Q3 call highlights](https://www.marketbeat.com/instant-alerts/transcript-emcor-group-q3-earnings-call-highlights-2026-10-29/)
-- [Comfort Systems Q3 2026 results](https://finviz.com/news/407457/comfort-systems-posts-a-record-178-billion-backlog-and-raises-guidance-again-as-margins-slip-and-shares-sit-near-30-lower)
-
+SOURCES
+[1] https://www.sec.gov/Archives/edgar/data/105634/000010563426000132/eme-ex991_2026930xq3.htm
+[2] https://uk.finance.yahoo.com/news/quanta-vs-emcor-infrastructure-stock-144600614.html
+[3] https://www.newsbreak.com/zacks-investment-research-321723880/5097240042109-is-emcor-s-21b-revenue-goal-within-reach-after-its-record-q3-beat
+[4] https://www.fool.com/earnings/call-transcripts/2026/10/29/emcor-eme-q3-2026-earnings-call-transcript/
+Price, share count and unsourced ratios: SEC filings via data/rankings.csv.
+Not found: 2028 estimates; independent customer ratings; notable executive hires.
 Research tool, not personalized financial advice.
