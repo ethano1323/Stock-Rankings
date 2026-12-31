@@ -1,6 +1,6 @@
 /value TG Therapeutics (TGTX) — Stock
 
-Checked 2026-12-30 · data through 2026-09-30 · price used $63.80 · 10 of 21 Y · rating Pass for Now · base 1.4x · bull 2.6x · conviction C+
+Checked 2026-12-30 · data through 2026-09-30 · price used $63.84 · 10 of 21 Y · rating Pass for Now · base 1.4x · bull 2.6x · conviction C+
 
 FORWARD NUMBERS (real, not the ranker's)
 ─────────────────
@@ -40,7 +40,7 @@ CHECKLIST RESULTS
 ─────────────────
 OVERALL POSITION: Pass for Now
 
-5-YEAR MATH: Start with 2027 EPS. BASE: EPS $2.65; yearly growth 28%, 18%, 14%, 12% (2028 to 2031) = $5.11; year-5 P/E 18x = $92, or 1.44x today's $63.80 = 1.4x. 2028 is close to the [28% growth implied by consensus](https://www.marketscreener.com/quote/stock/TG-THERAPEUTICS-INC-13314736/finances/). An 18x multiple is normal for a profitable drug maker with long patents and one main product. BULL: EPS $2.65; yearly growth 40%, 30%, 22%, 18% (2028 to 2031) = $6.94; year-5 P/E 24x = $167, or 2.61x today's $63.80 = 2.6x. This needs the self-injected version to work and sell well.
+5-YEAR MATH: Start with 2027 EPS. BASE: EPS $2.65; yearly growth 28%, 18%, 14%, 12% (2028 to 2031) = $5.11; year-5 P/E 18x = $92, or 1.44x today's $63.84 = 1.4x. 2028 is close to the [28% growth implied by consensus](https://www.marketscreener.com/quote/stock/TG-THERAPEUTICS-INC-13314736/finances/). An 18x multiple is normal for a profitable drug maker with long patents and one main product. BULL: EPS $2.65; yearly growth 40%, 30%, 22%, 18% (2028 to 2031) = $6.94; year-5 P/E 24x = $167, or 2.61x today's $63.84 = 2.6x. This needs the self-injected version to work and sell well.
 
 RISK ADJUSTMENTS:
 - New rival pills and discounts from Roche → later growth rate only: 18% in 2029 fading to 12%, about 5 points a year lower. Evidence: Roche's pill has [fast-track US review](https://assets.roche.com/f/176343/x/374d2ca862/221026_mr_q3_roche-2026_en.pdf).

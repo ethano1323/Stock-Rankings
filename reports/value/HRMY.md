@@ -1,6 +1,6 @@
 /value Harmony Biosciences (HRMY) — Stock
 
-Checked 2026-12-30 · data through 2026-09-30 · price used $39.10 · 9 of 21 Y · rating Pass for Now · base 1.2x · bull 2.7x · conviction C+
+Checked 2026-12-30 · data through 2026-09-30 · price used $39.11 · 9 of 21 Y · rating Pass for Now · base 1.2x · bull 2.7x · conviction C+
 
 FORWARD NUMBERS (real, not the ranker's)
 ─────────────────
@@ -40,7 +40,7 @@ CHECKLIST RESULTS
 ─────────────────
 OVERALL POSITION: Pass for Now
 
-5-YEAR MATH: Start with 2027 EPS. BASE: EPS $5.72, cut 20% to $4.58; yearly growth 12%, 5%, -22%, 4% (2028 to 2031) = $4.37; year-5 P/E 11x = $48, or 1.23x today's $39.10 = 1.2x. The purchased epilepsy drug lifts 2028, then generics hit in 2030 and newer products refill part of the gap. An 11x P/E is normal for a small drug maker without long patents. BULL: EPS $5.72, cut 10% to $5.15; yearly growth 15%, 12%, -5%, 10% (2028 to 2031) = $6.93; year-5 P/E 15x = $104, or 2.66x today's $39.10 = 2.7x. This needs the new version to keep most patients and its own new-class drug to succeed.
+5-YEAR MATH: Start with 2027 EPS. BASE: EPS $5.72, cut 20% to $4.58; yearly growth 12%, 5%, -22%, 4% (2028 to 2031) = $4.37; year-5 P/E 11x = $48, or 1.23x today's $39.11 = 1.2x. The purchased epilepsy drug lifts 2028, then generics hit in 2030 and newer products refill part of the gap. An 11x P/E is normal for a small drug maker without long patents. BULL: EPS $5.72, cut 10% to $5.15; yearly growth 15%, 12%, -5%, 10% (2028 to 2031) = $6.93; year-5 P/E 15x = $104, or 2.66x today's $39.11 = 2.7x. This needs the new version to keep most patients and its own new-class drug to succeed.
 
 RISK ADJUSTMENTS:
 - Costs left out of adjusted EPS (stock pay, milestone payments) → profit estimate only: -20%. Evidence: reported EPS is running near $3.50 a year against about $4.50 adjusted in 2026.

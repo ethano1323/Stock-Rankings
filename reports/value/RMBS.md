@@ -1,6 +1,6 @@
 /value Rambus (RMBS) — Stock
 
-Checked 2026-12-30 · data through 2026-09-30 · price used $92.60 · 15 of 21 Y · rating Pass for Now · base 1.4x · bull 2.7x · conviction B-
+Checked 2026-12-30 · data through 2026-09-30 · price used $92.64 · 15 of 21 Y · rating Pass for Now · base 1.4x · bull 2.7x · conviction B-
 
 FORWARD NUMBERS (real, not the ranker's)
 ─────────────────
@@ -40,7 +40,7 @@ CHECKLIST RESULTS
 ─────────────────
 OVERALL POSITION: Pass for Now
 
-5-YEAR MATH: Start with 2027 EPS. BASE: EPS $3.88, cut 14% to $3.34; yearly growth 17%, 6%, 12%, 12% (2028 to 2031) = $5.19; year-5 P/E 25x = $130, or 1.40x today's $92.60 = 1.4x. A 25x multiple is normal for a high-margin chip designer growing about 12%. BULL: EPS $3.88, cut 10% to $3.49; yearly growth 28%, 24%, 20%, 18% (2028 to 2031) = $7.85; year-5 P/E 32x = $251, or 2.71x today's $92.60 = 2.7x. This needs new server modules and helper chips to ramp well.
+5-YEAR MATH: Start with 2027 EPS. BASE: EPS $3.88, cut 14% to $3.34; yearly growth 17%, 6%, 12%, 12% (2028 to 2031) = $5.19; year-5 P/E 25x = $130, or 1.40x today's $92.64 = 1.4x. A 25x multiple is normal for a high-margin chip designer growing about 12%. BULL: EPS $3.88, cut 10% to $3.49; yearly growth 28%, 24%, 20%, 18% (2028 to 2031) = $7.85; year-5 P/E 32x = $251, or 2.71x today's $92.64 = 2.7x. This needs new server modules and helper chips to ramp well.
 
 RISK ADJUSTMENTS:
 - Stock pay as a real cost → profit estimate only: -14%. Evidence: Q3 EPS was [$0.69 reported against $0.84 adjusted](https://www.sec.gov/Archives/edgar/data/0000917273/000119312526431918/rmbs-ex99_1.htm), an 18% gap that should shrink.

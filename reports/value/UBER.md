@@ -1,6 +1,6 @@
 /value Uber (UBER) — Stock
 
-Checked 2026-12-30 · data through 2026-09-30 · price used $58.30 · 12 of 21 Y · rating Hold · base 1.6x · bull 3.1x · conviction B-
+Checked 2026-12-30 · data through 2026-09-30 · price used $58.29 · 12 of 21 Y · rating Hold · base 1.6x · bull 3.1x · conviction B-
 
 FORWARD NUMBERS (real, not the ranker's)
 ─────────────────
@@ -40,7 +40,7 @@ CHECKLIST RESULTS
 ─────────────────
 OVERALL POSITION: Hold
 
-5-YEAR MATH: Start with 2027 EPS. BASE: EPS $4.39, cut 15% to $3.73; yearly growth 25%, 7%, 6%, 6% (2028 to 2031) = $5.61; year-5 P/E 17x = $95, or 1.64x today's $58.30 = 1.6x. 2028 matches [consensus of $5.49](https://finance.biggo.com/news/e5bbf83c-8ea2-49fb-bee6-cbda2510bd4e). A 17x multiple is normal for a steady consumer platform and below its [five-year average of 22x](https://www.tikr.com/blog/uber-stock-moffettnathanson-downgrade-price-target?tlnk=yf-261209-fgqv423x). BULL: EPS $4.39, cut 10% to $3.95; yearly growth 25%, 18%, 15%, 14% (2028 to 2031) = $7.64; year-5 P/E 24x = $183, or 3.15x today's $58.30 = 3.1x. This needs driverless cars to add rides to Uber's app instead of replacing it.
+5-YEAR MATH: Start with 2027 EPS. BASE: EPS $4.39, cut 15% to $3.73; yearly growth 25%, 7%, 6%, 6% (2028 to 2031) = $5.61; year-5 P/E 17x = $95, or 1.64x today's $58.29 = 1.6x. 2028 matches [consensus of $5.49](https://finance.biggo.com/news/e5bbf83c-8ea2-49fb-bee6-cbda2510bd4e). A 17x multiple is normal for a steady consumer platform and below its [five-year average of 22x](https://www.tikr.com/blog/uber-stock-moffettnathanson-downgrade-price-target?tlnk=yf-261209-fgqv423x). BULL: EPS $4.39, cut 10% to $3.95; yearly growth 25%, 18%, 15%, 14% (2028 to 2031) = $7.64; year-5 P/E 24x = $183, or 3.15x today's $58.29 = 3.1x. This needs driverless cars to add rides to Uber's app instead of replacing it.
 
 RISK ADJUSTMENTS:
 - Stock pay as a real cost → profit estimate only: -15%. Evidence: about $2.2B a year against roughly $9B of adjusted 2027 profit, shrinking as profit grows.
