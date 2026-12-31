@@ -9,7 +9,7 @@
 - `/value` runs on the top **50** (raised from 25 on Dec 30, 2026), from the main list only.
 - Growth-needed limit 50% and year-5 P/E cap 35 (raised from 30% and 25): fine with pricier stocks that have strong growth, but being expensive must still cost points.
 - REITs may grow shares up to 10% a year. Profitable heavy investors (Amazon, Oracle) stay in if they earn 10%+ on capital.
-- Score weights left to Claude. Public, free data only.
+- Checklist data counts 30% of the score; the other weights are left to Claude. Public, free data only.
 
 ## Sources
 Robinhood public feed (list, sector, industry, market cap, P/E, volume) and SEC filings. Nasdaq's screener was dropped (it disallows automated access); Yahoo isn't needed.
@@ -60,6 +60,6 @@ Rules version 4 (`VALUE_TASK.md`) follows his Dec 9 deep pass: Y/N/L answers, ba
 1. **Data check (built; runs every time).** First real run Dec 30, 2026: PASS, but it exposed gaps. The SEC's bulk file lacks some filings (Citigroup, TSMC, NextEra), so v1.2 reads those directly. Passes if 85%+ of $2B+ stocks have usable data and 85%+ of P/Es are within 15% of Robinhood's.
 2. Ranking, both lists (built; first real run Dec 30, 2026: 1,048 ranked, 380 speculative).
 3. Site, schedule, Run-now button, track record (built).
-4. `/value` on the top 25: scheduled (built Dec 30, 2026). Claude task "Stock ranker: /value on the top 25", Mondays and Fridays 9:30 AM Central, saves to `ethano1323/Stock-Rankings`.
+4. Real forecasts, then `/value` on the top 50: scheduled. Claude task "Stock ranker: forecasts and /value on the top 50", Mondays 9:30 AM Central, saves to `ethano1323/Stock-Rankings`.
 5. Known gap: REIT P/Es look unreliable (National Health Investors shows 4.0). Fix before trusting REIT ranks.
 6. Later: Funds tab.

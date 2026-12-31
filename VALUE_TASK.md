@@ -1,6 +1,8 @@
 # Scheduled Claude task: /value on the top 50 (rules version 4)
 Mondays, 9:30 AM Central. Repo: `ethano1323/Stock-Rankings`. At most 6 stocks a run. Follows the deep pass in Ethan's Dec 9, 2026 market screen.
 
+**First, real forecasts:** look up analyst sales growth for the stocks in `data/forecast_queue.csv`, save them in `data/forecasts.csv` with links, then run `scripts/rerank.py`. The checklists follow the new order.
+
 1. **Check the forward numbers first:** analyst forward sales growth, next-year EPS growth, forward P/E, PEG, share count change. The ranker only estimates these. If the real numbers fail a gate (3-year sales growth 8%+ and forward 10%+, or forward 15%+; PEG 3 or less; forward P/E 60 or less; shares +4% or less; positive free cash flow unless financial), say so.
 2. **21 questions:** Y (yes), N (no) or L (lean: leaning yes, not settled). Compare with the closest competitors, adjusted for size. Only Y counts.
 3. **Base and bull 5-year price multiples**, from consensus growth, today's multiple and competitive position. Goal: 2.1x base, 3.0x bull. Show the math. Remove one-time gains.
