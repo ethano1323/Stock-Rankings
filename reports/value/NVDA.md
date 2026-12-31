@@ -1,61 +1,78 @@
 /value NVIDIA (NVDA) — Stock
-Checked 2026-12-30 | price $136.58 | market cap $3.36T | data through 2026-10-25
 
-REAL FORWARD NUMBERS
-────────────────────
-- Sales: fiscal 2027 (ends Jan 2027) works out to about $424B (last four quarters plus the $130B Q4 guide). Consensus fiscal 2028 was $692B on Nov 2 (about +63%) and fiscal 2029 about $903B (+33%) [1]. Management then raised its fiscal 2028 growth outlook to about 75% [2].
-- EPS: consensus $9.65 for fiscal 2027 and $16.62 for fiscal 2028, +72% [3].
-- Forward P/E: 14.2x fiscal 2027, 8.2x fiscal 2028. PEG: about 0.2 (14.2 / 72).
-- Shares: -0.9% over the last year (SEC data in the ranker).
-- Gates: all pass (3-year sales growth 101%, forward 63%+, PEG 0.2, P/E 14, shares -0.9%, free cash flow $148.7B).
+Checked 2026-12-30 · data through 2026-10-25 · price used $136.58 · 12 of 21 Y
+
+FORWARD NUMBERS (real, not the ranker's)
+─────────────────
+| Item | Figure | Gate |
+|---|---|---|
+| Forward sales growth | about 72% (FY27 $423B to FY28 $726B) ([Yahoo](https://finance.yahoo.com/markets/stocks/articles/opinion-nvidia-estimates-likely-too-235626409.html)) | Pass |
+| Next-year EPS growth | about 72% ($9.65 to $16.62) (same source) | Pass |
+| Forward P/E | 14.2x FY27, 8.2x FY28 at $136.58 | Pass |
+| PEG | about 0.2 | Pass |
+| Share count, 1 year | -0.9% (ranker, SEC data) | Pass |
+| Free cash flow | $113.7B in 9 months ([8-K review](https://www.crowdfundedwealth.com/articles/nvidia-q3-fiscal-2027-results-8-k-what-the-filing-says)) | Pass |
 
 CHECKLIST RESULTS
 ─────────────────
-1. Industrial growth room → Y. Last quarter's revenue rose 103% to $115.8B and the next-quarter guide is $130B [4]. Consensus still has +33% in fiscal 2029.
-2. Market share growth → L. Sales grew 103% against 86% at Broadcom and 45% at AMD, and return on invested capital is 70% against 31% and 9%. But gross margin is guided down to 71-72% from 74.9%, and custom chips are forecast to go from 41% of AI chip units in 2026 to 54% in 2027 [5].
-3. International expansion → Y. Demand is global. The caveat is China: the guide assumes no China data center compute sales [4].
-4. Adjacent market entry → Y. It built a networking arm from the Mellanox purchase, and its Vera CPU has been adopted by CoreWeave, Meta, Nscale and OpenAI [2].
-5. Product timelessness → L. Computing demand should last, but each chip generation goes stale in a few years and buyers are designing their own.
-6. Continuous improvement → Y. R&D was $7.45B last quarter, up 58% from $4.71B, with new chip platforms arriving about yearly [4].
-7. R&D commitment → L. The largest R&D budget in its field in dollars, but only 6.4% of sales, which is low for a chip designer.
-8. R&D to profitability → Y. R&D and revenue have climbed together, with gross margin still near 75%.
-9. Forward-thinking management → Y. Supply agreements run through the end of the decade [2]. The size of that bet is also a risk (question 15).
-10. Management hunger → Y. Yearly product launches and a raised fiscal 2028 outlook, even in the middle of a leadership crisis.
-11. Economic value creation → Y. 70% return on invested capital, 66% operating margin and 41% free cash flow margin over the last four quarters.
-12. Growth generates cash → Y. Free cash flow was $43.8B last quarter and $113.7B over nine months [4]. That is only about two-thirds of profit, because inventory nearly doubled to $39.7B [6].
-13. Durable margins → L. Gross margin is guided down about 3 points in a single quarter [4].
-14. Dilution discipline → Y. Share count fell 0.9%, $28.1B was returned last quarter, and $227.3B of buybacks are authorized [4].
-15. Capital allocation → L. Returns are superb, but purchase and other commitments total $518B, about 1.2 times this year's sales, and it is funding some of its own customers [6].
-16. Executive honesty → N. Nvidia disclosed material weaknesses and said leaders "failed to set an appropriate tone at the top". The CEO answered "I don't know" or "I do not recall" 260 times at a House hearing [7].
-17. Elite talent attraction → L. No major outside executive hire was found. Senior executive Ajay Puri is now a former executive and under board review [8].
-18. Customer satisfaction → L. The CFO says customers are "100% behind us" [2], but no independent rating was found, and the biggest buyers are building alternatives.
-19. Moat depth → Y. Chips, networking, systems and the CUDA software base are very hard to copy together. AMD earns an 18% operating margin against Nvidia's 66%.
-20. Competitive advantage growth → N. Custom chips are taking unit share and Nvidia's gross margin is slipping. The moat is being defended, not widened.
-21. Distinct advantage → Y. A full hardware and software platform that developers already use, plus locked-in supply.
+1. Industrial growth room → Y. Data center sales grew 110% last quarter to $107.6B. Consensus has company sales up about 72% next year, far above 8%.
+2. Market share growth → L. Sales grew 103% vs 45% at AMD, but rivals' AI lines are growing as fast or faster from smaller bases: AMD data center +97%, Broadcom AI chips +245%. Gross margin is guided down from 74.9% to 71-72%.
+3. International expansion potential → L. Demand is global, but guidance assumes zero data center compute sales from China, and the House passed a chip export bill 331-0 on Dec 21.
+4. Adjacent market entry → Y. Networking, inference chips (the $20B Groq license) and edge computing ($8.2B a quarter, +42%) show it can move beyond training GPUs.
+5. Product/service timelessness → Y. Accelerated computing should matter more in 5-10 years. Individual chips age quickly, so this rests on the yearly upgrade cycle.
+6. Continuous improvement → Y. Vera Rubin is shipping and posted leading MLPerf Training v6.1 results.
+7. R&D commitment → L. Total operating expense was only about 8% of sales ($9.2B of $115.8B), so R&D intensity is low, though the dollar amount is very large. A clean R&D comparison with peers was not found.
+8. R&D → profitability → Y. Three-year sales growth of about 100% a year came with a 74.8% gross margin.
+9. Forward-thinking management → Y. It moved early into full systems, networking and inference, and has locked up $390B of supply.
+10. Management hunger → Y. A new platform each year and the Groq deal show no complacency.
+11. Economic value creation → Y. Trailing EBIT is about 66% of sales and the ranker shows ROIC near 70%.
+12. Growth generates cash → L. Q3 free cash flow was $43.8B, only about 67% of net income, as inventory rose from $21.4B in January to $39.7B.
+13. Durable profit margins → L. Margins are exceptional, but the next-quarter guide is about 3 points lower and customers are building their own chips.
+14. Dilution discipline → Y. Shares fell 0.9% in a year and $227B of buyback authorization remains.
+15. Capital allocation → L. Buybacks at this price look sensible. But $118B of maximum gross guarantees, up to $32B of neocloud commitments and $20B of equity commitments tie it to its own customers' financing.
+16. Executive honesty → N. The board accepted Jensen Huang's resignation citing "lack of candor", then reinstated him 11 days later. The filing says senior management failed to set the right tone and that earlier control conclusions can't be relied on. No past misstatement was found.
+17. Elite talent attraction → Y. About 254 former Groq staff now list Nvidia as employer. The open question is the CEO himself and the widened probe into the former sales chief.
+18. Customer satisfaction → L. No direct satisfaction score was found. In a 102-person enterprise survey, 24% named Nvidia's newest GPUs as the option they are most likely to evaluate, no better than the alternatives.
+19. Moat depth → Y. The software, networking and full-system stack is very hard to copy. One estimate gives it 75% of 2026 AI accelerator sales.
+20. Competitive advantage growth → N. Broadcom's CEO says custom chips are "rapidly gaining share" at five frontier AI customers, and UBS projections cited in the press have Google shipping 8.8-10 million TPUs in 2027 vs 8.8 million Rubin chips. The moat is deep but not widening.
+21. Distinct advantage → Y. The CUDA software base plus full-system design and supply scale ($390B of supply and capacity commitments).
 
 ─────────────────
-5-YEAR MATH: Start from consensus fiscal 2028 EPS of $16.62, cut 20% to $13.30 for peak AI spending, falling margins and the $518B of commitments. Then +12%, +6%, +4% and +3% for fiscal 2029-2032 = $16.92. At 14.5x (below today's 14.8x, a mature chip multiple) that is $245, plus about $4 of dividends = $249 / $136.58 = 1.8x base. Bull: full $16.62, then +15%, +12%, +8% and +6% = $24.5 at 17x = $417 plus $4 = 3.1x, rounded to 3.0x.
-One-time items: last year's profit includes $25.5B of investment gains in nine months, so the clean trailing P/E is nearer 16-17x than 14.8x. The math starts from forward EPS, not that profit.
-BASE: 1.8x | BULL: 3.0x | CONVICTION: B | YES: 12/21
-DISTINCT EDGE: The full AI computing platform (chips, networking, software) with supply locked in.
-KEY RISK: AI spending falls while Nvidia owes $518B in commitments, with DOJ and SEC probes open. A 45% cut to fiscal 2028 EPS instead of 20% would drop the base to about 1.25x.
-
 OVERALL POSITION: Overweight
+BASE: 1.9x
+BULL: 3.5x
+CONVICTION: B- (deep moat, but peak-cycle uncertainty, control weaknesses and open federal probes)
+SUMMARY: Dominant AI platform at about 8x next-year profit even after a 20% estimate cut; key risks are an AI spending peak, custom chips and the export and CEO probes.
 
-KEY BULL CASE: Sales are doubling at a 66% operating margin while the stock trades at about 8x next fiscal year's expected earnings. The base case already assumes a 20% miss and still clears 1.7x.
-KEY BEAR CASE: Custom chips are set to pass GPUs in unit shipments in 2027. There is also a grand jury subpoena, possible export fines, eight shareholder suits and a control failure traced to top management [8]. This much doubt rules out a Buy.
-IDEAL FUTURE OUTLOOK: Probes end in fines rather than charges, gross margin settles near 70%, and earnings keep growing after fiscal 2028 without a spending crash.
-CLOSEST COMPETITOR COMPARISON: Broadcom: sales +86%, 51% operating margin, 31% return on capital, 41x earnings. AMD: +45%, 18%, 9%, 211x. Nvidia is faster and more profitable than both at 15x. (Peer figures: SEC filings via the ranker.)
+5-YEAR MATH: Start with FY28 consensus EPS $16.62, cut 20% to $13.30; grow 6% a year for 4 years (about 3% profit growth plus 3% buybacks) to $16.79 in FY32; at 15x = $252, plus about $6 of dividends = $258 / $136.58 = 1.9x. Bull: $16.62 growing 10% a year to $24.33, at 20x = $487 plus $6 = 3.6x, rounded down to 3.5x. Consensus is normalized EPS, so the $25.5B of nine-month equity gains is excluded.
+
+RISK ADJUSTMENTS:
+- AI spending peak → profit estimate only: -20% on FY28 EPS. Evidence: guided margin drop to 71-72%, inventory up 86% since January, reported order cancellations, and Dan Niles' view that estimates are too high. The -20% is the size of the published stress test.
+- Custom chips taking share → later growth rate only: 6% a year instead of about 9%. Evidence: Broadcom AI sales +245% and the compute deals counted by JPMorgan (Nvidia 28%, Broadcom chips 23%, Google TPUs 16%).
+- Export and governance probes → year-5 P/E only: 15x instead of about 18x for a mature leader. Evidence: SEC, Justice and Commerce investigations, eight shareholder suits, and controls judged not effective.
+
+GATES: all passed. Top-50 company, so extra scrutiny was applied: no Buy because the base is under 2.1x and honesty and moat growth are N.
+
+DISTINCT EDGE: CUDA software plus full-system design at a scale rivals can't match.
+KEY RISK: AI capital spending falls while the largest customers shift to their own chips.
+
+KEY BULL CASE: Sales doubled to $115.8B in a quarter and next quarter is guided to $130B, yet the stock trades near 8x next year's consensus profit. Even with profit cut 20% and slow growth after that, buybacks and a modest 15x P/E give about 1.9x.
+KEY BEAR CASE: Three direct customers made up 36% of quarterly sales, and big buyers are building their own chips. The company carries $518B of future commitments into a possible spending peak, while the SEC, Justice and Commerce departments investigate export compliance and the CEO.
+IDEAL FUTURE OUTLOOK: AI spending levels off rather than collapsing, Nvidia keeps most of the merchant market, and margins hold near 70%. The probes end in a fine, with a clean control opinion and a credible succession plan.
+CLOSEST COMPETITOR COMPARISON: Broadcom: AI chip sales $22.3B a quarter (+245%) and about 43x earnings vs about 15x for Nvidia. AMD: $13.4B total quarterly sales (+45%) with $8.5B in data center (+97%), about one-thirteenth of Nvidia's $107.6B, guiding to about 66% growth next quarter vs Nvidia's $130B guide.
+
+NOT FOUND: a direct customer satisfaction score; a like-for-like R&D comparison.
 
 SOURCES
-[1] https://finance.yahoo.com/markets/stocks/articles/nvidia-fiscal-2028-revenue-estimate-132028810.html
-[2] https://siliconangle.com/2026/11/19/what-we-learned-from-nvidias-first-earnings-call-without-jensen-huang/
-[3] https://finance.yahoo.com/markets/stocks/articles/nvidia-fell-nearly-24-2026-130414340.html
-[4] https://www.sec.gov/Archives/edgar/data/1045810/000104581026000088/q3fy27pr.htm
-[5] https://longbridge.com/en/news/309757724
-[6] https://www.sec.gov/Archives/edgar/data/0001045810/000104581026000101/nvda-20261025.htm
-[7] https://finance.yahoo.com/markets/stocks/articles/nvidia-shares-plunge-6-disclosing-162904000.html
-[8] https://stockanalysis.com/news/nvidia-10-q-grand-jury-subpoena-export-fines/
-Price, share count and unsourced ratios: SEC filings via data/rankings.csv.
-Not found: independent customer ratings; an analyst PEG (calculated here).
-Research tool, not personalized financial advice.
+1. [Nvidia Q3 FY27 release](https://nvidianews.nvidia.com/news/nvidia-announces-financial-results-for-third-quarter-fiscal-2027) (sales, margin, guidance, equity gains)
+2. [8-K and 10-Q review, Crowdfunded Wealth](https://www.crowdfundedwealth.com/articles/nvidia-q3-fiscal-2027-results-8-k-what-the-filing-says) (commitments, cash flow, inventory, customers)
+3. [Yahoo Finance on Niles and consensus](https://finance.yahoo.com/markets/stocks/articles/opinion-nvidia-estimates-likely-too-235626409.html) (consensus, downside test, export bill)
+4. [Fortune on the 10-Q and investigation](https://fortune.com/2026/12/09/nvidia-10-q-filing-jensen-huang-investigation/) (probes, controls, CEO)
+5. [Invezz on custom chips](https://invezz.com/news/2026/12/30/nvidias-china-troubles-arent-the-only-worry-report-reveals-another-major-threat/) (TPU volumes, cancellations)
+6. [Motley Fool on Broadcom](https://www.fool.com/investing/2026/12/29/broadcom-hock-tan-bad-news-nvidia-stock-time-to-sell/) (share, compute deals, valuation)
+7. [Constellation on AMD Q3](https://www.constellationr.com/insights/news/amd-q3-shines-data-center-revenue-nearly-doubles) (AMD figures)
+8. [FourWeekMBA on Groq staff](https://fourweekmba.com/ai-groqs-staff-fell-from-489-to-213-after-nvidias-deal-254-now-work-at-nvidia/) (hires, deal)
+9. [VentureBeat enterprise survey](https://venturebeat.com/vb-or-pulse-infrastructure-and-compute-report-september-2026) (customer evaluation plans)
+10. [Efficiently Connected on MLPerf](https://www.efficientlyconnected.com/nvidia-vera-rubin-sc26-mlperf-agentic-inference/) (Rubin results)
+
+Trailing figures not linked come from the ranker's SEC data. Base and bull are judgment estimates, not forecasts. Research tool, not personalized financial advice.
