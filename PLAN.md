@@ -6,7 +6,7 @@
 - Filters: sector, industry, market cap and more. Trends (AI, semis, energy...) are filter tags, not score boosts.
 - $2B market cap floor. Top 25 companies get a flag only, no toggle. ADRs included with a data-quality flag.
 - Unprofitable companies get judged in their own right.
-- `/value` runs on the top **25** (raised from 15 on Dec 30, 2026), from the main list only.
+- `/value` runs on the top **15**, from the main list only.
 - Growth-needed limit 50% and year-5 P/E cap 35 (raised from 30% and 25): fine with pricier stocks that have strong growth, but being expensive must still cost points.
 - REITs may grow shares up to 10% a year. Profitable heavy investors (Amazon, Oracle) stay in if they earn 10%+ on capital.
 - Score weights left to Claude. Public, free data only.
@@ -47,13 +47,13 @@ Robinhood public feed (list, sector, industry, market cap, P/E, volume) and SEC 
 
 Example: $5B company, $500M sales, 15% mature margin, year-5 P/E 25, 3% dilution = needs 45.4% sales growth a year.
 
-## /value on the top 25
-Rules version 3 (`VALUE_TASK.md`) follows his Dec 9 deep pass: Y/N/L answers, base and bull multiples, conviction, Overweight from about 1.7x, and Hold caps. At most 6 stocks a run. A stock is rechecked if it's new to the top 25, reported earnings, or was checked over 30 days ago.
+## /value on the top 15
+Rules version 3 (`VALUE_TASK.md`) follows his Dec 9 deep pass: Y/N/L answers, base and bull multiples, conviction, Overweight from about 1.7x, and Hold caps. At most 6 stocks a run. A stock is rechecked if it's new to the top 15, reported earnings, or was checked over 30 days ago.
 
 ## Steps
 1. **Data check (built; runs every time).** First real run Dec 30, 2026: PASS, but it exposed gaps. The SEC's bulk file lacks some filings (Citigroup, TSMC, NextEra), so v1.2 reads those directly. Passes if 85%+ of $2B+ stocks have usable data and 85%+ of P/Es are within 15% of Robinhood's.
 2. Ranking, both lists (built; first real run Dec 30, 2026: 1,048 ranked, 380 speculative).
-3. Site, schedule, Run-now button, track record (built).
-4. `/value` on the top 25: scheduled (built Dec 30, 2026). Claude task "Stock ranker: /value on the top 25", Mondays and Fridays 9:30 AM Central, saves to `ethano1323/Stock-Rankings`.
+3. Site, schedule, Run-now button, track record (built, v1.0).
+4. `/value` on the top 15: scheduled (built Dec 30, 2026). Claude task "Stock ranker: /value on the top 15", Mondays and Fridays 9:30 AM Central, saves to `ethano1323/Stock-Rankings`.
 5. Known gap: REIT P/Es look unreliable (National Health Investors shows 4.0). Fix before trusting REIT ranks.
 6. Later: Funds tab.

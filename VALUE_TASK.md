@@ -1,4 +1,4 @@
-# Scheduled Claude task: /value on the top 25 (rules version 3)
+# Scheduled Claude task: /value on the top 15 (rules version 3)
 Mondays and Fridays, 9:30 AM Central. Repo: `ethano1323/Stock-Rankings`. At most 6 stocks a run. Follows the deep pass in Ethan's Dec 9, 2026 market screen.
 
 1. **Check the forward numbers first:** analyst forward sales growth, next-year EPS growth, forward P/E, PEG, share count change. The ranker only estimates these. If the real numbers fail a gate (3-year sales growth 8%+ and forward 10%+, or forward 15%+; PEG 3 or less; forward P/E 60 or less; shares +4% or less; positive free cash flow unless financial), say so.
