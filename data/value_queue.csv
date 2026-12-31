@@ -1,16 +1,16 @@
 rank,symbol,name,data_through,needs_check,reason
 1,NVDA,NVIDIA,2026-10-25,yes,rating rules changed
-2,FUTU,Futu Holdings,2025-12-31,yes,rating rules changed
-3,FIX,Comfort Systems,2026-09-30,yes,new to the top 15
+2,FIX,Comfort Systems,2026-09-30,yes,new to the top 15
+3,FUTU,Futu Holdings,2025-12-31,yes,rating rules changed
 4,ATAT,Atour Lifestyle,2025-12-31,yes,rating rules changed
-5,HALO,Halozyme Therapeutics,2026-09-30,yes,new to the top 15
-6,EXEL,Exelixis,2026-10-02,yes,rating rules changed
-7,EME,Emcor,2026-09-30,yes,rating rules changed
+5,VRT,Vertiv,2026-09-30,yes,new to the top 15
+6,STRL,Sterling Infrastructure,2026-09-30,yes,new to the top 15
+7,HALO,Halozyme Therapeutics,2026-09-30,yes,new to the top 15
 8,FICO,Fair Isaac,2026-09-30,yes,rating rules changed
-9,IDCC,InterDigital,2026-09-30,yes,new to the top 15
-10,CLS,Celestica,2026-09-30,yes,new to the top 15
-11,IESC,IES,2026-09-30,yes,new to the top 15
-12,ONON,On Holding,2025-12-31,yes,new to the top 15
-13,PODD,Insulet,2026-09-30,yes,new to the top 15
-14,META,Meta Platforms,2026-09-30,yes,new to the top 15
-15,VRT,Vertiv,2026-09-30,yes,new to the top 15
+9,ALNY,Alnylam Pharmaceuticals,2026-09-30,yes,new to the top 15
+10,IESC,IES,2026-09-30,yes,new to the top 15
+11,ONON,On Holding,2025-12-31,yes,new to the top 15
+12,NU,Nu,2025-12-31,yes,new to the top 15
+13,LRCX,Lam Research Corp,2026-09-27,yes,new to the top 15
+14,APH,Amphenol,2026-09-30,yes,new to the top 15
+15,HG,Hamilton Insurance Group,2026-09-30,yes,rating rules changed
