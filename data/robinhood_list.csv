@@ -11043,6 +11043,7 @@ PODC,PodcastOne,https://api.robinhood.com/instruments/a7f36a72-71ea-4507-9089-18
 COMT,iShares U.S. ETF Trust iShares GSCI Commodity Dynamic Roll Strategy ETF,https://api.robinhood.com/instruments/a7f3483c-110c-404b-bd63-9457f1722ae7/,etp,US,2010-11-18,XNAS,False,True
 NIVF,NewGenIvf,https://api.robinhood.com/instruments/a7f31771-e27c-403c-be2e-7223707a1776/,stock,HK,2022-03-17,XNAS,False,False
 SNMP,Evolve Transition Infrastructure,https://api.robinhood.com/instruments/a7f12e22-34ed-4842-90cb-61e987bfa012/,mlp,US,1998-11-05,OTCM,False,False
+AKAF^,The Frontier Economic Fund Escrow,https://api.robinhood.com/instruments/a7ed93de-a867-494b-8137-1c41728c2f84/,escrow,US,2026-12-29,XNYS,False,False
 KYTX,"Kyverna Therapeutics, Inc.",https://api.robinhood.com/instruments/a7ed856f-7498-44b5-8d09-ba1feb6b0720/,stock,US,2024-02-08,XNAS,False,True
 WPX,Wpx Energy,https://api.robinhood.com/instruments/a7e8f920-6986-4336-83d3-84f94f0bdb7a/,stock,US,2012-01-03,XNYS,False,False
 IPOE+,"Social Capital Hedosophia Holdings Corp. V Redeemable Warrants, each whole warrant exercisable for o",https://api.robinhood.com/instruments/a7e7fcfe-6bd9-4784-9ab5-93d8a1d717a8/,wrt,KY,2020-11-30,XNYS,False,False

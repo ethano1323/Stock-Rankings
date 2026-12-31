@@ -25,7 +25,7 @@ Filings missing from the SEC's bulk file: 196. Read directly: 186. Couldn't be r
 | reit | 412 | 177 | yes | RHP, BXMT, EQIX, GNL |
 | right | 382 | 0 | no |  |
 | unknown | 322 | 0 | no |  |
-| escrow | 292 | 0 | no |  |
+| escrow | 293 | 0 | no |  |
 | mlp | 148 | 26 | yes | MMLP, BSM, AB, ET |
 | tracking | 44 | 0 | yes |  |
 | cvr | 33 | 0 | no |  |
