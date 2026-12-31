@@ -14,13 +14,13 @@ OUT = ["rank", "spec_rank", "symbol", "name", "status", "score", "spec_score", "
 
 
 def queue(d, checks, today):
-    """Which of the top 25 need a fresh /value run, and why."""
+    """Which of the top 15 need a fresh /value run, and why."""
     top = d[d["rank"].notna() & d.candidate].sort_values("rank").head(C.VALUE_CHECKS)
     old = {r.symbol: r for r in checks.itertuples()} if len(checks) else {}
     rows = []
     for r in top.itertuples():
         c = old.get(r.symbol)
-        need = "new to the top 25" if c is None else "rating rules changed" if (pd.to_numeric(getattr(c, "rules", 0), errors="coerce") or 0) != C.VALUE_RULES else "new earnings" if str(c.data_through) != str(r.data_through) else \
+        need = "new to the top 15" if c is None else "rating rules changed" if (pd.to_numeric(getattr(c, "rules", 0), errors="coerce") or 0) != C.VALUE_RULES else "new earnings" if str(c.data_through) != str(r.data_through) else \
             f"over {C.RECHECK_DAYS} days old" if (today - date.fromisoformat(str(c.date))).days > C.RECHECK_DAYS else ""
         rows.append(dict(rank=int(r.rank), symbol=r.symbol, name=r.name, data_through=r.data_through, needs_check="yes" if need else "no", reason=need))
     return pd.DataFrame(rows, columns=["rank", "symbol", "name", "data_through", "needs_check", "reason"])
