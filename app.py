@@ -121,7 +121,7 @@ def table(x, cols, key):
     st.dataframe(x[cols], column_config=cfg, hide_index=True, width="stretch", height=min(38 * (len(x) + 1), 800), key=key)
 
 
-t1, t2, t3, t4, t5, t6 = st.tabs(["Rankings", "Top 15 checklist", "Speculative", "All stocks", "Track record", "How it works"])
+t1, t2, t3, t4, t5, t6 = st.tabs(["Rankings", "Top 25 checklist", "Speculative", "All stocks", "Track record", "How it works"])
 core = keep(d[d["rank"].notna()]).sort_values("rank")
 with t1:
     st.caption("Stocks that pass every gate rank first. The rest follow, with the gate they missed.")
@@ -141,7 +141,7 @@ with t1:
         st.write(r.why + ".")
         st.dataframe(pd.DataFrame([dict(Question=t, Score=None if pd.isna(r[k]) else round(r[k]), Result="No data" if pd.isna(r[k]) else "Yes" if r[k] >= 60 else "No") for k, t in QTEXT.items()]), hide_index=True, width="stretch")
 with t2:
-    st.caption("The full 21-question checklist, run by Claude on the top 15. Sorted the way your Dec 9 screen was: rating, then base case plus conviction, then bull case.  Filters don't apply here.")
+    st.caption("The full 21-question checklist, run by Claude on the top 25. Sorted the way your Dec 9 screen was: rating, then base case plus conviction, then bull case.  Filters don't apply here.")
     q = pd.read_csv(D / "value_queue.csv", keep_default_na=False)
     y = d[d.symbol.isin(q.symbol)].copy()
     y["o"] = y.value_rating.map({k: i for i, k in enumerate(ORDER)}).fillna(9)
@@ -180,7 +180,7 @@ Built on your Dec 9, 2026 market screen.
 
 **1. Basic screen.** $2B+ market cap, $5M+ traded daily, 3+ years of filings, profitable, forward P/E of 60 or less, and share count growing 4% or less over the last year (10% for REITs).
 
-**2. Your quant gates.** Stocks that pass all of these rank first, and the best 15 get the full checklist:
+**2. Your quant gates.** Stocks that pass all of these rank first, and the best 25 get the full checklist:
 - 3-year sales growth of 8%+ with forward growth of 10%+, or forward growth of 15%+
 - 3-year sales growth and ROIC (ROE for financials) around or above the industry's middle
 - Positive free cash flow (not applied to financials or REITs)
