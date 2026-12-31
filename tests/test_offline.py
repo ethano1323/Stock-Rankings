@@ -169,6 +169,8 @@ if __name__ == "__main__":
     fc = pd.DataFrame([dict(symbol="HI", sales_growth=.5, eps_growth=.4, date=str(t)), dict(symbol="LOW", sales_growth=.04, eps_growth=None, date=str(t)), dict(symbol="OLD", sales_growth=.01, eps_growth=None, date=str(t - timedelta(200)))])
     s0, s1 = RK.score(sc).set_index("symbol"), RK.score(sc, fc).set_index("symbol")
     assert s0["rank"]["LOW"] == 1 and s1["rank"]["HI"] == 1 and s1.missed["LOW"] == "sales growth" and s1.candidate["OLD"] and pd.isna(s1.forecast_date["OLD"])
+    s2 = RK.score(sc, fc.assign(forward_pe=[30., None, None], market_cap_b=[8., None, None])).set_index("symbol")
+    near(s2.forward_pe["HI"], 37.5); near(s2.forward_pe["LOW"], 20.); near(s2.peg["HI"], 37.5 / 40); near(RK.score(s2.reset_index()).forward_pe[0], 20.)          # P/E follows the price; without forecasts the estimate returns
     near(s1.peg["HI"], .5); near(s1.forward_growth["OLD"], .3); near(RK.score(s1.reset_index()).forward_growth[0], .3); near(sum(C.WEIGHTS.values()), 1)
     fc0 = pd.DataFrame([dict(symbol="GOOD", date=str(t), data_through="x", sales_growth=.2, eps_growth=.2, source="s"), dict(symbol="EURO", date=str(t), data_through="x", sales_growth=.02, eps_growth=.2, source="s")])
     fc0.to_csv("data/forecasts.csv", index=False); rerank.main(); r2 = pd.read_csv("data/rankings.csv").set_index("symbol")

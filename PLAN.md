@@ -35,6 +35,10 @@ Robinhood public feed (list, sector, industry, market cap, P/E, volume) and SEC 
 
 **Real forecasts:** Claude looks up analyst sales forecasts for the top 75 (`data/forecasts.csv`), then `scripts/rerank.py` re-ranks in seconds. Only stocks with a real forecast can take a checklist spot. Refreshed after earnings or 45 days. The ranker's own estimates are about right on average but too high for the top-ranked stocks.
 
+**Real forward P/Es (Dec 30, 2026):** looked up with the sales forecasts and moved with the market value each run. On 53 checked stocks the ranker's own P/E was within 25% for 47; Alnylam and Alphabet looked much too cheap because of one-time gains.
+
+**Missed-stock test (Dec 30, 2026):** Toast, MercadoLibre, Meta and 7 drawn at random (seed 20261230) from candidates ranked 51-150 (`data/value_extra.csv`). If they rate about as well as the top 50, the score needs work. Weights stay put until then.
+
 **No limit per industry:** Ethan is fine with crowding (Dec 30, 2026).
 
 **What his data showed:** among his 256 survivors, picks stood out on forward growth, 3-year growth, size, low PEG and returns. P/E alone made no difference, so it's no longer scored directly. Size isn't rewarded either, because he largely avoids the biggest companies.

@@ -16,6 +16,10 @@ def main():
     bad = [r.symbol for r in fc.itertuples() if pd.notna(r.sales_growth) and not -0.9 < float(r.sales_growth) < 5]          # 24% must be written 0.24
     if bad:
         S.stop("these sales growth figures look wrong (write 24% as 0.24): " + ", ".join(bad))
+    if "forward_pe" in fc:
+        bad = [r.symbol for r in fc.itertuples() if pd.notna(r.forward_pe) and not (1 < float(r.forward_pe) < 1000 and float(r.market_cap_b) > 0)]
+        if bad:
+            S.stop("these forward P/Es look wrong or have no market_cap_b: " + ", ".join(bad))
     for c in ("missed", "trends", "alerts"):
         d[c] = d[c].fillna("")
     d = R.score(d, fc, pd.Timestamp(today)).sort_values(["rank", "spec_rank", "market_cap"], ascending=[True, True, False], na_position="last")

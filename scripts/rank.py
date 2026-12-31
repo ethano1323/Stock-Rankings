@@ -195,7 +195,7 @@ def tags(d):
 
 def use_forecasts(d, fc, today):
     """Swaps the ranker's own growth estimates for real analyst forecasts where Claude has looked them up (data/forecasts.csv)."""
-    for c in ("forward_growth", "forward_eps_growth"):
+    for c in ("forward_growth", "forward_eps_growth", "forward_pe"):
         if c + "_est" not in d:
             d[c + "_est"] = d[c]
         d[c] = d[c + "_est"]
@@ -208,6 +208,10 @@ def use_forecasts(d, fc, today):
         # Profit growth: the analysts' figure if there is one, else the usual link to sales growth
         d["forward_eps_growth"] = e.clip(.02, .8).fillna((d.forward_eps_growth_est + .45 * (g.clip(0, .8) - d.forward_growth_est.clip(0, .8))).clip(.02, .8)).where(g.notna(), d.forward_eps_growth_est)
         d["forward_growth"] = g.fillna(d.forward_growth_est)
+        if "forward_pe" in f and "market_cap_b" in f:          # real forward P/E, moved along with the market value since it was looked up
+            pe, was = (d.symbol.map(pd.to_numeric(f[c], errors="coerce")) for c in ("forward_pe", "market_cap_b"))
+            moved = (d.market_cap / 1e9 / was).where(lambda x: x.between(.4, 2.5), 1)
+            d["forward_pe"] = (pe * moved).where(pe > 0).fillna(d.forward_pe_est)
     return d
 
 
