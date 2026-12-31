@@ -1,16 +1,18 @@
-# Scheduled Claude task: /value on the top 15 (rules version 2)
-Mondays and Fridays, 9:30 AM Central. Repo: `ethano1323/Stock-Rankings`. At most 6 stocks a run, so each gets a real look; the rest wait in `data/value_queue.csv`.
+# Scheduled Claude task: /value on the top 25 (rules version 3)
+Mondays and Fridays, 9:30 AM Central. Repo: `ethano1323/Stock-Rankings`. At most 6 stocks a run. Follows the deep pass in Ethan's Dec 9, 2026 market screen.
 
-## Rating scale (Ethan's own definitions)
-| Rating | Meaning |
+1. **Check the forward numbers first:** analyst forward sales growth, next-year EPS growth, forward P/E, PEG, share count change. The ranker only estimates these. If the real numbers fail a gate (3-year sales growth 8%+ and forward 10%+, or forward 15%+; PEG 3 or less; forward P/E 60 or less; shares +4% or less; positive free cash flow unless financial), say so.
+2. **21 questions:** Y (yes), N (no) or L (lean: leaning yes, not settled). Compare with the closest competitors, adjusted for size. Only Y counts.
+3. **Base and bull 5-year price multiples**, from consensus growth, today's multiple and competitive position. Goal: 2.1x base, 3.0x bull. Show the math. Remove one-time gains.
+4. **Conviction:** A, A-, B+, B, B- or C+.
+5. **Rating:**
+| Rating | Guide |
 |---|---|
-| Buy | Meets all or nearly all of the 21 questions (1-3 misses, each with a reasonable explanation) |
-| Overweight | Favorable inside a fund: clearly expected to beat the market, but not quite a Buy |
-| Hold | Expected to about match the market over 5-10 years |
-| Pass for Now | Expected to trail the market |
+| Buy | Base 2.1x or better, nearly all questions Y (1-3 misses, each explained), little room for doubt |
+| Overweight | Base about 1.7x or better (about 11% a year), passes the gates, real edge |
+| Hold | Base about 1.5-1.7x, or capped |
+| Pass for Now | Base below about 1.5x: expected to trail the market |
 | Fade | Serious risk of stagnating or failing |
 
-The rating follows the estimated yearly return and the size of the risks, never the model's rank. Missing the 16% goal alone doesn't make a stock a Pass.
-
-## Answers
-Yes, No or Not found. No "Partial". "Not found" only after actually looking, and it never counts against the stock.
+**Caps:** commodity or price-driven growth (miners, energy, memory chips) and growth inflated by high inflation can't rate above Hold. The top 50 companies by size get extra scrutiny.
+**Order:** rating, then base multiple plus conviction (A +0.15, A- +0.10, B+ +0.05, B 0, B- -0.05, C+ -0.10), then bull multiple.

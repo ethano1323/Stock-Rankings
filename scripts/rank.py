@@ -1,4 +1,5 @@
 """Scores the stocks that pass the screen: main list and Speculative list."""
+from math import erf
 import numpy as np, pandas as pd
 import config as C
 
@@ -8,9 +9,20 @@ def line(x, zero, full):
     return ((x - zero) / (full - zero) * 100).clip(0, 100)
 
 
-def fade(g):
-    """Fast growth rarely lasts: growth above 8% counts half over the next 5 years."""
-    return g.where(g <= C.INDUSTRY_BAR, C.INDUSTRY_BAR + 0.5 * (g - C.INDUSTRY_BAR))
+def odds(need, g, quality, cyclical):
+    """Rough odds that growth reaches what the stock needs: how often similar companies grew that fast over the next 5 years."""
+    c, q = cyclical.fillna(False).astype(bool), quality.fillna(False).astype(bool)
+    pick = lambda a, b, o: np.where(c, np.interp(g.fillna(0), C.PAST, a), np.where(q, np.interp(g.fillna(0), C.PAST, b), np.interp(g.fillna(0), C.PAST, o)))
+    lo, mid, hi = pick(C.LOW_CYCLICAL, C.LOW_QUALITY, C.LOW_OTHER), pick(C.NEXT_CYCLICAL, C.NEXT_QUALITY, C.NEXT_OTHER), pick(C.HIGH_CYCLICAL, C.HIGH_QUALITY, C.HIGH_OTHER)
+    z = (need - mid) / (np.where(need > mid, hi - mid, mid - lo) / 0.6745)
+    return z.map(lambda x: 0.5 * (1 - erf(x / 2 ** 0.5)), na_action="ignore").where(g.notna())
+
+
+def fade(g, quality, cyclical):
+    """Growth to expect over the next 5 years: what similar companies went on to do (measured in reports/growth_study.md)."""
+    look = lambda t: np.interp(g.fillna(0), C.PAST, t)
+    y = np.where(cyclical.fillna(False).astype(bool), look(C.NEXT_CYCLICAL), np.where(quality.fillna(False).astype(bool), look(C.NEXT_QUALITY), look(C.NEXT_OTHER)))
+    return pd.Series(y, index=g.index).where(g.notna())
 
 
 def col(d, n):
@@ -106,6 +118,8 @@ def checklist(d, P):
     q["Q13"] = average(line(wob, .08, 0), P.pct(d_em)).where(wob.notna())
     q["Q14"] = average(line(col(d, "share_growth"), .05, -.02), line(ratio(col(d, "sbc"), rev), .15, 0)).where(col(d, "share_growth").notna())
     q["Q15"] = average(line(R, 0, .25), P.pct(d_roic)).where(R.notna() & ~money)
+    roe = ratio(ni, col(d, "equity")).clip(-1, 1)
+    q["Q15"] = q["Q15"].where(~money, average(line(roe, 0, .25), P.pct(d_roe)).where(roe.notna()))          # banks and insurers: return on equity
     q["Q20"] = P.pct((ratio(e0, r0) - P.median(ratio(e0, r0))) - (ratio(e3, r3) - P.median(ratio(e3, r3))))
     n = q.notna().sum(axis=1)
     return q, (q.sum(axis=1) + 50 * 4) / (n + 4), n                          # few answers pull the score toward 50
@@ -118,7 +132,7 @@ QTEXT = {"Q1": "industry growth", "Q2": "gaining on rivals", "Q6": "continuous i
 def why(r):
     up = [QTEXT[k] for k in sorted((k for k in QTEXT if pd.notna(r[k]) and r[k] >= 65), key=lambda k: -r[k])[:2]]
     dn = [QTEXT[k] for k in sorted((k for k in QTEXT if pd.notna(r[k]) and r[k] <= 35), key=lambda k: r[k])[:1]]
-    s = f"Needs {r.needed_growth:.0%}/yr, estimated {r.expected_growth:.0%}/yr"
+    s = f"Forward sales growth about {r.forward_growth:.0%}, forward P/E about {r.forward_pe:.0f}, PEG {r.peg:.1f}, {r.odds:.0%} odds of 2.1x" if pd.notna(r.forward_growth) and pd.notna(r.forward_pe) else "Limited forward data"
     return s + (f". Strong: {', '.join(up)}" if up else "") + (f". Weak: {dn[0]}" if dn else "")
 
 
@@ -141,7 +155,7 @@ def rank(d):
     big = big.join(q)
     big["yes"] = (q >= 60).sum(axis=1)
     shown = growth_shown(big)
-    big["growth_shown"], big["expected_growth"] = shown, fade(shown)
+    big["growth_shown"], big["expected_growth"] = shown, fade(shown, big.quality, big.cyclical)
     big["gap"] = big.expected_growth - big.needed_growth
     big["est_multiple"] = C.GOAL_MULTIPLE * ((1 + big.expected_growth) / (1 + big.needed_growth)) ** C.GOAL_YEARS
     usd = big.currency == "USD"
@@ -154,12 +168,31 @@ def rank(d):
     vs_all = 100 - big.pe.rank(pct=True) * 100
     big["price_score"] = average(vs_peers, vs_all)
     core = (big.status == "CORE") & big.gap.notna()
-    big["gap_score"] = (big.gap.where(core).clip(-.4, .2).rank(pct=True) * 100)
+    big["odds"] = odds(big.needed_growth, shown, big.quality, big.cyclical)
     W = C.WEIGHTS
-    # All three parts become percentiles first. Without this the checklist barely varied between stocks, so the growth gap decided 98% of the order.
+    # Ethan's Dec 9 quant gates. "missed" lists the ones a stock fails.
+    fin = (big.sector == "Finance") & (big.kind != "REIT")
+    ret = big.roic.where(~fin, big.roe).fillna(big.roe)
+    big["returns"] = ret
+    fg, g3 = big.forward_growth, col(big, "revenue_growth_3y")
+    ind = big.industry.fillna("").str.lower()
+    gates = [("sales growth", ((g3 >= C.GATE_GROWTH_3Y) & (fg >= C.GATE_FORWARD)) | (fg >= C.GATE_FORWARD_ALONE)),
+             ("3-yr growth below industry", (g3 >= P.median(g3)) | (fg >= C.STRONG_FORWARD)),
+             ("returns below industry", (ret >= C.NEAR * P.median(ret)) | (ret >= np.where(fin, C.STRONG_RETURN_FIN, C.STRONG_RETURN))),
+             ("free cash flow", (col(big, "fcf") > 0) | fin | (big.kind == "REIT")),
+             ("PEG over 3", big.peg <= C.GATE_PEG), ("forward P/E", (big.forward_pe > 0) & (big.forward_pe <= C.GATE_FORWARD_PE)),
+             ("commodity or memory", ~(ind.map(lambda x: any(w in x for w in C.CYCLICAL)) | big.symbol.isin(C.MEMORY))),
+             ("too few checklist answers", big.answered >= C.MIN_CANDIDATE_ANSWERS)]
+    miss = pd.Series("", index=big.index)
+    for n, ok in gates:
+        miss = miss.where(ok.fillna(False).astype(bool), miss + n + "|")
+    big["missed"] = miss.str.strip("|")
+    big["candidate"] = core & (big.missed == "")
     pc = lambda x: x.where(core).rank(pct=True) * 100
-    big["checklist_score"], big["price_pct"] = pc(big.checklist), pc(big.price_score.fillna(50))
-    big["score"] = (W["gap"] * big.gap_score + W["checklist"] * big.checklist_score + W["price"] * big.price_pct).where(core)
+    parts = dict(forward=pc(fg), growth=pc(g3), peg=100 - pc(big.peg), returns=pc(ret), checklist=pc(big.checklist), odds=line(big.odds.where(core), 0, C.FULL_ODDS))
+    for k, v in parts.items():
+        big["s_" + k] = v
+    big["score"] = sum(C.WEIGHTS[k] * v.fillna(35) for k, v in parts.items()).where(core)
 
     # Speculative: judged on sales growth, margin progress, cash and dilution, only against each other
     sp = (big.status == "SPECULATIVE") & (big.kind == "Regular") & (big.sector != "Finance") & usd & (big.revenue >= C.SPEC_MIN_SALES)
@@ -171,7 +204,7 @@ def rank(d):
     need = need.clip(lower=0)
     parts = [(col(big, "revenue_growth_3y"), .6), (col(big, "revenue_recent_growth"), .4)]
     wt = sum(p.notna() * w for p, w in parts)
-    sg = fade((sum(p.clip(-.3, 1).fillna(0) * w for p, w in parts) / wt).where(wt > 0))
+    sg = fade((sum(p.clip(-.3, 1).fillna(0) * w for p, w in parts) / wt).where(wt > 0), big.quality, big.cyclical)
     e0, e3 = back(big, "ebit"); r0, r3 = back(big, "revenue")
     e0, e3 = e0.fillna(col(big, "net_income_y0")), e3.fillna(back(big, "net_income")[1])
     dm = ratio(e0, r0) - ratio(e3, r3)
@@ -187,11 +220,12 @@ def rank(d):
     d = d.join(big[new])
     d.loc[(d.status == "CORE") & d.score.isna(), "status"] = "Not enough growth history"
     d.loc[(d.status == "SPECULATIVE") & d.spec_score.isna(), "status"] = "Unprofitable, too little data to score"
-    d["rank"] = d.score.rank(ascending=False, method="first")
+    d["candidate"] = d.candidate.fillna(False).astype(bool)
+    d["rank"] = (d.score + 1000 * d.candidate).rank(ascending=False, method="first")
     d["spec_rank"] = d.spec_score.rank(ascending=False, method="first")
     d["why"] = [why(r) if r.status == "CORE" else "" for _, r in d.iterrows()]
     topcap = d[~d.duplicate].market_cap.rank(ascending=False) <= C.TOP_N_FLAG
-    F = [("Top 25 size", topcap.reindex(d.index, fill_value=False)), ("Foreign filer", d.foreign), ("One-time gain trimmed", d.gain_trimmed), ("Profit spike trimmed", d.spike_trimmed), ("One-time charge smoothed", d.charge_smoothed), ("Heavy investment", d.heavy), ("Cyclical", d.cyclical), ("High debt", d.high_debt), ("Share count unknown", d.share_growth.isna() & d.net_income.notna()),
+    F = [("Top 25 size", topcap.reindex(d.index, fill_value=False)), ("Foreign filer", d.foreign), ("One-time gain trimmed", d.gain_trimmed), ("Profit spike trimmed", d.spike_trimmed), ("One-time charge smoothed", d.charge_smoothed), ("Heavy investment", d.heavy), ("Cyclical", d.cyclical), ("High debt", d.high_debt), ("No analyst estimate", d.no_estimate & d.net_income.notna()), ("China or Hong Kong", d.country.isin(["CN", "HK"])), ("Share count unknown", d.share_growth.isna() & d.net_income.notna()),
          ("P/E from Robinhood", d.pe_from_robinhood & (d.currency == "USD") & (d.net_income > 0) & (d.pe_ratio > 0)), ("Few checklist answers", d.answered < C.MIN_ANSWERS)]
     d["alerts"] = ""
     for n, m in F:

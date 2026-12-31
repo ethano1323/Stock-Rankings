@@ -6,10 +6,21 @@ MIN_FISCAL_YEARS = 3                 # full years of filings
 MAX_REPORT_AGE_US = 200              # days since the latest reported period ended
 MAX_REPORT_AGE_FOREIGN = 500         # many foreign companies only file yearly
 MAX_SHARE_GROWTH = 0.05              # per year, last 3 years
-MAX_NEEDED_GROWTH = 0.50             # per year
 EXIT_PE_CAP = 35                     # year-5 P/E is never assumed above this
+EXIT_PE_CAP_FINANCIAL = 18           # same, for banks, lenders, brokers and insurers
+QUALITY_ROIC, QUALITY_GM, QUALITY_ROE = 0.15, 0.50, 0.15       # one of these marks a strong business
+# What came next: middle yearly sales growth over the following 5 years, by past growth. 19,018 company-years, 2012-2020 (reports/growth_study.md)
+PAST = [-0.20, -0.03, 0.045, 0.11, 0.17, 0.24, 0.37, 0.62]
+NEXT_QUALITY = [0.00, 0.030, 0.049, 0.069, 0.090, 0.116, 0.161, 0.190]
+NEXT_OTHER = [0.00, 0.028, 0.041, 0.055, 0.064, 0.066, 0.080, 0.100]
+NEXT_CYCLICAL = [0.00, 0.034, 0.034, 0.045, 0.045, 0.050, 0.050, 0.055]
+# The same study's 25th and 75th percentiles, used for the odds of reaching the growth a stock needs
+LOW_QUALITY, HIGH_QUALITY = [-0.05, -0.008, 0.012, 0.030, 0.042, 0.045, 0.055, 0.075], [0.05, 0.066, 0.086, 0.111, 0.146, 0.186, 0.243, 0.335]
+LOW_OTHER, HIGH_OTHER = [-0.08, -0.020, -0.001, 0.005, 0.007, -0.004, -0.005, 0.005], [0.06, 0.087, 0.078, 0.103, 0.128, 0.136, 0.166, 0.225]
+LOW_CYCLICAL, HIGH_CYCLICAL = [-0.08, -0.020, -0.008, -0.007, -0.025, -0.016, -0.050, -0.030], [0.07, 0.100, 0.077, 0.096, 0.105, 0.130, 0.170, 0.175]
+FULL_ODDS = 0.60                     # odds of 2.1x that earn full marks
 TOP_N_FLAG = 25                      # flag the largest companies
-VALUE_CHECKS = 15                    # how many get the full /value checklist
+VALUE_CHECKS = 25                    # how many get the full /value checklist
 MAX_SHARE_GROWTH_REIT = 0.10         # REITs must pay out most profit, so they issue shares to grow
 HEAVY_INVESTORS = True               # keep profitable companies whose free cash flow is negative only because of heavy investment
 HEAVY_MIN_ROIC = 0.10                # ...if they earn at least this on their capital
@@ -23,12 +34,22 @@ MAX_DIVIDEND_CREDIT = 0.06           # a dividend above this isn't assumed to la
 HIGH_INFLATION = {"TRY", "ARS", "EGP", "NGN", "VES", "LBP", "IRR"}      # growth in these currencies is mostly inflation, so it can't be ranked
 HIGH_DEBT = 4                        # flag when debt minus cash is above this many years of operating profit
 PREDECESSOR = {2115436: 34088}       # company re-registered under a new SEC number: new -> old (Exxon Mobil, July 2026)
+# --- Ethan's Dec 9, 2026 screen: the quant gates every candidate must pass ---
+GATE_GROWTH_3Y, GATE_FORWARD, GATE_FORWARD_ALONE = 0.08, 0.10, 0.15       # 3-year sales growth 8%+ AND forward 10%+, or forward 15%+
+GATE_SHARES = 0.04                   # share count growth over the last year
+GATE_PEG = 3
+GATE_FORWARD_PE = 60
+NEAR = 0.85                          # returns within 85% of the industry's middle still pass (his list and this data group industries differently)
+STRONG_RETURN, STRONG_RETURN_FIN = 0.25, 0.20                             # ...as does a high return in its own right
+STRONG_FORWARD = 0.20                # forward growth this high makes up for 3-year growth below the industry's middle
+MEMORY = {"MU", "SNDK", "SKHY"}      # memory chips: price-driven, capped at Hold in his screen
+MIN_CANDIDATE_ANSWERS = 5
 INDUSTRY_BAR = 0.08                  # checklist question 1
-WEIGHTS = dict(gap=0.50, checklist=0.35, price=0.15)
+WEIGHTS = dict(forward=0.25, growth=0.10, peg=0.20, returns=0.15, checklist=0.20, odds=0.10)
 SPEC_WEIGHTS = dict(growth=0.40, margin=0.20, cash=0.20, dilution=0.20)
 SPEC_MIN_SALES = 50_000_000          # below this there is too little to measure
 MIN_ANSWERS = 6                      # checklist answers a stock needs before it can use one of the /value spots
-VALUE_RULES = 2                      # raise by 1 when the /value rating rules change: every stock gets rechecked
+VALUE_RULES = 3                      # raise by 1 when the /value rating rules change: every stock gets rechecked
 RECHECK_DAYS = 30                    # /value results older than this are redone
 MIN_UNIVERSE = 2000                  # fewer stocks than this means a broken download, so the old ranking is kept
 # Data check passes only if both of these hold (set before seeing any results)
