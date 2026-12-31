@@ -20,7 +20,10 @@ LOW_OTHER, HIGH_OTHER = [-0.08, -0.020, -0.001, 0.005, 0.007, -0.004, -0.005, 0.
 LOW_CYCLICAL, HIGH_CYCLICAL = [-0.08, -0.020, -0.008, -0.007, -0.025, -0.016, -0.050, -0.030], [0.07, 0.100, 0.077, 0.096, 0.105, 0.130, 0.170, 0.175]
 FULL_ODDS = 0.60                     # odds of 2.1x that earn full marks
 TOP_N_FLAG = 25                      # flag the largest companies
-VALUE_CHECKS = 25                    # how many get the full /value checklist
+VALUE_CHECKS = 50                    # how many get the full /value checklist
+VALUE_TOP = 25                       # ranks up to here are rechecked after RECHECK_DAYS, the rest after RECHECK_DAYS_LOWER
+FORECASTS = 75                       # how many get their real analyst sales forecast looked up (data/forecasts.csv)
+FORECAST_REFRESH, FORECAST_EXPIRES = 45, 120                              # days until a forecast is looked up again / no longer used
 MAX_SHARE_GROWTH_REIT = 0.10         # REITs must pay out most profit, so they issue shares to grow
 HEAVY_INVESTORS = True               # keep profitable companies whose free cash flow is negative only because of heavy investment
 HEAVY_MIN_ROIC = 0.10                # ...if they earn at least this on their capital
@@ -45,12 +48,14 @@ STRONG_FORWARD = 0.20                # forward growth this high makes up for 3-y
 MEMORY = {"MU", "SNDK", "SKHY"}      # memory chips: price-driven, capped at Hold in his screen
 MIN_CANDIDATE_ANSWERS = 5
 INDUSTRY_BAR = 0.08                  # checklist question 1
-WEIGHTS = dict(forward=0.25, growth=0.10, peg=0.20, returns=0.15, checklist=0.20, odds=0.10)
+WEIGHTS = dict(checklist=0.30, forward=0.20, peg=0.20, durability=0.15, returns=0.05, growth=0.05, odds=0.05)   # Ethan, Dec 30, 2026: checklist data 30%
+RECENT = (0.60, 0.25, 0.15)          # backward-looking scores: weight of the last 12 months, months 13-24 and months 25-36 (Ethan, Dec 30, 2026)
+DURABLE_YEARS = 4                    # full years needed to judge a lasting edge
 SPEC_WEIGHTS = dict(growth=0.40, margin=0.20, cash=0.20, dilution=0.20)
 SPEC_MIN_SALES = 50_000_000          # below this there is too little to measure
 MIN_ANSWERS = 6                      # checklist answers a stock needs before it can use one of the /value spots
 VALUE_RULES = 4                      # raise by 1 when the /value rating rules change: every stock gets rechecked
-RECHECK_DAYS = 30                    # /value results older than this are redone
+RECHECK_DAYS, RECHECK_DAYS_LOWER = 30, 60                                 # /value results older than this are redone
 MIN_UNIVERSE = 2000                  # fewer stocks than this means a broken download, so the old ranking is kept
 # Data check passes only if both of these hold (set before seeing any results)
 PASS_USABLE = 0.85

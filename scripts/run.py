@@ -8,20 +8,41 @@ sys.path.insert(0, str(Path(__file__).parent))
 import config as C, sources as S, data_check as DC, rank as R
 
 CT = ZoneInfo("America/Chicago")
-OUT = ["rank", "spec_rank", "symbol", "name", "status", "score", "spec_score", "est_multiple", "needed_growth", "expected_growth", "growth_shown", "gap", "odds", "candidate", "missed", "forward_growth", "forward_pe", "peg", "forward_eps_growth", "eps_growth_next", "returns", "s_forward", "s_growth", "s_peg", "s_returns", "s_checklist", "s_odds", "quality", "checklist", "yes", "answered", "price_score",
+OUT = ["rank", "spec_rank", "symbol", "name", "status", "score", "spec_score", "est_multiple", "needed_growth", "expected_growth", "growth_shown", "gap", "odds", "candidate", "missed", "forward_growth", "forward_pe", "peg", "forward_eps_growth", "forward_growth_est", "forward_eps_growth_est", "forecast_date", "eps_growth_next", "returns", "s_checklist", "s_forward", "s_peg", "s_durability", "s_returns", "s_growth", "s_odds", "durability", "growth_recent", "quality", "checklist", "yes", "answered", "price_score",
        "pe", "exit_pe", "industry_pe", "market_cap", "price", "shares_outstanding", "dividend_yield", "share_growth", "revenue", "net_income", "fcf", "roic", "revenue_growth_3y", "revenue_recent_growth", "revenue_quarter_growth", "share_growth_1y", "gross_profit", "ebit", "equity", "usual_margin", "cyclical", "heavy", "sector", "industry", "kind", "type", "market", "foreign",
        "trends", "alerts", "why", "data_through", "sales_growth_needed", "sales_growth_est", "margin_change", "cash_years", "old_rank"] + list(R.QTEXT)
 
 
+def read_forecasts():
+    p = S.DATA / "forecasts.csv"
+    return pd.read_csv(p, dtype=dict(symbol=str, data_through=str, date=str), keep_default_na=False, na_values=[""]) if p.exists() else None
+
+
+def forecast_queue(d, fc, today):
+    """Stocks whose real analyst forecast is still needed: the top 75, plus any that would be there on the ranker's own estimate."""
+    best = lambda x: x[x.candidate & x["rank"].notna()].sort_values("rank").head(C.FORECASTS)
+    a, b = best(d), best(R.score(d))
+    x = pd.concat([a, b[~b.symbol.isin(a.symbol)]])
+    old = {r.symbol: r for r in fc.itertuples()} if fc is not None else {}
+    rows = []
+    for r in x.itertuples():
+        f = old.get(r.symbol)
+        need = "never looked up" if f is None else "new earnings" if str(f.data_through) != str(r.data_through) else \
+            f"over {C.FORECAST_REFRESH} days old" if (today - date.fromisoformat(str(f.date))).days > C.FORECAST_REFRESH else ""
+        if need:
+            rows.append(dict(symbol=r.symbol, name=r.name, data_through=r.data_through, estimate=round(r.forward_growth_est, 3), reason=need))
+    return pd.DataFrame(rows, columns=["symbol", "name", "data_through", "estimate", "reason"])
+
+
 def queue(d, checks, today):
-    """Which of the top 25 need a fresh /value run, and why."""
-    top = d[d["rank"].notna() & d.candidate].sort_values("rank").head(C.VALUE_CHECKS)
+    """Which of the top 50 need a fresh /value run, and why. Only stocks whose real forecast has been looked up can take a spot."""
+    top = d[d["rank"].notna() & d.candidate & d.forecast_date.notna()].sort_values("rank").head(C.VALUE_CHECKS)
     old = {r.symbol: r for r in checks.itertuples()} if len(checks) else {}
     rows = []
     for r in top.itertuples():
-        c = old.get(r.symbol)
-        need = "new to the top 25" if c is None else "rating rules changed" if (pd.to_numeric(getattr(c, "rules", 0), errors="coerce") or 0) != C.VALUE_RULES else "new earnings" if str(c.data_through) != str(r.data_through) else \
-            f"over {C.RECHECK_DAYS} days old" if (today - date.fromisoformat(str(c.date))).days > C.RECHECK_DAYS else ""
+        c, days = old.get(r.symbol), C.RECHECK_DAYS if len(rows) < C.VALUE_TOP else C.RECHECK_DAYS_LOWER
+        need = "new to the top 50" if c is None else "rating rules changed" if (pd.to_numeric(getattr(c, "rules", 0), errors="coerce") or 0) != C.VALUE_RULES else "new earnings" if str(c.data_through) != str(r.data_through) else \
+            f"over {days} days old" if (today - date.fromisoformat(str(c.date))).days > days else ""
         rows.append(dict(rank=int(r.rank), symbol=r.symbol, name=r.name, data_through=r.data_through, needs_check="yes" if need else "no", reason=need))
     return pd.DataFrame(rows, columns=["rank", "symbol", "name", "data_through", "needs_check", "reason"])
 
@@ -83,7 +104,8 @@ def main():
     txt, good = DC.report(rows, d, failed, backup)
     Path("reports/data_check.md").write_text(txt)
     print("5/5 Ranking", flush=True)
-    d = R.rank(d)
+    fc = read_forecasts()
+    d = R.rank(d, fc)
     n = int(d["rank"].notna().sum())
     pc = lambda x: "n/a" if pd.isna(x) else f"{x:.0%}"
     txt += f"\n**Candidates that pass every gate: {int(d.candidate.sum())} of {n:,} ranked. Analyst estimates: {int((~d.no_estimate & d["rank"].notna()).sum()):,}.**\n"
@@ -110,6 +132,7 @@ def main():
     if not vc.exists():
         vc.write_text("symbol,date,data_through,rating,yes_count,base,bull,conviction,summary,rules\n")
     queue(d, pd.read_csv(vc, keep_default_na=False), now.date()).to_csv(S.DATA / "value_queue.csv", index=False)
+    forecast_queue(d, fc, now.date()).to_csv(S.DATA / "forecast_queue.csv", index=False)
     if prev is not None:
         was = set(prev[(prev.list == "core") & (prev["rank"] <= 20)].symbol)
         discord([s for s in d[d["rank"] <= 20].symbol if s not in was], d)

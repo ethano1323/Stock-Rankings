@@ -197,6 +197,7 @@ def extract(cik, facts):
     o["years"] = max(len(yr["revenue"]), len(yr["net_income"]))
     o["data_through"] = max((o[f + "_asof"] for f in ("revenue", "net_income") if o[f + "_asof"]), default=None)
     o["share_growth"] = share_growth(tax, SHARES[ix])
+    o["fy_offset"] = min(1, max(0, days(fy[0], o["data_through"]) / 365.25)) if fy and o["data_through"] else None      # how far the last 12 months run past the newest full year
     ends = sorted(yr["revenue"])
     first = ends[-min(4, len(ends))] if len(ends) >= 3 else None
     if first and yr["revenue"][first] > 0 and yr["revenue"][ends[-1]] > 0:

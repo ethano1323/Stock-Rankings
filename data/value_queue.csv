@@ -1,26 +1,51 @@
 rank,symbol,name,data_through,needs_check,reason
-1,NVDA,NVIDIA,2026-10-25,no,rating rules changed
-2,FIX,Comfort Systems,2026-09-30,no,rating rules changed
-3,FUTU,Futu Holdings,2025-12-31,no,rating rules changed
-4,ATAT,Atour Lifestyle,2025-12-31,no,rating rules changed
-5,VRT,Vertiv,2026-09-30,no,rating rules changed
-6,STRL,Sterling Infrastructure,2026-09-30,no,rating rules changed
-7,HALO,Halozyme Therapeutics,2026-09-30,no,rating rules changed
-8,FICO,Fair Isaac,2026-09-30,no,rating rules changed
-9,ALNY,Alnylam Pharmaceuticals,2026-09-30,no,rating rules changed
-10,IESC,IES,2026-09-30,no,rating rules changed
-11,ONON,On Holding,2025-12-31,no,rating rules changed
-12,NU,Nu,2025-12-31,no,rating rules changed
-13,LRCX,Lam Research Corp,2026-09-27,no,rating rules changed
-14,APH,Amphenol,2026-09-30,no,rating rules changed
-15,HG,Hamilton Insurance Group,2026-09-30,no,rating rules changed
-16,GCT,GigaCloud Technology,2026-09-30,no,rating rules changed
-17,SEZL,Sezzle Inc.,2026-09-30,no,rating rules changed
-18,AVGO,Broadcom,2026-11-01,no,rating rules changed
-19,RDDT,Reddit,2026-09-30,no,rating rules changed
-20,TSM,Taiwan Semiconductor Manufacturing,2025-12-31,no,rating rules changed
-21,EME,Emcor,2026-09-30,no,rating rules changed
-22,DAVE,Dave,2026-09-30,no,rating rules changed
-23,AFRM,Affirm,2026-09-30,no,rating rules changed
-24,PLMR,Palomar Holdings,2026-09-30,no,rating rules changed
-25,NBIX,Neurocrine,2026-09-30,no,rating rules changed
+1,NVDA,NVIDIA,2026-10-25,no,
+2,FIX,Comfort Systems,2026-09-30,no,
+3,STRL,Sterling Infrastructure,2026-09-30,no,
+4,VRT,Vertiv,2026-09-30,no,
+5,SEZL,Sezzle Inc.,2026-09-30,no,
+6,NU,Nu,2025-12-31,no,
+7,ATAT,Atour Lifestyle,2025-12-31,no,
+8,FUTU,Futu Holdings,2025-12-31,no,
+9,ONON,On Holding,2025-12-31,no,
+10,TSM,Taiwan Semiconductor Manufacturing,2025-12-31,no,
+11,LRCX,Lam Research Corp,2026-09-27,no,
+12,VICR,Vicor,2026-09-30,yes,new to the top 50
+13,ALNY,Alnylam Pharmaceuticals,2026-09-30,no,
+14,RDDT,Reddit,2026-09-30,no,
+15,APH,Amphenol,2026-09-30,no,
+16,ASML,ASML Holding NV,2025-12-31,yes,new to the top 50
+17,ALAB,"Astera Labs, Inc.",2026-09-30,yes,new to the top 50
+18,EME,Emcor,2026-09-30,no,
+19,AMAT,Applied Materials,2026-10-25,yes,new to the top 50
+20,AVGO,Broadcom,2026-11-01,no,
+22,YOU,Clear Secure,2026-09-30,yes,new to the top 50
+24,NVMI,Nova,2025-12-31,yes,new to the top 50
+25,LLY,Eli Lilly,2026-09-30,yes,new to the top 50
+26,ENVA,Enova International,2026-09-30,yes,new to the top 50
+27,CAMT,Camtek,2025-12-31,yes,new to the top 50
+29,IESC,IES,2026-09-30,no,
+30,BX,Blackstone,2026-09-30,yes,new to the top 50
+31,UBER,Uber,2026-09-30,yes,new to the top 50
+32,NBIX,Neurocrine,2026-09-30,no,
+34,HUBS,HubSpot,2026-09-30,yes,new to the top 50
+35,ANET,Arista,2026-09-30,yes,new to the top 50
+37,APP,AppLovin,2026-09-30,yes,new to the top 50
+38,PODD,Insulet,2026-09-30,yes,new to the top 50
+39,TGTX,TG Therapeutics,2026-09-30,yes,new to the top 50
+40,MNDY,Monday.com,2025-12-31,yes,new to the top 50
+41,RMBS,Rambus,2026-09-30,yes,new to the top 50
+42,HRMY,Harmony Biosciences,2026-09-30,yes,rating rules changed
+43,DELL,Dell,2026-10-30,yes,new to the top 50
+44,APPF,AppFolio,2026-09-30,yes,new to the top 50
+45,GEV,GE Vernova,2026-09-30,yes,new to the top 50
+46,LPLA,LPL Financial,2026-09-30,yes,new to the top 50
+48,GRND,Grindr,2026-09-30,yes,new to the top 50
+49,DAVE,Dave,2026-09-30,no,
+50,TMDX,TransMedics Group,2026-09-30,yes,new to the top 50
+52,HALO,Halozyme Therapeutics,2026-09-30,no,
+53,USLM,United States Lime & Minerals,2026-09-30,yes,new to the top 50
+56,PLMR,Palomar Holdings,2026-09-30,no,
+57,AFRM,Affirm,2026-09-30,no,
+58,GOOGL,Alphabet Class A,2026-09-30,yes,new to the top 50
+59,SE,Sea Limited,2025-12-31,yes,new to the top 50

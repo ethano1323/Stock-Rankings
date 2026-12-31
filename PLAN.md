@@ -2,11 +2,11 @@
 
 ## Decided by Ethan
 - Rank every Robinhood-tradable stock; table with Top 20/50/100/All. Stocks only; a Funds tab may come later.
-- Runs Monday and Friday, ready by 9 AM Central, using the prior close. Run-now button.
+- Runs Mondays only (changed from Monday and Friday), ready by 9 AM Central, using the prior close. Run-now button.
 - Filters: sector, industry, market cap and more. Trends (AI, semis, energy...) are filter tags, not score boosts.
 - $2B market cap floor. Top 25 companies get a flag only, no toggle. ADRs included with a data-quality flag.
 - Unprofitable companies get judged in their own right.
-- `/value` runs on the top **25** (raised from 15 on Dec 30, 2026), from the main list only.
+- `/value` runs on the top **50** (raised from 25 on Dec 30, 2026), from the main list only.
 - Growth-needed limit 50% and year-5 P/E cap 35 (raised from 30% and 25): fine with pricier stocks that have strong growth, but being expensive must still cost points.
 - REITs may grow shares up to 10% a year. Profitable heavy investors (Amazon, Oracle) stay in if they earn 10%+ on capital.
 - Score weights left to Claude. Public, free data only.
@@ -14,7 +14,7 @@
 ## Sources
 Robinhood public feed (list, sector, industry, market cap, P/E, volume) and SEC filings. Nasdaq's screener was dropped (it disallows automated access); Yahoo isn't needed.
 
-## The screen (v1.8, built on Ethan's Dec 9, 2026 market screen)
+## The screen (v1.9, built on Ethan's Dec 9, 2026 market screen)
 **His method:** 3,830 stocks -> quant gates -> 256 -> 21-question deep pass with base and bull 5-year multiples -> 2 Buy, 63 Overweight. NU #1, VRT #3, TSM #4, SE #5, TOST #6.
 
 **Basic screen:** $2B+ cap, $5M+ traded daily, 3+ years of filings, profitable (or newly profitable with positive estimates), forward P/E 60 or less, shares +4% or less over the last year (REITs 10%).
@@ -29,7 +29,13 @@ Robinhood public feed (list, sector, industry, market cap, P/E, volume) and SEC 
 | Caps | No commodity producers or memory chips |
 | Data | 5+ checklist answers |
 
-**Score:** forward growth 25%, PEG 20%, checklist data 20%, ROIC/ROE 15%, 3-year growth 10%, odds of 2.1x 10% (`reports/growth_study.md`).
+**Score (Ethan, Dec 30, 2026: checklist data 30%):** checklist data 30%, forward growth 20%, PEG 20%, lasting edge 15%, ROIC/ROE 5%, 3-year growth 5%, odds of 2.1x 5% (`reports/growth_study.md`).
+
+**Lasting edge:** return on capital, falls in profit margin, and gross margin vs. rivals. Weighted 60% last 12 months, 25% months 13-24, 15% months 25-36 (Ethan, Dec 30, 2026: past years shouldn't punish companies like Toast that are strong now). The 3-year growth score uses the same weights; his 3-year growth gate is unchanged. Lenders' one-time tax gains don't count.
+
+**Real forecasts:** Claude looks up analyst sales forecasts for the top 75 (`data/forecasts.csv`), then `scripts/rerank.py` re-ranks in seconds. Only stocks with a real forecast can take a checklist spot. Refreshed after earnings or 45 days. The ranker's own estimates are about right on average but too high for the top-ranked stocks.
+
+**No limit per industry:** Ethan is fine with crowding (Dec 30, 2026).
 
 **What his data showed:** among his 256 survivors, picks stood out on forward growth, 3-year growth, size, low PEG and returns. P/E alone made no difference, so it's no longer scored directly. Size isn't rewarded either, because he largely avoids the biggest companies.
 
@@ -47,8 +53,8 @@ Robinhood public feed (list, sector, industry, market cap, P/E, volume) and SEC 
 
 Example: $5B company, $500M sales, 15% mature margin, year-5 P/E 25, 3% dilution = needs 45.4% sales growth a year.
 
-## /value on the top 25
-Rules version 4 (`VALUE_TASK.md`) follows his Dec 9 deep pass: Y/N/L answers, base and bull multiples, conviction, Overweight from about 1.7x, and Hold caps. Version 4 (Dec 30, 2026) counts each risk once and needs 8+ sources a stock, because version 3 averaged 0.39x below Dec 9 on the 19 stocks both rated: 18 of 25 cut the profit estimate, and most also lowered growth or the P/E. At most 6 stocks a run. A stock is rechecked if it's new to the top 25, reported earnings, or was checked over 30 days ago.
+## /value on the top 50
+Rules version 4 (`VALUE_TASK.md`) follows his Dec 9 deep pass: Y/N/L answers, base and bull multiples, conviction, Overweight from about 1.7x, and Hold caps. Version 4 (Dec 30, 2026) counts each risk once and needs 8+ sources a stock, because version 3 averaged 0.39x below Dec 9 on the 19 stocks both rated: 18 of 25 cut the profit estimate, and most also lowered growth or the P/E. At most 6 stocks a run. A stock is rechecked if it's new to the top 50, reported earnings, or was checked over 30 days ago (60 days for ranks 26-50).
 
 ## Steps
 1. **Data check (built; runs every time).** First real run Dec 30, 2026: PASS, but it exposed gaps. The SEC's bulk file lacks some filings (Citigroup, TSMC, NextEra), so v1.2 reads those directly. Passes if 85%+ of $2B+ stocks have usable data and 85%+ of P/Es are within 15% of Robinhood's.
