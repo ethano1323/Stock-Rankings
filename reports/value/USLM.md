@@ -30,7 +30,7 @@ CHECKLIST RESULTS
 13. Durable profit margins → Y. Gross margin is about [48%](https://www.sec.gov/Archives/edgar/data/0000082020/000110465926120672/uslm-ex99d1.htm), though down from 51% a year ago on diesel and start-up costs.
 14. Dilution discipline → Y. The share count is almost flat, with little stock pay.
 15. Capital allocation → L. Cash has grown to [$439M](https://www.sec.gov/Archives/edgar/data/0000082020/000110465926120712/uslm-20260930x10q.htm), about 15% of its value, and it pays a tiny dividend. The Texas kiln is a good use, but most cash sits idle.
-16. Executive honesty → Y. The CEO said openly that [large projects have been delayed](https://www.sec.gov/Archives/edgar/data/0000082020/000110465926120672/uslm-ex99d1.htm) and that Texas housing is slowing.
+16. Executive honesty → Y. The CEO said openly that [large projects have been delayed](https://www.sec.gov/Archives/edgar/data/0000082020/000110465926120672/uslm-ex99d1.htm) and that it is watching [signs of slower Texas housing](https://www.pitandquarry.com/uslm-outlines-third-quarter-performance/).
 17. Elite talent attraction → L. Not found. No notable hires, and it has only about [346 staff](https://tickeron.com/blogs/united-states-lime-minerals-uslm-can-the-pullback-to-103-still-support-a-130-target-64947/).
 18. Customer satisfaction → L. No satisfaction score found.
 19. Moat depth → Y. New quarries and kilns are very hard to permit, and freight costs protect each local market.
