@@ -113,7 +113,7 @@ def table(x, cols, key):
     x["move"] = [("new" if pd.isna(o) else f"{int(o - r):+d}" if o != r else "-") if pd.notna(r) else "" for o, r in zip(x.old_rank, x["rank"])]
     N, T = st.column_config.NumberColumn, st.column_config.TextColumn
     cfg = dict(forward_growth=N("Fwd sales growth", format="%.0f%%", help="Analysts' forecast where the Forecast column says Real, otherwise the ranker's own estimate"), forecast=T("Forecast", help="Real = looked up from analysts"), revenue_growth_3y=N("Sales 3-yr", format="%.0f%%"),
-               forward_pe=N("Fwd P/E", format="%.0f", help="Analysts' figure where one has been looked up, otherwise worked out from next-quarter EPS estimates"), peg=N("PEG", format="%.1f"), returns=N("ROIC/ROE", format="%.0f%%"), missed=T("Gate missed"),
+               forward_pe=N("Fwd P/E", format="%.0f", help="Analysts' figure where one has been looked up, otherwise worked out from next-quarter EPS estimates"), peg=N("PEG", format="%.1f"), five_year=N("5-yr estimate", format="%.1fx", help="Simple estimate from forward P/E, profit growth and dividends. Being tested, not part of the score"), list=T("List"), returns=N("ROIC/ROE", format="%.0f%%"), missed=T("Gate missed"),
                base=N("Base 5-yr", format="%.1fx"), bull=N("Bull 5-yr", format="%.1fx"), conviction=T("Conviction"), rank=N("Rank", format="%d"), spec_rank=N("Rank", format="%d"), move=T("Move", help="Change since the last ranking; new = wasn't in the top 100"), symbol=T("Ticker"), name=T("Company"), score=N("Score", format="%.0f"),
                spec_score=N("Score", format="%.0f"), value_rating=T("/value"), odds=N("Odds of 2.1x", format="%.0f%%", help="How often similar companies grew as fast as this stock needs. A rough guide, not a forecast"), needed_growth=N("Growth needed", format="%.0f%%"),
                expected_growth=N("Growth est.", format="%.0f%%"), passed=T("Checklist", help="Data questions scoring 60+, out of those answered"), pe=N("P/E", format="%.1f", help="After trimming one-time gains"), market_cap=N("Cap ($B)", format="%.1f"),
@@ -122,13 +122,13 @@ def table(x, cols, key):
     st.dataframe(x[cols], column_config=cfg, hide_index=True, width="stretch", height=min(38 * (len(x) + 1), 800), key=key)
 
 
-t1, t2, t3, t4, t5, t6 = st.tabs(["Rankings", "Top 50 checklist", "Speculative", "All stocks", "Track record", "How it works"])
+t1, t2, t3, t4, t5, t6 = st.tabs(["Rankings", "Checklists", "Speculative", "All stocks", "Track record", "How it works"])
 core = keep(d[d["rank"].notna()]).sort_values("rank")
 with t1:
     st.caption("Stocks that pass every gate rank first. The rest follow, with the gate they missed.")
     n = st.radio("Show", ["Top 20", "Top 50", "Top 100", "All"], horizontal=True, label_visibility="collapsed")
     x = core if n == "All" else core.head(int(n.split()[1]))
-    table(x, ["rank", "move", "symbol", "name", "score", "value_rating", "forward_growth", "forecast", "revenue_growth_3y", "forward_pe", "peg", "returns", "odds", "passed", "market_cap", "sector", "industry", "alerts", "trends", "why"], "core")
+    table(x, ["rank", "move", "symbol", "name", "score", "value_rating", "forward_growth", "forecast", "revenue_growth_3y", "forward_pe", "peg", "five_year", "returns", "odds", "passed", "market_cap", "sector", "industry", "alerts", "trends", "why"], "core")
     st.download_button("Download this table", x.to_csv(index=False), "rankings.csv")
     if len(x):
         s = st.selectbox("Look closer", x.symbol, format_func=lambda k: f"{k}: {x.set_index('symbol').name[k]}")
@@ -142,13 +142,15 @@ with t1:
         st.write(r.why + ".")
         st.dataframe(pd.DataFrame([dict(Question=t, Score=None if pd.isna(r[k]) else round(r[k]), Result="No data" if pd.isna(r[k]) else "Yes" if r[k] >= 60 else "No") for k, t in QTEXT.items()]), hide_index=True, width="stretch")
 with t2:
-    st.caption("The full 21-question checklist, run by Claude on the top 50. Sorted the way your Dec 9 screen was: rating, then base case plus conviction, then bull case.  Filters don't apply here.")
+    st.caption("The full 21-question checklist, run by Claude on the top 50 and your watchlist. Sorted the way your Dec 9 screen was: rating, then base case plus conviction, then bull case.  Filters don't apply here.")
     q = pd.read_csv(D / "value_queue.csv", keep_default_na=False)
     y = d[d.symbol.isin(q.symbol)].copy()
+    y["list"] = y.symbol.map(q.set_index("symbol")["list"]) if "list" in q else "Top 50"
     y["o"] = y.value_rating.map({k: i for i, k in enumerate(ORDER)}).fillna(9)
     y["base"], y["bull"] = pd.to_numeric(y.base, errors="coerce"), pd.to_numeric(y.bull, errors="coerce")
     y["order"] = y.base + y.conviction.map({"A": .15, "A-": .10, "B+": .05, "B": 0, "B-": -.05, "C+": -.10}).fillna(0)
-    table(y.sort_values(["o", "order", "bull", "rank"], ascending=[True, False, False, True]), ["symbol", "name", "value_rating", "base", "bull", "conviction", "yes_count", "rank", "summary", "value_date"], "value")
+    table(y.sort_values(["o", "order", "bull", "rank"], ascending=[True, False, False, True]), ["symbol", "name", "value_rating", "base", "bull", "conviction", "yes_count", "five_year", "rank", "list", "summary", "value_date"], "value")
+    st.caption(f"To change your watchlist, edit [data/watchlist.csv](https://github.com/{secret('REPO') or 'ethano1323/Stock-Rankings'}/edit/main/data/watchlist.csv): one ticker per line. Changes count from the next run.")
     if y.value_rating.isna().all():
         st.info("No checklists yet.")
 with t3:
@@ -175,6 +177,17 @@ with t5:
         st.caption("Price only, equal amounts in each stock. A few weeks or months says little about a 5-year goal.")
     else:
         st.info("Starts with the second ranking.")
+    st.subheader("Is the 5-year estimate better than the score?")
+    p = D / "estimate_log.csv"
+    log = pd.read_csv(p) if p.exists() else pd.DataFrame(columns=["symbol", "date", "five_year", "score", "used_to_design"])
+    m = log[log.used_to_design == "no"].merge(d[["symbol", "base", "value_date"]], on="symbol")
+    m["base"] = pd.to_numeric(m.base, errors="coerce")
+    m = m[m.base.notna() & (m.value_date.fillna("") >= m.date)].sort_values("date").drop_duplicates("symbol", keep="last")
+    if len(m) >= 20:
+        r = lambda c: m[c].rank().corr(m.base.rank())
+        st.write(f"On {len(m)} newly checked stocks, the match with the checklist's base case (1.0 is perfect) is **{r('five_year'):.2f}** for the estimate and **{r('score'):.2f}** for the score.")
+    else:
+        st.write(f"{len(m)} of the 20 new checklists needed so far. The 65 stocks used to design the estimate don't count.")
 with t6:
     st.markdown("""
 Built on your Dec 9, 2026 market screen.
@@ -200,6 +213,10 @@ Built on your Dec 9, 2026 market screen.
 | 5% | Odds of 2.1x: how often similar companies grew as fast as this one needs (19,018 past cases) |
 
 **Real forecasts.** Free data has no analyst sales forecasts for every stock, so the first ranking uses estimates. Those are about right on average but usually too high for the top-ranked stocks. Claude then looks up the real sales forecasts and forward P/Es for the top 75 and the list is re-ranked before any checklist. Forward P/E comes from analyst EPS for the next quarter and landed within about 7% of your Dec 9 sheet for the typical stock.
+
+**5-year estimate.** A simple price multiple from forward P/E, profit growth and dividends. It isn't scored yet: the Track record tab tests it on new checklists.
+
+**Left out.** Companies being bought out for cash, once Claude has confirmed the deal.
 
 **Speculative score.** 40% sales growth vs. what's needed, 20% improving margins, 20% years of cash (zero if debt is high), 20% dilution.
 

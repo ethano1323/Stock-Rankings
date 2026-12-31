@@ -22,12 +22,10 @@ def main():
             S.stop("these forward P/Es look wrong or have no market_cap_b: " + ", ".join(bad))
     for c in ("missed", "trends", "alerts"):
         d[c] = d[c].fillna("")
+    d["buyout"] = d.symbol.isin(RUN.buyouts(today)[0])
     d = R.score(d, fc, pd.Timestamp(today)).sort_values(["rank", "spec_rank", "market_cap"], ascending=[True, True, False], na_position="last")
     d.reindex(columns=RUN.OUT).to_csv(p, index=False, float_format="%.6g")
-    q = RUN.queue(d, pd.read_csv(S.DATA / "value_checks.csv", keep_default_na=False), today)
-    q.to_csv(S.DATA / "value_queue.csv", index=False)
-    left = RUN.forecast_queue(d, fc, today)
-    left.to_csv(S.DATA / "forecast_queue.csv", index=False)
+    q, left = RUN.save_queues(d, fc, today)
     h = S.DATA / "history" / f"{json.loads((S.DATA / 'last_run.json').read_text())['date']}.csv"          # the track record should show the final ranking
     if h.exists():
         old = pd.read_csv(h, keep_default_na=False, na_values=[""])

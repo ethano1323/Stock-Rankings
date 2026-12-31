@@ -59,6 +59,7 @@ def build(u, f, tick, facts_path):
     d["age"] = (pd.Timestamp(date.today()) - pd.to_datetime(d.data_through)).dt.days
     d["foreign"] = (d.type == "adr") | (d.standard == "IFRS") | (d.currency.fillna("USD") != "USD") | (d.files_abroad == 1)
     d = d.copy()
+    d["deal_filing"] = d.cik.map(gaps.get("deals", {}))
     d.attrs["gaps"] = gaps
     return d
 

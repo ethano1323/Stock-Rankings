@@ -1,51 +1,56 @@
-rank,symbol,name,data_through,needs_check,reason
-1,NVDA,NVIDIA,2026-10-25,no,
-2,FIX,Comfort Systems,2026-09-30,no,
-3,VRT,Vertiv,2026-09-30,no,
-4,STRL,Sterling Infrastructure,2026-09-30,no,
-5,SEZL,Sezzle Inc.,2026-09-30,no,
-6,ATAT,Atour Lifestyle,2025-12-31,no,
-7,LRCX,Lam Research Corp,2026-09-27,no,
-8,NU,Nu,2025-12-31,no,
-9,FUTU,Futu Holdings,2025-12-31,no,
-10,APH,Amphenol,2026-09-30,no,
-11,TSM,Taiwan Semiconductor Manufacturing,2025-12-31,no,
-12,ONON,On Holding,2025-12-31,no,
-13,VICR,Vicor,2026-09-30,no,
-14,ASML,ASML Holding NV,2025-12-31,no,
-15,ALAB,"Astera Labs, Inc.",2026-09-30,no,
-16,RDDT,Reddit,2026-09-30,no,
-17,EME,Emcor,2026-09-30,no,
-18,AMAT,Applied Materials,2026-10-25,no,
-19,LLY,Eli Lilly,2026-09-30,no,
-20,YOU,Clear Secure,2026-09-30,no,
-21,AVGO,Broadcom,2026-11-01,no,
-22,NVMI,Nova,2025-12-31,no,
-23,ALNY,Alnylam Pharmaceuticals,2026-09-30,no,
-24,BX,Blackstone,2026-09-30,no,
-25,ENVA,Enova International,2026-09-30,no,
-26,ANET,Arista,2026-09-30,no,
-27,CAMT,Camtek,2025-12-31,no,
-28,UBER,Uber,2026-09-30,no,
-29,RMBS,Rambus,2026-09-30,no,
-30,TGTX,TG Therapeutics,2026-09-30,no,
-31,APPF,AppFolio,2026-09-30,no,
-32,HUBS,HubSpot,2026-09-30,no,
-33,GEV,GE Vernova,2026-09-30,no,
-34,APP,AppLovin,2026-09-30,no,
-35,PODD,Insulet,2026-09-30,no,
-36,NBIX,Neurocrine,2026-09-30,no,
-37,MNDY,Monday.com,2025-12-31,no,
-38,TMDX,TransMedics Group,2026-09-30,no,
-39,HRMY,Harmony Biosciences,2026-09-30,no,
-40,LPLA,LPL Financial,2026-09-30,no,
-41,GRND,Grindr,2026-09-30,no,
-42,IESC,IES,2026-09-30,no,
-43,KLIC,Kulicke & Soffa,2026-10-03,no,
-44,HALO,Halozyme Therapeutics,2026-09-30,no,
-45,DAVE,Dave,2026-09-30,no,
-46,SE,Sea Limited,2025-12-31,no,
-47,POWL,Powell Industries,2026-09-30,no,
-48,DELL,Dell,2026-10-30,no,
-49,USLM,United States Lime & Minerals,2026-09-30,no,
-50,MPWR,Monolithic Power Systems,2026-09-30,no,
+rank,symbol,name,data_through,needs_check,reason,list
+1,NVDA,NVIDIA,2026-10-25,no,,Top 50
+2,FIX,Comfort Systems,2026-09-30,no,,Top 50
+3,VRT,Vertiv,2026-09-30,no,,Top 50
+4,STRL,Sterling Infrastructure,2026-09-30,no,,Top 50
+5,SEZL,Sezzle Inc.,2026-09-30,no,,Top 50
+6,ATAT,Atour Lifestyle,2025-12-31,no,,Top 50
+7,LRCX,Lam Research Corp,2026-09-27,no,,Top 50
+8,NU,Nu,2025-12-31,no,,Top 50
+9,FUTU,Futu Holdings,2025-12-31,no,,Top 50
+10,APH,Amphenol,2026-09-30,no,,Top 50
+11,TSM,Taiwan Semiconductor Manufacturing,2025-12-31,no,,Top 50
+12,ONON,On Holding,2025-12-31,no,,Top 50
+13,VICR,Vicor,2026-09-30,no,,Top 50
+14,ASML,ASML Holding NV,2025-12-31,no,,Top 50
+15,ALAB,"Astera Labs, Inc.",2026-09-30,no,,Top 50
+16,RDDT,Reddit,2026-09-30,no,,Top 50
+17,EME,Emcor,2026-09-30,no,,Top 50
+18,AMAT,Applied Materials,2026-10-25,no,,Top 50
+19,LLY,Eli Lilly,2026-09-30,no,,Top 50
+20,YOU,Clear Secure,2026-09-30,no,,Top 50
+21,AVGO,Broadcom,2026-11-01,no,,Top 50
+22,NVMI,Nova,2025-12-31,no,,Top 50
+23,ALNY,Alnylam Pharmaceuticals,2026-09-30,no,,Top 50
+24,BX,Blackstone,2026-09-30,no,,Top 50
+25,ENVA,Enova International,2026-09-30,no,,Top 50
+26,ANET,Arista,2026-09-30,no,,Top 50
+27,CAMT,Camtek,2025-12-31,no,,Top 50
+28,UBER,Uber,2026-09-30,no,,Top 50
+29,RMBS,Rambus,2026-09-30,no,,Top 50
+30,TGTX,TG Therapeutics,2026-09-30,no,,Top 50
+31,APPF,AppFolio,2026-09-30,no,,Top 50
+32,HUBS,HubSpot,2026-09-30,no,,Top 50
+33,GEV,GE Vernova,2026-09-30,no,,Top 50
+34,APP,AppLovin,2026-09-30,no,,Top 50
+35,PODD,Insulet,2026-09-30,no,,Top 50
+36,NBIX,Neurocrine,2026-09-30,no,,Top 50
+37,MNDY,Monday.com,2025-12-31,no,,Top 50
+38,TMDX,TransMedics Group,2026-09-30,no,,Top 50
+39,HRMY,Harmony Biosciences,2026-09-30,no,,Top 50
+40,LPLA,LPL Financial,2026-09-30,no,,Top 50
+41,GRND,Grindr,2026-09-30,no,,Top 50
+42,IESC,IES,2026-09-30,no,,Top 50
+43,KLIC,Kulicke & Soffa,2026-10-03,no,,Top 50
+44,HALO,Halozyme Therapeutics,2026-09-30,no,,Top 50
+45,DAVE,Dave,2026-09-30,no,,Top 50
+46,SE,Sea Limited,2025-12-31,no,,Top 50
+47,POWL,Powell Industries,2026-09-30,no,,Top 50
+48,DELL,Dell,2026-10-30,no,,Top 50
+49,USLM,United States Lime & Minerals,2026-09-30,no,,Top 50
+50,MPWR,Monolithic Power Systems,2026-09-30,no,,Top 50
+57,META,Meta Platforms,2026-09-30,no,,Watchlist
+63,TOST,Toast,2026-09-30,no,,Watchlist
+67,GOOGL,Alphabet Class A,2026-09-30,no,,Watchlist
+70,MELI,MercadoLibre,2026-09-30,no,,Watchlist
+98,RJF,Raymond James,2026-09-30,no,,Watchlist

@@ -1,7 +1,9 @@
 """Downloads: Robinhood (stock list, sector, market cap) and the SEC (financial filings)."""
 import json, os, re, sys, time
 from pathlib import Path
+from datetime import date, timedelta
 import pandas as pd, requests
+import config as C
 
 RH = "https://api.robinhood.com"
 DATA = Path("data")
@@ -152,7 +154,8 @@ def fill_gaps(have, since):
     import financials as F
     cache_file = DATA / "filled.json"
     cache = json.loads(cache_file.read_text()) if cache_file.exists() else {}
-    keep, extra, st = {}, {}, dict(found=0, filled=0, unread=[], unchecked=0)
+    keep, extra, st = {}, {}, dict(found=0, filled=0, unread=[], unchecked=0, deals={})
+    deal_since = str(date.today() - timedelta(C.DEAL_DAYS))
     for i, (cik, got) in enumerate(sorted(have.items())):
         if i % 250 == 0:
             print(f"   checking for missing filings: {i:,} of {len(have):,}", flush=True)
@@ -164,6 +167,8 @@ def fill_gaps(have, since):
             continue
         for j, form in enumerate(q["form"]):
             accn = q["accessionNumber"][j]
+            if form.split("/")[0] in C.DEAL_FORMS and q["filingDate"][j] >= deal_since and cik not in st["deals"]:
+                st["deals"][cik] = f"{form} {q['filingDate'][j]}"
             if form not in ("10-K", "10-Q", "20-F", "40-F") or q["filingDate"][j] < since or accn in got:
                 continue
             st["found"] += 1

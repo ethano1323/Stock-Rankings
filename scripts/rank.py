@@ -215,6 +215,15 @@ def use_forecasts(d, fc, today):
     return d
 
 
+def five_year(d):
+    """A simple 5-year price multiple from forward P/E, profit growth and dividends. On 65 checklists it tracked the base case better than the score did (0.35 vs. 0.15), so it's being tested, not scored."""
+    g, pe = d.forward_eps_growth.clip(.02, .4), d.forward_pe.where(d.forward_pe > 0)
+    m = 1.0
+    for i in range(4):
+        m = m * (1 + g + (C.EST_GROWTH - g) * (i + 1) / 4)
+    return m * (pe + C.EST_PE) / 2 / pe + 5 * col(d, "dividend_yield").fillna(0).clip(0, 6) / 100
+
+
 def score(d, forecasts=None, today=None):
     """Ethan's Dec 9 gates, then the weighted score. Uses only columns saved in rankings.csv, so new forecasts can re-rank without a download."""
     d = use_forecasts(d.copy(), forecasts, today or pd.Timestamp.today().normalize())
@@ -231,7 +240,8 @@ def score(d, forecasts=None, today=None):
              ("free cash flow", (col(big, "fcf") > 0) | fin | (big.kind == "REIT")),
              ("PEG over 3", big.peg <= C.GATE_PEG), ("forward P/E", (big.forward_pe > 0) & (big.forward_pe <= C.GATE_FORWARD_PE)),
              ("commodity or memory", ~(ind.map(lambda x: any(w in x for w in C.CYCLICAL)) | big.symbol.isin(C.MEMORY))),
-             ("too few checklist answers", big.answered >= C.MIN_CANDIDATE_ANSWERS)]
+             ("too few checklist answers", big.answered >= C.MIN_CANDIDATE_ANSWERS),
+             ("being bought out", ~big.buyout.fillna(False).astype(bool) if "buyout" in big else pd.Series(True, index=big.index))]
     miss = pd.Series("", index=big.index)
     for n, ok in gates:
         miss = miss.where(ok.fillna(False).astype(bool), miss + n + "|")
@@ -242,7 +252,8 @@ def score(d, forecasts=None, today=None):
     for k, v in parts.items():
         big["s_" + k] = v
     big["score"] = sum(w * parts[k].fillna(35) for k, w in C.WEIGHTS.items()).where(core)
-    for c in ["peg", "missed", "candidate", "score"] + ["s_" + k for k in C.WEIGHTS]:
+    big["five_year"] = five_year(big).where(core)
+    for c in ["peg", "missed", "candidate", "score", "five_year"] + ["s_" + k for k in C.WEIGHTS]:
         d[c] = big[c].reindex(d.index)
     d["candidate"] = d.candidate.fillna(False).astype(bool)
     d["rank"] = (d.score + 1000 * d.candidate).rank(ascending=False, method="first")
@@ -307,7 +318,7 @@ def rank(d, forecasts=None):
     d["spec_rank"] = d.spec_score.rank(ascending=False, method="first")
     topcap = d[~d.duplicate].market_cap.rank(ascending=False) <= C.TOP_N_FLAG
     F = [("Top 25 size", topcap.reindex(d.index, fill_value=False)), ("Foreign filer", d.foreign), ("One-time gain trimmed", d.gain_trimmed), ("Profit spike trimmed", d.spike_trimmed), ("One-time charge smoothed", d.charge_smoothed), ("Heavy investment", d.heavy), ("Cyclical", d.cyclical), ("High debt", d.high_debt), ("No analyst estimate", d.no_estimate & d.net_income.notna()), ("China or Hong Kong", d.country.isin(["CN", "HK"])), ("Share count unknown", d.share_growth.isna() & d.net_income.notna()),
-         ("P/E from Robinhood", d.pe_from_robinhood & (d.currency == "USD") & (d.net_income > 0) & (d.pe_ratio > 0)), ("Few checklist answers", d.answered < C.MIN_ANSWERS)]
+         ("P/E from Robinhood", d.pe_from_robinhood & (d.currency == "USD") & (d.net_income > 0) & (d.pe_ratio > 0)), ("Few checklist answers", d.answered < C.MIN_ANSWERS), ("Merger filing", d.deal_filing.notna() if "deal_filing" in d else pd.Series(False, index=d.index))]
     d["alerts"] = ""
     for n, m in F:
         d["alerts"] = d["alerts"].where(~m.fillna(False).astype(bool), d["alerts"] + n + "|")
