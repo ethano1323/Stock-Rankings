@@ -12,7 +12,7 @@ rank,symbol,name,data_through,needs_check,reason
 11,ONON,On Holding,2025-12-31,no,rating rules changed
 12,NU,Nu,2025-12-31,no,rating rules changed
 13,LRCX,Lam Research Corp,2026-09-27,no,rating rules changed
-14,APH,Amphenol,2026-09-30,yes,rating rules changed
+14,APH,Amphenol,2026-09-30,no,rating rules changed
 15,HG,Hamilton Insurance Group,2026-09-30,yes,rating rules changed
 16,GCT,GigaCloud Technology,2026-09-30,yes,rating rules changed
 17,SEZL,Sezzle Inc.,2026-09-30,yes,rating rules changed
