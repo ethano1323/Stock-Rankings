@@ -108,10 +108,11 @@ def table(x, cols, key):
         x[c] = x[c] * 100
     for c in ("alerts", "trends", "missed"):
         x[c] = x[c].str.replace("|", ", ", regex=False)
+    x["forecast"] = x.forecast_date.map(lambda v: "Real" if isinstance(v, str) and v else "Estimate")
     x["passed"] = [f"{int(a)}/{int(b)}" if pd.notna(b) else "" for a, b in zip(x.yes, x.answered)]
     x["move"] = [("new" if pd.isna(o) else f"{int(o - r):+d}" if o != r else "-") if pd.notna(r) else "" for o, r in zip(x.old_rank, x["rank"])]
     N, T = st.column_config.NumberColumn, st.column_config.TextColumn
-    cfg = dict(forward_growth=N("Fwd sales growth", format="%.0f%%", help="Estimated from the newest sales growth and the 3-year pace"), revenue_growth_3y=N("Sales 3-yr", format="%.0f%%"),
+    cfg = dict(forward_growth=N("Fwd sales growth", format="%.0f%%", help="Analysts' forecast where the Forecast column says Real, otherwise the ranker's own estimate, which tends to run high"), forecast=T("Forecast", help="Real = looked up from analysts"), revenue_growth_3y=N("Sales 3-yr", format="%.0f%%"),
                forward_pe=N("Fwd P/E", format="%.0f", help="From analyst EPS estimates for the next quarter"), peg=N("PEG", format="%.1f"), returns=N("ROIC/ROE", format="%.0f%%"), missed=T("Gate missed"),
                base=N("Base 5-yr", format="%.1fx"), bull=N("Bull 5-yr", format="%.1fx"), conviction=T("Conviction"), rank=N("Rank", format="%d"), spec_rank=N("Rank", format="%d"), move=T("Move", help="Change since the last ranking; new = wasn't in the top 100"), symbol=T("Ticker"), name=T("Company"), score=N("Score", format="%.0f"),
                spec_score=N("Score", format="%.0f"), value_rating=T("/value"), odds=N("Odds of 2.1x", format="%.0f%%", help="How often similar companies grew as fast as this stock needs. A rough guide, not a forecast"), needed_growth=N("Growth needed", format="%.0f%%"),
@@ -121,27 +122,27 @@ def table(x, cols, key):
     st.dataframe(x[cols], column_config=cfg, hide_index=True, width="stretch", height=min(38 * (len(x) + 1), 800), key=key)
 
 
-t1, t2, t3, t4, t5, t6 = st.tabs(["Rankings", "Top 25 checklist", "Speculative", "All stocks", "Track record", "How it works"])
+t1, t2, t3, t4, t5, t6 = st.tabs(["Rankings", "Top 50 checklist", "Speculative", "All stocks", "Track record", "How it works"])
 core = keep(d[d["rank"].notna()]).sort_values("rank")
 with t1:
     st.caption("Stocks that pass every gate rank first. The rest follow, with the gate they missed.")
     n = st.radio("Show", ["Top 20", "Top 50", "Top 100", "All"], horizontal=True, label_visibility="collapsed")
     x = core if n == "All" else core.head(int(n.split()[1]))
-    table(x, ["rank", "move", "symbol", "name", "score", "value_rating", "forward_growth", "revenue_growth_3y", "forward_pe", "peg", "returns", "odds", "passed", "market_cap", "sector", "industry", "alerts", "trends", "why"], "core")
+    table(x, ["rank", "move", "symbol", "name", "score", "value_rating", "forward_growth", "forecast", "revenue_growth_3y", "forward_pe", "peg", "returns", "odds", "passed", "market_cap", "sector", "industry", "alerts", "trends", "why"], "core")
     st.download_button("Download this table", x.to_csv(index=False), "rankings.csv")
     if len(x):
         s = st.selectbox("Look closer", x.symbol, format_func=lambda k: f"{k}: {x.set_index('symbol').name[k]}")
         r = x[x.symbol == s].iloc[0]
         a, b, c, e = st.columns(4)
         a.metric("Score", f"{r.score:.0f}"); b.metric("Forward P/E", "n/a" if pd.isna(r.forward_pe) else f"{r.forward_pe:.0f}"); c.metric("PEG", "n/a" if pd.isna(r.peg) else f"{r.peg:.1f}"); e.metric("Odds of 2.1x", "n/a" if pd.isna(r.odds) else f"{r.odds * 100:.0f}%")
-        parts = {"Forward sales growth (25%)": r.s_forward, "PEG (20%)": r.s_peg, "Checklist data (20%)": r.s_checklist, "ROIC or ROE (15%)": r.s_returns, "3-year sales growth (10%)": r.s_growth, "Odds of 2.1x (10%)": r.s_odds}
+        parts = {"Checklist data (30%)": r.s_checklist, "Forward sales growth (20%)": r.s_forward, "PEG (20%)": r.s_peg, "Lasting edge (15%)": r.s_durability, "ROIC or ROE (5%)": r.s_returns, "3-year sales growth (5%)": r.s_growth, "Odds of 2.1x (5%)": r.s_odds}
         st.dataframe(pd.DataFrame([{"Score part": k, "Points out of 100": None if pd.isna(v) else round(v)} for k, v in parts.items()]), hide_index=True, width="stretch")
         if r.missed:
             st.warning("Missed: " + r.missed.replace("|", ", "))
         st.write(r.why + ".")
         st.dataframe(pd.DataFrame([dict(Question=t, Score=None if pd.isna(r[k]) else round(r[k]), Result="No data" if pd.isna(r[k]) else "Yes" if r[k] >= 60 else "No") for k, t in QTEXT.items()]), hide_index=True, width="stretch")
 with t2:
-    st.caption("The full 21-question checklist, run by Claude on the top 25. Sorted the way your Dec 9 screen was: rating, then base case plus conviction, then bull case.  Filters don't apply here.")
+    st.caption("The full 21-question checklist, run by Claude on the top 50. Sorted the way your Dec 9 screen was: rating, then base case plus conviction, then bull case.  Filters don't apply here.")
     q = pd.read_csv(D / "value_queue.csv", keep_default_na=False)
     y = d[d.symbol.isin(q.symbol)].copy()
     y["o"] = y.value_rating.map({k: i for i, k in enumerate(ORDER)}).fillna(9)
@@ -180,7 +181,7 @@ Built on your Dec 9, 2026 market screen.
 
 **1. Basic screen.** $2B+ market cap, $5M+ traded daily, 3+ years of filings, profitable, forward P/E of 60 or less, and share count growing 4% or less over the last year (10% for REITs).
 
-**2. Your quant gates.** Stocks that pass all of these rank first, and the best 25 get the full checklist:
+**2. Your quant gates.** Stocks that pass all of these rank first, and the best 50 with a real analyst forecast get the full checklist:
 - 3-year sales growth of 8%+ with forward growth of 10%+, or forward growth of 15%+
 - 3-year sales growth and ROIC (ROE for financials) around or above the industry's middle
 - Positive free cash flow (not applied to financials or REITs)
@@ -190,14 +191,15 @@ Built on your Dec 9, 2026 market screen.
 **3. Score.**
 | Weight | Part |
 |---|---|
-| 25% | Forward sales growth |
+| 30% | Checklist data: 11 of your 21 questions |
+| 20% | Forward sales growth |
 | 20% | PEG |
-| 20% | Checklist data: 11 of your 21 questions |
-| 15% | ROIC or ROE |
-| 10% | 3-year sales growth |
-| 10% | Odds of 2.1x: how often similar companies grew as fast as this one needs (19,018 past cases) |
+| 15% | Lasting edge: returns that held up in the worst year, margins close to their usual level, and gross margin vs. rivals, over 4-6 years |
+| 5% | ROIC or ROE |
+| 5% | 3-year sales growth |
+| 5% | Odds of 2.1x: how often similar companies grew as fast as this one needs (19,018 past cases) |
 
-**Forward numbers are estimates.** Forward P/E comes from analyst EPS for the next quarter and landed within about 7% of your Dec 9 sheet for the typical stock. Forward sales growth is rougher, because free data has no analyst sales forecasts. The checklist run looks up the real ones.
+**Real forecasts.** Free data has no analyst sales forecasts for every stock, so the first ranking uses estimates, which tend to run high. Claude then looks up the real forecasts for the top 75 and the list is re-ranked before any checklist. Forward P/E comes from analyst EPS for the next quarter and landed within about 7% of your Dec 9 sheet for the typical stock.
 
 **Speculative score.** 40% sales growth vs. what's needed, 20% improving margins, 20% years of cash (zero if debt is high), 20% dilution.
 

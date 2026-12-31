@@ -2,9 +2,9 @@ name: Stock data
 on:
   workflow_dispatch:
   schedule:
-    - cron: "15 8 * * 1,5"
+    - cron: "15 8 * * 1"
       timezone: "America/Chicago"
-    - cron: "43 8 * * 1,5"
+    - cron: "43 8 * * 1"
       timezone: "America/Chicago"
 permissions:
   contents: write

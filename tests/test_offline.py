@@ -150,8 +150,28 @@ if __name__ == "__main__":
     qd = pd.read_csv("data/value_queue.csv"); assert len(qd) == 0        # neither made-up stock is a candidate
     # a checked stock isn't repeated until earnings or 30 days
     t = date.today(); vc = pd.DataFrame([dict(symbol="A", date=str(t), data_through="x", rules=C.VALUE_RULES), dict(symbol="B", date=str(t), data_through="old", rules=C.VALUE_RULES), dict(symbol="E", date=str(t - timedelta(31)), data_through="x", rules=C.VALUE_RULES), dict(symbol="R", date=str(t), data_through="x", rules="")])
-    z = RUN.queue(pd.DataFrame([dict(rank=i + 1, symbol=k, name=k, data_through="x", candidate=k != "Z") for i, k in enumerate("AZBENR")]), vc, t)
-    assert z.needs_check.tolist() == ["no", "yes", "yes", "yes", "yes"] and "Z" not in set(z.symbol) and z.reason.iloc[-1] == "rating rules changed", z
+    z = RUN.queue(pd.DataFrame([dict(rank=i + 1, symbol=k, name=k, data_through="x", candidate=k != "Z", forecast_date=None if k == "U" else str(t)) for i, k in enumerate("AZBENRU")]), vc, t)
+    assert z.needs_check.tolist() == ["no", "yes", "yes", "yes", "yes"] and not {"Z", "U"} & set(z.symbol) and z.reason.iloc[-1] == "rating rules changed", z
+    # lasting edge: steady high returns beat a one-year boom; too little history isn't scored
+    yrs_ = lambda m, n=6: {**{f"revenue_y{i}": 100. for i in range(n)}, **{f"ebit_y{i}": m[i] for i in range(n)}, **{f"equity_y{i}": 80. for i in range(n)}, **{f"cost_y{i}": 60. for i in range(n)}}
+    dd = pd.DataFrame([dict(kind="Regular", industry="I", sector="T", revenue=100., ebit=25., net_income=20., **yrs_([25.] * 6)), dict(kind="Regular", industry="I", sector="T", revenue=100., ebit=25., net_income=20., **yrs_([25., 6, 5, 5, 4, 5])),
+                       dict(kind="Regular", industry="I", sector="T", revenue=100., ebit=25., net_income=20., **yrs_([25.] * 3, 3))])
+    u_ = RK.durability(dd, RK.Peers(dd)); assert u_[0] > u_[1] + 40 and pd.isna(u_[2]), u_.tolist()
+    # real forecasts: replace the estimate, move PEG, fail the growth gate when too low, expire, and can be redone without a download
+    import rerank
+    sc = pd.DataFrame([dict(symbol=k, status="CORE", market_cap=1e10, net_income=1e9, sector="T", industry="I", kind="Regular", type="stock", returns=.3, fcf=1e9, revenue_growth_3y=.2, forward_growth=.3, forward_eps_growth=.25, forward_pe=20., answered=11, yes=8, checklist=c_, durability=60., odds=.3, **{q_: 70. for q_ in RK.QTEXT}) for k, c_ in (("HI", 60.), ("LOW", 90.), ("OLD", 50.))])
+    fc = pd.DataFrame([dict(symbol="HI", sales_growth=.5, eps_growth=.4, date=str(t)), dict(symbol="LOW", sales_growth=.04, eps_growth=None, date=str(t)), dict(symbol="OLD", sales_growth=.01, eps_growth=None, date=str(t - timedelta(200)))])
+    s0, s1 = RK.score(sc).set_index("symbol"), RK.score(sc, fc).set_index("symbol")
+    assert s0["rank"]["LOW"] == 1 and s1["rank"]["HI"] == 1 and s1.missed["LOW"] == "sales growth" and s1.candidate["OLD"] and pd.isna(s1.forecast_date["OLD"])
+    near(s1.peg["HI"], .5); near(s1.forward_growth["OLD"], .3); near(RK.score(s1.reset_index()).forward_growth[0], .3); near(sum(C.WEIGHTS.values()), 1)
+    fc0 = pd.DataFrame([dict(symbol="GOOD", date=str(t), data_through="x", sales_growth=.2, eps_growth=.2, source="s"), dict(symbol="EURO", date=str(t), data_through="x", sales_growth=.02, eps_growth=.2, source="s")])
+    fc0.to_csv("data/forecasts.csv", index=False); rerank.main(); r2 = pd.read_csv("data/rankings.csv").set_index("symbol")
+    near(r2.forward_growth["GOOD"], .2); assert r2["rank"]["GOOD"] == 1 and list(r2.columns) == list(r.columns) and r2.forecast_date["GOOD"] == str(t)
+    before_ = Path("data/rankings.csv").read_text(); rerank.main(); assert Path("data/rankings.csv").read_text() == before_          # running it twice changes nothing
+    pd.concat([fc0, pd.DataFrame([dict(symbol="BAD", date=str(t), data_through="x", sales_growth=24.)])]).to_csv("data/forecasts.csv", index=False)
+    try: rerank.main(); raise AssertionError("24 accepted as a growth rate")
+    except SystemExit: pass
+    fc0.to_csv("data/forecasts.csv", index=False)
     S.robinhood_list = lambda: None                                    # Robinhood down: backup list is used
     RUN.main(); assert "saved backup" in Path("reports/data_check.md").read_text() and json.loads(Path("data/last_run.json").read_text())["backup"]
     os.environ["EVENT"] = "schedule"; before = Path("data/last_run.json").stat().st_mtime_ns; RUN.main()
