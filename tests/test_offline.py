@@ -149,7 +149,7 @@ if __name__ == "__main__":
     assert r["rank"].notna().sum() == 2 and r.spec_rank.notna().sum() == 1 and "Foreign filer" in r.loc["EURO"].alerts
     qd = pd.read_csv("data/value_queue.csv"); assert len(qd) == 0        # neither made-up stock is a candidate
     # a checked stock isn't repeated until earnings or 30 days
-    t = date.today(); vc = pd.DataFrame([dict(symbol="A", date=str(t), data_through="x", rules=3), dict(symbol="B", date=str(t), data_through="old", rules=3), dict(symbol="E", date=str(t - timedelta(31)), data_through="x", rules=3), dict(symbol="R", date=str(t), data_through="x", rules="")])
+    t = date.today(); vc = pd.DataFrame([dict(symbol="A", date=str(t), data_through="x", rules=C.VALUE_RULES), dict(symbol="B", date=str(t), data_through="old", rules=C.VALUE_RULES), dict(symbol="E", date=str(t - timedelta(31)), data_through="x", rules=C.VALUE_RULES), dict(symbol="R", date=str(t), data_through="x", rules="")])
     z = RUN.queue(pd.DataFrame([dict(rank=i + 1, symbol=k, name=k, data_through="x", candidate=k != "Z") for i, k in enumerate("AZBENR")]), vc, t)
     assert z.needs_check.tolist() == ["no", "yes", "yes", "yes", "yes"] and "Z" not in set(z.symbol) and z.reason.iloc[-1] == "rating rules changed", z
     S.robinhood_list = lambda: None                                    # Robinhood down: backup list is used
