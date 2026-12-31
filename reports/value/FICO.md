@@ -1,48 +1,57 @@
 /value Fair Isaac (FICO) — Stock
+Checked 2026-12-30 | price $605.50 | market cap $12.9B | data through 2026-09-30
 
-Checked 2026-12-30 (US Central). Financials through 2026-09-30. Clear yes answers: 6 of 21. "Partial" does not count as a yes.
+REAL FORWARD NUMBERS
+────────────────────
+- Sales: $2.53B in fiscal 2026 (+27%). Consensus $2.6B for fiscal 2027 (about +3%), $2.7B for 2028 and $2.9B for 2029, about 5% a year [1]. The company gave no fiscal 2027 guidance [2].
+- EPS (GAAP): $36.32 in fiscal 2026. Consensus $37.74 for 2027 (+4%), $42.63 for 2028 (+13%) and $49.45 for 2029 (+16%) [1].
+- Forward P/E: 16.0x fiscal 2027. PEG: 2.2 [1].
+- Shares: -5.7% over the last year (SEC data in the ranker).
+- Gates: FAILS the sales growth gate. Real forward growth is about 3-5%, below the 10% needed, and far below the ranker's 19% estimate. PEG, P/E, shares and free cash flow ($1.03B) pass.
 
 CHECKLIST RESULTS
 ─────────────────
-1. **Industrial growth room** → **Partial.** Software is growing quickly, but the mortgage score market is cyclical: mortgage score volumes fell high single digits last quarter.
-2. **Market share growth** → **Partial.** Its financials still beat peers (FCF margin 42% vs 17% at Equifax and 18% at TransUnion). But VantageScore reached about 5.6% of Fannie/Freddie originations in August, almost all from Rocket and UWM.
-3. **International expansion potential** → **Partial.** The software sells worldwide, but the prized scores business is mainly a US product. An international revenue split was not found.
-4. **Adjacent market entry** → **Yes.** Platform software recurring revenue rose 72% to $453M (mid-40s % excluding migrations), showing it can win beyond scores.
-5. **Product/service timelessness** → **Partial.** Lenders will still need credit scores in 10 years. Whether they need this one at this price is now an open question.
-6. **Continuous improvement** → **Yes.** FICO 10T now has 84 adopting lenders, up from 70, and Platform net retention is 156%.
-7. **R&D commitment** → **Partial.** R&D spending figures were not found this run.
-8. **R&D → profitability** → **Partial.** Revenue has grown about 19% a year for three years, and adjusted operating margin rose to 61% from 54%. Much of that came from price increases, not only R&D.
-9. **Forward-thinking management** → **Partial.** The Platform shift was forward-looking. On mortgage pricing, management is reacting: the $10 flat-price program answers VantageScore.
-10. **Management hunger** → **Partial.** It is restructuring toward AI and distribution ($27M charge) and reportedly cutting 15% of staff. That is as much defense as drive.
-11. **Economic value creation** → **Yes.** ROIC 86%, net margin 33%, FCF margin 42%.
-12. **Growth generates cash** → **Yes.** Fiscal 2026 free cash flow rose 40% to $1.03B on $2.54B of revenue.
-13. **Durable profit margins** → **Partial.** Margins are at record levels, but they rest on mortgage prices that regulators are targeting. Mortgage originations revenue rose 72% while volumes fell.
-14. **Dilution discipline** → **Yes.** Share count has been shrinking about 3% a year.
-15. **Capital allocation** → **No.** It spent about $3.05B on buybacks in fiscal 2026, close to a quarter of today's market value. The stock is near its low for the year at about $605. Debt rose to $4.92B from $2.66B, and buybacks are now paused.
-16. **Executive honesty** → **Partial.** Management openly withheld guidance and gave its reasons. It also said it will stop disclosing mortgage pricing terms, right when investors need them most.
-17. **Elite talent attraction** → **Partial.** No notable senior hires were found.
-18. **Customer satisfaction** → **No.** Customers are unhappy with pricing, and the FHFA director has publicly criticized FICO's costs. The company set aside $65M for a proposed antitrust settlement over Scores.
-19. **Moat depth** → **Partial.** Decades of lender habit are hard to replace, but VantageScore 4.0 is now accepted in the same mortgage channel at 99 cents from TransUnion versus $10 wholesale.
-20. **Competitive advantage growth** → **No.** The moat is narrowing. A single pricing grid removed the edge that favored FICO, and FHA accepts VantageScore from January 1, 2027.
-21. **Distinct advantage** → **Yes.** Yes, but weakening: it is the industry-standard score, built into lender systems and investor models.
+1. Industrial growth room → N. Consensus sales growth is about 5% a year, below the 8% bar.
+2. Market share growth → N. Rival VantageScore is estimated at about 35% of mortgage credit pulls in Q3 and 5.6% of Fannie and Freddie loan volume in August [3]. FICO had this market to itself.
+3. International expansion → L. Software sells abroad, but the valuable scores business is mainly American.
+4. Adjacent market entry → Y. Its software platform's recurring revenue grew 72%, with 156% net retention [2].
+5. Product timelessness → L. Credit scoring will last, but which score lenders use is now an open question.
+6. Continuous improvement → L. The newer 10T score is finally being rolled out, partly because of competition.
+7. R&D commitment → N. R&D was $51.8M last quarter, flat on the year and about 8% of sales [2].
+8. R&D to profitability → L. Recent growth came mostly from raising score prices, not from new products.
+9. Forward-thinking management → L. The software shift is sound, but years of steep price rises helped bring in the competition.
+10. Management hunger → L. It is cutting about 15% of staff and reworking prices, mostly in response to pressure [4].
+11. Economic value creation → Y. 50% operating margin and 86% return on invested capital.
+12. Growth generates cash → Y. Free cash flow rose 40% to $1.03B [2].
+13. Durable margins → L. Gross margin is 86%, but pricing power in mortgages, 58% of score revenue, is being tested [4].
+14. Dilution discipline → Y. The share count fell 5.7%.
+15. Capital allocation → N. It spent $3.05B on buybacks in fiscal 2026 while long-term debt rose from $2.66B to $4.92B [2]. The stock is now far below its $1,859 high, and buybacks are paused [4].
+16. Executive honesty → L. Management openly declined to guide, but would not say whether the average score price is rising [4].
+17. Elite talent attraction → L. No notable outside hire was found, and the company is cutting staff.
+18. Customer satisfaction → N. Lenders are moving to the $0.99 rival, and FICO set aside $65M for a proposed antitrust settlement [3].
+19. Moat depth → L. Decades of use in lending rules make it sticky outside mortgages. In mortgages, regulators have now approved a rival.
+20. Competitive advantage growth → N. The moat narrowed when the regulator put both scores on one pricing table in September [4].
+21. Distinct advantage → Y. FICO is still the standard score across US lending, investors and regulators.
 
 ─────────────────
-**OVERALL POSITION: Hold**
+5-YEAR MATH: Consensus fiscal 2029 EPS of $49.45, cut 10% to $44.50 for further mortgage losses, then +8% a year for 2030 and 2031 = $51.90. At 16x (today's multiple, since growth is slow and debt is high) that is $830 / $605.50 = 1.4x base. No dividend. Bull: the full $49.45, then +15% a year = $65.40 at 23x = $1,504 = 2.5x.
+One-time items: the last quarter had a $65M legal charge and $27M of restructuring, partly offset by a $48M gain [4]. The math uses consensus future EPS, not that quarter.
+BASE: 1.4x | BULL: 2.5x | CONVICTION: B- | YES: 5/21
+DISTINCT EDGE: The default credit score in US lending. Still real, but shrinking in mortgages.
+KEY RISK: Mortgage lenders keep switching to VantageScore at $0.99 against FICO's $10. A 25% cut to 2029 EPS instead of 10% would lower the base to about 1.1x.
 
-**KEY BULL CASE:** The business converts 42% of sales to free cash flow, and the stock trades near an 8% free cash flow yield. Software is accelerating, and actual mortgage share loss has been small so far. If FICO keeps most of its mortgage volume, earnings growth and buybacks could deliver the goal.
+OVERALL POSITION: Pass for Now
 
-**KEY BEAR CASE:** The profit engine is a price umbrella that the regulator wants gone. Two large lenders already send 25% to 30% of their Fannie/Freddie loans through VantageScore. Withheld guidance, less disclosure and 3.3x net debt to EBITDA leave little room for error.
+KEY BULL CASE: This is a 50% margin business at 16x earnings, down about 64% in a year. If lenders keep FICO as the main score and software keeps growing, the price is too low.
+KEY BEAR CASE: Its best market now has a cheaper approved rival, management won't forecast the year, and debt nearly doubled to buy back stock at much higher prices.
+IDEAL FUTURE OUTLOOK: Mortgage share settles above 70%, FICO 10T is adopted, and the software platform becomes the main source of growth.
+CLOSEST COMPETITOR COMPARISON: VantageScore is owned by the credit bureaus. Equifax: sales +10%, 19% operating margin, 27x earnings. TransUnion: +12%, 19%, 53x. FICO's margins are far better, but its rivals are setting the price. (Peer figures: SEC filings via the ranker.)
 
-**IDEAL FUTURE OUTLOOK:** Mortgage pricing settles without a volume collapse, 10T becomes the standard, and Platform software grows past $1B in recurring revenue so that Scores matters less.
-
-**CLOSEST COMPETITOR COMPARISON:** TransUnion (co-owner of VantageScore): ROIC 8%, FCF margin 18%, 53x earnings. Equifax: ROIC 11%, FCF margin 17%, 27x. FICO is far more profitable and cheaper, because the market doubts those margins will last.
-
-**SOURCES**
-- Financials, ROIC, P/E, price and share-count change: `data/rankings.csv` in this repo (SEC filings; latest twelve months or latest fiscal year)
-- [FICO fiscal Q4 2026 results analysis](https://finviz.com/news/416440/fico-tops-estimates-and-software-accelerates-but-withheld-guidance-and-a-frozen-mortgage-price-cloud-the-scores-engine)
-- [Q4 call highlights](https://zacks.com/stock/news/3024569/fico-q4-26-earnings-call-highlights-pricing-uncertainty-for-fy27)
-- [Single pricing grid and stock drop](https://247wallst.com/investing/2026/09/29/fair-isaac-cant-win-for-losing-first-ai-now-competition-crushes-fico-stock/)
-- [VantageScore share at Fannie/Freddie](https://www.housingwire.com/articles/gses-broaden-vantagescore-4-0-access-rocket-uwm-dominate-volume/)
-- [Preferred Program analyst reaction](https://www.housingwire.com/articles/fico-preferred-program-analyst-reaction/)
-
+SOURCES
+[1] https://simplywall.st/stocks/us/software/nyse-fico/fair-isaac
+[2] https://investors.fico.com/static-files/9686b618-4099-4383-85c2-3da3008d2b4e
+[3] https://gazewire.com/economy/capital-markets/fico-shares-fall-61-as-mortgage-score-competition-reshapes-pricing
+[4] https://finance.yahoo.com/real-estate/articles/fico-just-stopped-giving-guidance-162305028.html
+Price, share count and unsourced ratios: SEC filings via data/rankings.csv.
+Not found: company guidance for 2027; VantageScore share of funded loans after August; independent customer ratings.
 Research tool, not personalized financial advice.
