@@ -1,16 +1,16 @@
-symbol,date,data_through,rating,yes_count,summary
-HMY,2026-12-30,2026-06-30,Pass for Now,7,"Record year came from the gold price, not output. It has the highest costs of five miners compared, falling grades, and gold is down 17%."
-NWG,2026-12-30,2025-12-31,Hold,8,"A well-run bank earning 21.6% on equity at about 7.6x earnings with a 6% yield, but it's a UK-only lender with no unique edge."
-ANF,2026-12-30,2026-10-31,Hold,9,"16 straight quarters of growth and 15.5% margins, but one-time tariff refunds lift earnings and fashion has no lasting moat."
-NVDA,2026-12-30,2026-10-25,Overweight,11,"103% sales growth at about 15x earnings is a rare price, but the CEO probe, custom chips and falling margin guidance rule out a Buy."
-FICO,2026-12-30,2026-09-30,Hold,6,"Superb margins and about 14x adjusted earnings, but regulators put VantageScore on equal footing and FICO withheld 2027 guidance."
-FUTU,2026-12-30,2025-12-31,Hold,8,"Cheap at about 8x 2025 earnings with 28% account growth, but profit is flat, fees are falling and China is closing its mainland business."
-ATAT,2026-12-30,2025-12-31,Hold,8,"Fast growth from hotels plus a 61% jump in retail, but older hotels earn less per room and the product is copyable."
-HG,2026-12-30,2026-09-30,Pass for Now,5,Growth and profit lean on an outside hedge fund. Its own underwriting made just $15.5M last quarter at a 97.3% combined ratio.
-DECK,2026-12-30,2026-09-30,Hold,6,"About 9x earnings, no debt and heavy buybacks, but HOKA slowed to 7% growth while rival On grew 18%."
-WTM,2026-12-30,2026-09-30,Pass for Now,6,The 5x P/E is an illusion from an $816M one-time sale gain. Book value is up only about 3% this year.
-EME,2026-12-30,2026-09-30,Hold,10,"Backlog up 47% and margins at a record, but it's a cyclical contractor at 19x earnings with rival Comfort Systems growing faster."
-PDD,2026-12-30,2025-12-31,Pass for Now,3,"Revenue growth has stopped at 0%, Temu faces new EU penalties, and it holds about $68B of cash it doesn't return to shareholders."
-HRMY,2026-12-30,2026-09-30,Pass for Now,5,"One drug makes all the sales. A patent ruling is due by February, a stronger rival class just launched, and exclusivity ends in 2030."
-FHI,2026-12-30,2026-09-30,Pass for Now,6,"Solid and shareholder-friendly at 10x earnings, but total assets grew just 2% and money market share is slipping."
-EXEL,2026-12-30,2026-10-02,Pass for Now,11,"Excellent margins and buybacks, but one drug makes nearly all sales and generics arrive by January 2031, inside the 5-year window."
+symbol,date,data_through,rating,yes_count,base,bull,conviction,summary,rules
+HMY,2026-12-30,2026-06-30,Pass for Now,7,,,,"Record year came from the gold price, not output. It has the highest costs of five miners compared, falling grades, and gold is down 17%.",
+NWG,2026-12-30,2025-12-31,Hold,8,,,,"A well-run bank earning 21.6% on equity at about 7.6x earnings with a 6% yield, but it's a UK-only lender with no unique edge.",
+ANF,2026-12-30,2026-10-31,Hold,9,,,,"16 straight quarters of growth and 15.5% margins, but one-time tariff refunds lift earnings and fashion has no lasting moat.",
+NVDA,2026-12-30,2026-10-25,Overweight,12,1.8,3.0,B,"Sales doubling at about 8x next fiscal year's EPS; base survives a 20% profit miss. Key risk: an AI spending drop against $518B of commitments, plus DOJ and SEC probes.",3
+FICO,2026-12-30,2026-09-30,Hold,6,,,,"Superb margins and about 14x adjusted earnings, but regulators put VantageScore on equal footing and FICO withheld 2027 guidance.",
+FUTU,2026-12-30,2025-12-31,Hold,8,,,,"Cheap at about 8x 2025 earnings with 28% account growth, but profit is flat, fees are falling and China is closing its mainland business.",
+ATAT,2026-12-30,2025-12-31,Hold,8,,,,"Fast growth from hotels plus a 61% jump in retail, but older hotels earn less per room and the product is copyable.",
+HG,2026-12-30,2026-09-30,Pass for Now,5,,,,Growth and profit lean on an outside hedge fund. Its own underwriting made just $15.5M last quarter at a 97.3% combined ratio.,
+DECK,2026-12-30,2026-09-30,Hold,6,,,,"About 9x earnings, no debt and heavy buybacks, but HOKA slowed to 7% growth while rival On grew 18%.",
+WTM,2026-12-30,2026-09-30,Pass for Now,6,,,,The 5x P/E is an illusion from an $816M one-time sale gain. Book value is up only about 3% this year.,
+EME,2026-12-30,2026-09-30,Hold,10,,,,"Backlog up 47% and margins at a record, but it's a cyclical contractor at 19x earnings with rival Comfort Systems growing faster.",
+PDD,2026-12-30,2025-12-31,Pass for Now,3,,,,"Revenue growth has stopped at 0%, Temu faces new EU penalties, and it holds about $68B of cash it doesn't return to shareholders.",
+HRMY,2026-12-30,2026-09-30,Pass for Now,5,,,,"One drug makes all the sales. A patent ruling is due by February, a stronger rival class just launched, and exclusivity ends in 2030.",
+FHI,2026-12-30,2026-09-30,Pass for Now,6,,,,"Solid and shareholder-friendly at 10x earnings, but total assets grew just 2% and money market share is slipping.",
+EXEL,2026-12-30,2026-10-02,Pass for Now,11,,,,"Excellent margins and buybacks, but one drug makes nearly all sales and generics arrive by January 2031, inside the 5-year window.",
