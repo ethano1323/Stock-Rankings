@@ -1,59 +1,76 @@
 /value Comfort Systems USA (FIX) — Stock
-Checked 2026-12-30 | price $1,174.53 | market cap $41.1B | data through 2026-09-30
 
-REAL FORWARD NUMBERS
-────────────────────
-- Sales: consensus $13.72B for 2026 (+51%) and $17.05B for 2027 (+24%) [1]. Management guides to same-store growth in the mid-20% range for 2027 [2].
-- EPS: consensus $51.01 for 2026 and $65.86 for 2027, +29% [1]. (Estimates as of late October, after the Q3 report.)
-- Forward P/E: 23.0x 2026, 17.8x 2027. PEG: about 0.8 (23.0 / 29).
-- Shares: -0.5% over the last year (SEC data in the ranker).
-- Gates: all pass (3-year sales growth 30%, forward 24%, PEG 0.8, P/E 23, shares -0.5%, free cash flow $2.44B).
+Checked 2026-12-30 · data through 2026-09-30 · price used $1,174.53 · 11 of 21 Y
+
+FORWARD NUMBERS (real, not the ranker's)
+─────────────────
+| Item | Figure | Gate |
+|---|---|---|
+| Forward sales growth (2027) | 24.3% ($13.72B to $17.05B) ([Yahoo consensus](https://finance.yahoo.com/quote/FIX/analysis/), late October) | Pass |
+| Next-year EPS growth | 29.1% ($51.01 to $65.86) (same source) | Pass |
+| Forward P/E | 23.0x 2026, 17.8x 2027 | Pass |
+| PEG | about 0.8 (23.0 / 29.1) | Pass |
+| Share count, 1 year | -0.6% (diluted 35.37M to 35.15M) ([Q3 release](https://www.sec.gov/Archives/edgar/data/0001035983/000110465926118156/fix-ex99d1.htm)) | Pass |
+| Free cash flow | $2.05B in 9 months (same source) | Pass |
 
 CHECKLIST RESULTS
 ─────────────────
-1. Industrial growth room → Y. Data center construction ran at a $105.2B yearly rate in October, up about 94% [3]. The caveat: all other construction spending fell 3.5%, so this is one market.
-2. Market share growth → Y. Last quarter's sales rose 54%, against 40% at IES and 29% at EMCOR. Operating margin over four quarters is 16.7% against 13.5% and 10.4%.
-3. International expansion → N. It is a US contractor, and no overseas push was found.
-4. Adjacent market entry → Y. It built up modular construction (17% of sales) and electrical work, and bought Lewis Electrical and Neopod in August 2026 [2].
-5. Product timelessness → Y. Buildings and data centers will still need cooling, piping and wiring in 10 years, though demand moves with construction cycles.
-6. Continuous improvement → L. Modular floor space grows from 4 million to about 6 million square feet by the end of 2027 [2]. This is added capacity, not new products.
-7. R&D commitment → N. No R&D spending is reported.
-8. R&D to profitability → N. There is no R&D to measure. Gains come from pricing, project mix and factory-built work.
-9. Forward-thinking management → Y. It invested in modular building early and is adding about 50% more space [2].
-10. Management hunger → Y. Backlog has risen eight quarters in a row, to $17.8B [2].
-11. Economic value creation → Y. Return on invested capital is about 135%, helped by customers paying upfront, with a 19.5% free cash flow margin.
-12. Growth generates cash → Y. Nine-month free cash flow was $2.05B against $632M a year earlier, above its $1.30B profit [4]. Part of that is customer advances that could reverse.
-13. Durable margins → L. Gross margin held at 24.8% last quarter, but operating margin near 17% compares with about 6% in its usual years. Peak conditions explain much of that.
-14. Dilution discipline → Y. The share count is falling, and $349M went back to shareholders this year [2].
-15. Capital allocation → Y. It holds $2.16B of cash against $50M of debt while paying for expansion, small purchases and buybacks [4].
-16. Executive honesty → Y. On the call, management said plainly it does not represent that margins will rise, and explained why electrical margin fell to 24.3% from 26.2% [2].
-17. Elite talent attraction → L. The new president, general counsel and incoming CFO are all promotions from inside [5][2]. Steady, but no notable outside hire was found.
-18. Customer satisfaction → L. Two large modular customers are long-time partners and backlog is up 90%, but no independent rating was found.
-19. Moat depth → L. More than 25,000 skilled workers and modular factories are hard to assemble quickly, but the work itself is not unique.
-20. Competitive advantage growth → L. Backlog is growing faster than EMCOR's (90% against 47%). No new modular program customers have been added, though [2].
-21. Distinct advantage → L. Labor scale plus modular capacity is a real edge while workers are scarce. It is not a lasting structural one.
+1. Industrial growth room → Y. Consensus has sales up 24% in 2027, and management guides same-store growth in the mid-20% range. That is a slowdown from the mid-40% range this year.
+2. Market share growth → Y. Q3 sales rose 54% vs 28.8% at EMCOR, with a 16.6% operating margin vs EMCOR's 10.5% adjusted. Backlog grew 90% vs 47%.
+3. International expansion potential → N. No meaningful operations outside the US were found, and growth plans are domestic.
+4. Adjacent market entry → Y. It built a modular construction line that is now 17% of sales, and added electrical work through acquisitions.
+5. Product/service timelessness → Y. Buildings will need cooling and power in 10 years. The data center share (59% of sales) is the less certain part.
+6. Continuous improvement → L. Modular capacity goes from over 4 million sq ft by end of 2026 to about 6 million by end of 2027, but this is capacity and process, not new products.
+7. R&D commitment → N. It is a contractor and reports no meaningful R&D line.
+8. R&D → profitability → L. Not found. There is no R&D history to test.
+9. Forward-thinking management → Y. It invested early in modular building, which eases its main limit, skilled labor.
+10. Management hunger → Y. Eight straight quarters of backlog growth, two acquisitions in August and an active pipeline.
+11. Economic value creation → Y. Trailing ROIC is above 100% on a small capital base, and 9-month net income rose 88% to $1.30B.
+12. Growth generates cash → Y. Nine-month free cash flow of $2.05B exceeded net income of $1.30B, helped by customer prepayments.
+13. Durable profit margins → L. Gross margin is 24.8% and rising, but the ranker's usual operating margin is about 6% vs 16.6% now. Contractors have rarely held peak margins.
+14. Dilution discipline → Y. Shares fell 0.6%, with $349M returned to shareholders this year.
+15. Capital allocation → Y. Money goes to modular capacity, bolt-on deals and buybacks, with about $2.1B of net cash.
+16. Executive honesty → Y. On the call management openly named the electrical margin drop, a purchase-accounting hit and a richer materials mix. It also said it turned away large customers with doubtful payment ability.
+17. Elite talent attraction → L. The next CFO, Julie Shaeff, is an internal promotion replacing a 30-year veteran. That is orderly, but no notable outside hires were found.
+18. Customer satisfaction → L. Comparably shows a net promoter score of 48 and 85/100 satisfaction, but gives no sample size, and the score had slipped from 55.
+19. Moat depth → L. Skilled crews and modular plants are scarce, yet EMCOR, IES and Quanta offer similar work.
+20. Competitive advantage growth → L. It is gaining share now. Whether that lasts once labor is less scarce is unproven.
+21. Distinct advantage → L. Its 25,000-person workforce and modular scale are real strengths, but not a structural lock on customers.
 
 ─────────────────
-5-YEAR MATH: Consensus 2027 EPS of $65.86, then +10% in 2028 as big-tech capex growth slows, then +9% a year for 2029-2031 (about 5% business growth plus buybacks and small deals) = $93.8. At 18.5x (down from 23x, for a cyclical contractor past its peak growth) that is $1,736, plus about $25 of dividends = $1,761 / $1,174.53 = 1.5x base. Bull: $71 in 2027 (top of the estimate range), then +20%, +15%, +12% and +10% = $120.7 at 23x = $2,776 plus $25 = 2.4x.
-One-time items: only $5.3M of asset-sale gains this year, so nothing material to remove. The peak-cycle risk is handled through slower growth and the lower P/E.
-BASE: 1.5x | BULL: 2.4x | CONVICTION: B | YES: 11/21
-DISTINCT EDGE: Skilled-labor scale plus one of the largest modular building footprints in its trade.
-KEY RISK: Technology customers are 59% of sales. Capex growth for hyperscalers and neoclouds may slow from about 40% in 2027 to high single digits in 2028 [6]. If margins fell a quarter of the way back to normal, the base would be about 1.3x.
-
 OVERALL POSITION: Hold
+BASE: 1.5x
+BULL: 2.4x
+CONVICTION: B (record backlog and net cash, but late-cycle margins)
+SUMMARY: Best-in-class contractor with a $17.8B backlog, but margins far above history and 59% data center sales leave about a market return; key risk is a building slowdown.
 
-KEY BULL CASE: Backlog of $17.8B is up 90% and equals more than a year of sales, so 2027 growth is largely booked. Net cash and free cash flow above profit give it room to buy back shares after a big price drop.
-KEY BEAR CASE: Operating margins are nearly triple their usual level and rest on one customer type. Contractors get lower multiples once growth slows, and even good execution only roughly matches the market from here.
-IDEAL FUTURE OUTLOOK: Modular work spreads beyond two large customers, margins settle in the mid-teens, and service work steadies results through a data center slowdown.
-CLOSEST COMPETITOR COMPARISON: EMCOR: sales +29%, 10.4% operating margin, 19x earnings, backlog +47% [3]. IES: +40%, 13.5%, 13x. Comfort is the best operator of the three and carries the highest price at 25x. (Peer figures: SEC filings via the ranker.)
+5-YEAR MATH: Start with 2027 consensus EPS $65.86; grow 15% in 2028, 10% in 2029, then 9% in 2030 and 2031 (including buybacks and deals) to $98.99; cut 15% for margin normalization to $84.14; at 20x = $1,683, plus about $25 of dividends = $1,708 / $1,174.53 = 1.45x, rounded to 1.5x. Bull: 20%, 15%, 12%, 12% growth with no cut gives $114.01 at 24x plus $30 = 2.36x, rounded to 2.4x. No large one-time gains were reported.
+
+RISK ADJUSTMENTS:
+- Data center building peak → profit estimate only: -15% on year-5 EPS. Evidence: 16.6% operating margin vs a usual level near 6%, 59% of sales from technology customers, and Apollo's call that building is "poised to slow down" in 2027 as project credit spreads widened a median 118 basis points.
+- Growth slowing from 29% to 9% and a 20x P/E (five-year median 23.1x, EMCOR about 20x) are normal maturing assumptions, not extra cuts.
+
+GATES: all passed on real numbers.
+
+DISTINCT EDGE: modular building plus a scarce skilled workforce, which is strong but copyable.
+KEY RISK: a pause in data center spending while margins are at a record.
+
+KEY BULL CASE: Backlog of $17.8B covers 18 to 24 months of work and grew 27% in one quarter. Consensus rose about 9% for 2027 after Q3, there is $2.1B of net cash, and the stock is more than 40% off its high.
+KEY BEAR CASE: Profit margins are more than double their usual level, and nearly 60% of sales come from one type of customer. If data center building slows, margin and P/E pressure would hit a stock that already sold off 44% on that fear.
+IDEAL FUTURE OUTLOOK: Modular becomes a steady product business with repeat customers, gross margin stays above 22%, and cash goes to deals outside data centers.
+CLOSEST COMPETITOR COMPARISON: EMCOR: Q3 sales $5.54B (+28.8%), 10.5% adjusted operating margin, $18.57B of remaining work (+47%), 47% of it data centers. Comfort: $3.77B (+54%), 16.6% margin, $17.8B backlog (+90%). Comfort is growing faster and earning more, but is more exposed to data centers.
+
+NOT FOUND: any R&D figure; sample size behind the customer scores; notable outside hires.
 
 SOURCES
-[1] https://finance.yahoo.com/quote/FIX/analysis/
-[2] https://www.fool.com/earnings/call-transcripts/2026/10/23/comfort-systems-fix-q3-2026-earnings-call-transcript/
-[3] https://theinference.org/article/emcor-s-backlog-jumped-47-to-18-57-billion-as-data-center-construction-ran-at-a-105-2-billion-pace
-[4] https://www.sec.gov/Archives/edgar/data/0001035983/000110465926118156/fix-ex99d1.htm
-[5] https://www.stocktitan.net/news/FIX/comfort-systems-announces-leadership-transitions-and-appointments-h5z8jzdh2gql.html
-[6] https://uk.finance.yahoo.com/news/ai-computing-neoclouds-set-spend-050400364.html
-Price, share count and unsourced ratios: SEC filings via data/rankings.csv.
-Not found: independent customer ratings; an analyst PEG (calculated here); data-center-only share of sales.
-Research tool, not personalized financial advice.
+1. [Q3 2026 earnings release, SEC](https://www.sec.gov/Archives/edgar/data/0001035983/000110465926118156/fix-ex99d1.htm) (sales, EPS, cash flow, backlog, shares)
+2. [Q3 2026 call transcript, Motley Fool](https://www.fool.com/earnings/call-transcripts/2026/10/23/comfort-systems-fix-q3-2026-earnings-call-transcript/) (margins, modular, 2027 outlook, CFO change)
+3. [Yahoo Finance consensus](https://finance.yahoo.com/quote/FIX/analysis/) (2026 and 2027 estimates)
+4. [High Water Investing](https://highwaterinvesting.substack.com/p/comfort-systems-usa-fix-the-ai-data) (2028 growth rate, median P/E, peers)
+5. [Motley Fool, Dec 2](https://www.fool.com/investing/2026/12/02/1-magnificent-s-and-p-500-dividend-stock-down-44-to-buy-and-hold-for-a-decade/) (sell-off, net cash)
+6. [Zacks on EMCOR](https://zacks.com/stock/news/3024693/emcor-raises-2026-outlook-as-record-rpos-strengthen-growth-visibility) (EMCOR figures)
+7. [Yahoo Finance on Apollo's 2027 view](https://finance.yahoo.com/markets/stocks/articles/data-center-build-poised-slow-110519736.html) (slowdown, credit spreads)
+8. [Comparably](https://www.comparably.com/brands/comfort-systems-usa) (customer scores)
+9. [Defense World](https://www.defenseworld.net/2026/12/11/comfort-systems-usa-nysefix-shares-down-7-1-after-insider-selling.html) (December insider sales by Brian Lane, $5.7M, and a director, $1.7M; average target $1,736.50)
+
+Trailing figures not linked come from the ranker's SEC data. Base and bull are judgment estimates, not forecasts. Research tool, not personalized financial advice.
