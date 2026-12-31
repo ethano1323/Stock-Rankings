@@ -1,17 +1,7 @@
 symbol,name,data_through,estimate,reason
-NTAP,NetApp,2026-10-30,0.203,never looked up
-HCI,HCI,2026-09-30,0.126,never looked up
-SII,Sprott,2025-12-31,0.366,never looked up
-KLIC,Kulicke & Soffa,2026-10-03,0.564,never looked up
-BGC,"BGC Group, Inc. Class A",2026-09-30,0.141,never looked up
-FIVE,Five Below,2026-10-31,0.184,never looked up
 NESR,National Energy Services Reunited Corp,2026-09-30,0.363,never looked up
-AMX,America Movil,2025-12-31,0.152,never looked up
-MSGE,Madison Square Garden Entertainment,2026-09-30,0.227,never looked up
-EXEL,Exelixis,2026-10-02,0.1,never looked up
-MRX,Marex Group LTD,2025-12-31,0.227,never looked up
-JPM,JPMorgan Chase,2026-09-30,0.107,never looked up
 CART,Instacart (Maplebear Inc.),2026-09-30,0.129,never looked up
-ADI,Analog Devices,2026-10-31,0.234,never looked up
-PDD,PDD Holdings,2025-12-31,0.175,never looked up
-FRSH,Freshworks,2026-09-30,0.132,never looked up
+RGA,RGA,2026-09-30,0.157,never looked up
+MTSI,MACOM,2026-10-02,0.253,never looked up
+CPAY,Corpay,2026-09-30,0.143,never looked up
+EVR,Evercore,2026-09-30,0.175,never looked up

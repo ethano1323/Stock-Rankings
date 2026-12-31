@@ -149,3 +149,17 @@ TEAM,2026-12-30,2026-09-30,0.14,-0.063,,,2027-06,33.0,https://finance.yahoo.com/
 DUOL,2026-12-30,2026-09-30,0.143,0.162,,,2027-12,22.0,https://finance.yahoo.com/quote/DUOL/analysis/,2027 sales 1.40B vs 1.22B; EPS 7.70 vs 6.63 (8 analysts)
 NVT,2026-12-30,2026-09-30,0.281,0.304,,,2027-12,5.0,https://finance.yahoo.com/quote/NVT/analysis/,"2027 sales 7.04B vs 5.5B; page copy from Oct 18, before the Q3 report"
 ECPG,2026-12-30,2026-09-30,0.021,0.083,,,2027-12,,https://www.zacks.com/stock/news/2972800/is-ecpg-a-buy-now-as-cheap-valuation-meets-rising-earnings-momentum,"Zacks consensus from Aug 11, before the Q3 report; EPS 14.64 vs 13.52"
+NTAP,2026-12-30,2026-10-30,0.116,0.09,16.0,40.276,2028-04,,https://businessquant.com/stocks/ntap/estimates/,page labels the year ending Apr 2028 as FY2027
+HCI,2026-12-30,2026-09-30,0.078,-0.172,9.0,2.229,2027-12,,https://businessquant.com/stocks/hci/estimates/,EPS expected to fall from 2026
+SII,2026-12-30,2025-12-31,-0.015,0.031,22.2,2.447,2027-12,,https://businessquant.com/stocks/sii/estimates/,USD
+KLIC,2026-12-30,2026-10-03,0.398,0.719,8.0,2.889,2027-09,,https://businessquant.com/stocks/klic/estimates/,"against reported FY2026; FY2028 consensus is lower (1.53B, 5.94)"
+BGC,2026-12-30,2026-09-30,0.057,0.057,7.1,4.948,2027-12,,https://simplywall.st/stocks/us/diversified-financials/nasdaq-bgc/bgc-group/future,"sales from this page (3.5B to 3.7B), which fits reported 12-month sales of 3.39B; Business Quant showed -7.3% from an unusually high 2026 figure; EPS from Business Quant"
+FIVE,2026-12-30,2026-10-31,0.085,0.094,13.6,8.812,2028-01,,https://businessquant.com/stocks/five/estimates/,
+AMX,2026-12-30,2025-12-31,0.083,0.171,13.2,76.019,2027-12,,https://businessquant.com/stocks/amx/estimates/,"USD per ADS; page does not label currency, matches ADS price basis"
+MSGE,2026-12-30,2026-09-30,-0.009,0.92,30.6,3.844,2027-06,,https://businessquant.com/stocks/msge/estimates/,against reported FY2026
+EXEL,2026-12-30,2026-10-02,0.034,0.255,15.5,16.361,2027-12,,https://businessquant.com/stocks/exel/estimates/,
+MRX,2026-12-30,2025-12-31,0.117,0.028,8.9,4.401,2027-12,,https://businessquant.com/stocks/mrx/estimates/,
+JPM,2026-12-30,2026-09-30,-0.02,0.034,12.4,818.486,2027-12,,https://businessquant.com/stocks/jpm/estimates/,page as of Dec 16
+ADI,2026-12-30,2026-10-31,0.213,0.292,22.2,171.07,2027-10,,https://businessquant.com/stocks/adi/estimates/,adjusted EPS
+PDD,2026-12-30,2025-12-31,0.055,0.181,6.5,122.412,2027-12,,https://businessquant.com/stocks/pdd/estimates/,USD per ADS
+FRSH,2026-12-30,2026-09-30,0.149,0.219,12.1,2.821,2027-12,,https://businessquant.com/stocks/frsh/estimates/,adjusted EPS
