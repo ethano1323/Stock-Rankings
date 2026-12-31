@@ -1,6 +1,6 @@
 /value Blackstone (BX) — Stock
 
-Checked 2026-12-30 · data through 2026-09-30 · price used $113.40 · 13 of 21 Y · rating Hold · base 1.7x · bull 2.7x · conviction B
+Checked 2026-12-30 · data through 2026-09-30 · price used $113.40 · 13 of 21 Y · rating Overweight · base 1.7x · bull 2.7x · conviction B
 
 FORWARD NUMBERS (real, not the ranker's)
 ─────────────────
@@ -38,7 +38,7 @@ CHECKLIST RESULTS
 21. Distinct advantage → Y. Yes: scale and brand, with [$556B of permanent capital](https://synthosresearch.com/BX) that clients can't quickly pull.
 
 ─────────────────
-OVERALL POSITION: Hold
+OVERALL POSITION: Overweight
 
 5-YEAR MATH: Start with 2027 EPS. BASE: EPS $7.43, cut 6% to $6.98; yearly growth 11%, 8%, 9%, 9% (2028 to 2031) = $9.95; year-5 P/E 16x = $159, or 1.40x today's $113.40, plus about 0.28x of dividends = 1.7x. 2028 matches consensus of $8.23. A 16x multiple sits between today's 15x and its older average above 20x, since [peers trade near 13x](https://gilaver.com/research/asset-manager-private-credit-stocks-december-2026). Dividends assume about 5% of today's price a year with modest growth. BULL: EPS $7.43; yearly growth 15%, 14%, 13%, 12% (2028 to 2031) = $12.33; year-5 P/E 22x = $271, or 2.39x today's $113.40, plus about 0.32x of dividends = 2.7x. This needs fast wealth inflows and a full recovery in property and deal sales.
 
