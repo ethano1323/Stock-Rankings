@@ -171,3 +171,5 @@ CPAY,2026-12-31,2026-09-30,0.083,0.137,14.6,29.787,2027-12,14,https://finance.ya
 EVR,2026-12-31,2026-09-30,0.081,0.068,12.9,10.412,2027-12,9,https://finance.yahoo.com/quote/EVR/analysis/,"adjusted EPS; page as of Nov 2, after Q3 results"
 FCFS,2026-12-31,2026-09-30,0.072,0.164,13.6,7.497,2027-12,4,https://finance.yahoo.com/quote/FCFS/analysis/,adjusted EPS; page as of Oct 25
 RDN,2026-12-31,2026-09-30,0.088,0.044,6.9,4.626,2027-12,4,https://finance.yahoo.com/quote/RDN/analysis,adjusted EPS; page as of Dec 29
+MSCI,2026-12-31,2026-09-30,0.0907,0.1397,29.1,46.652,2027-12,15,https://stockanalysis.com/stocks/msci/forecast/,FY2027 vs FY2026 adjusted; updated Nov 2 2026; price from Dec 30 ranking
+LAUR,2026-12-31,2026-09-30,0.0662,0.1454,13.2,4.33844,2027-12,7,https://finance.yahoo.com/quote/LAUR/analysis/,"Mid-October 2026 estimates, from before Q3 results; none newer found. Price from Dec 30 ranking"
