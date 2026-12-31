@@ -1,6 +1,6 @@
-# Gameplan-Ranker, v1.8
+# Gameplan-Ranker, v1.9
 
-Ranks Robinhood-tradable stocks by how plausibly each can reach **2.1x in 5 years (16.0% a year)**. Runs itself Mondays and Fridays before 9 AM Central. The scoring design is in `PLAN.md`.
+Ranks Robinhood-tradable stocks by how plausibly each can reach **2.1x in 5 years (16.0% a year)**. Runs itself Mondays before 9 AM Central. The scoring design is in `PLAN.md`.
 
 ## Setup (about 15 minutes)
 Upgrading from any v1? Only step 2, then run it again. The workflow file and secrets stay as they are.
@@ -19,13 +19,13 @@ Already set up v0.1? Do steps 2 and 3 again (they replace the old files), then c
    GH_TOKEN = "your token"
    ```
 8. **Discord alerts (optional):** repo Settings → Secrets and variables → Actions → New repository secret → `DISCORD_WEBHOOK` → your webhook link. Posts stocks new to the top 20.
-9. **/value on the top 25:** after a good first run, ask Claude to schedule it, using `VALUE_TASK.md`.
+9. **/value on the top 50:** after a good first run, ask Claude to schedule it, using `VALUE_TASK.md`.
 
 ## Using it
 | Tab | Shows |
 |---|---|
 | Rankings | Top 20/50/100/All, with filters at left and a closer look at any stock |
-| Top 25 checklist | Claude's full 21-question results |
+| Top 50 checklist | Claude's full 21-question results |
 | Speculative | Unprofitable companies, ranked only against each other |
 | All stocks | Every stock and why it was or wasn't ranked |
 | Track record | Each past top 20 against the S&P 500 |

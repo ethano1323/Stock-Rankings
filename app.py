@@ -112,7 +112,7 @@ def table(x, cols, key):
     x["passed"] = [f"{int(a)}/{int(b)}" if pd.notna(b) else "" for a, b in zip(x.yes, x.answered)]
     x["move"] = [("new" if pd.isna(o) else f"{int(o - r):+d}" if o != r else "-") if pd.notna(r) else "" for o, r in zip(x.old_rank, x["rank"])]
     N, T = st.column_config.NumberColumn, st.column_config.TextColumn
-    cfg = dict(forward_growth=N("Fwd sales growth", format="%.0f%%", help="Analysts' forecast where the Forecast column says Real, otherwise the ranker's own estimate, which tends to run high"), forecast=T("Forecast", help="Real = looked up from analysts"), revenue_growth_3y=N("Sales 3-yr", format="%.0f%%"),
+    cfg = dict(forward_growth=N("Fwd sales growth", format="%.0f%%", help="Analysts' forecast where the Forecast column says Real, otherwise the ranker's own estimate"), forecast=T("Forecast", help="Real = looked up from analysts"), revenue_growth_3y=N("Sales 3-yr", format="%.0f%%"),
                forward_pe=N("Fwd P/E", format="%.0f", help="From analyst EPS estimates for the next quarter"), peg=N("PEG", format="%.1f"), returns=N("ROIC/ROE", format="%.0f%%"), missed=T("Gate missed"),
                base=N("Base 5-yr", format="%.1fx"), bull=N("Bull 5-yr", format="%.1fx"), conviction=T("Conviction"), rank=N("Rank", format="%d"), spec_rank=N("Rank", format="%d"), move=T("Move", help="Change since the last ranking; new = wasn't in the top 100"), symbol=T("Ticker"), name=T("Company"), score=N("Score", format="%.0f"),
                spec_score=N("Score", format="%.0f"), value_rating=T("/value"), odds=N("Odds of 2.1x", format="%.0f%%", help="How often similar companies grew as fast as this stock needs. A rough guide, not a forecast"), needed_growth=N("Growth needed", format="%.0f%%"),
@@ -199,7 +199,7 @@ Built on your Dec 9, 2026 market screen.
 | 5% | 3-year sales growth |
 | 5% | Odds of 2.1x: how often similar companies grew as fast as this one needs (19,018 past cases) |
 
-**Real forecasts.** Free data has no analyst sales forecasts for every stock, so the first ranking uses estimates, which tend to run high. Claude then looks up the real forecasts for the top 75 and the list is re-ranked before any checklist. Forward P/E comes from analyst EPS for the next quarter and landed within about 7% of your Dec 9 sheet for the typical stock.
+**Real forecasts.** Free data has no analyst sales forecasts for every stock, so the first ranking uses estimates. Those are about right on average but usually too high for the top-ranked stocks. Claude then looks up the real forecasts for the top 75 and the list is re-ranked before any checklist. Forward P/E comes from analyst EPS for the next quarter and landed within about 7% of your Dec 9 sheet for the typical stock.
 
 **Speculative score.** 40% sales growth vs. what's needed, 20% improving margins, 20% years of cash (zero if debt is high), 20% dilution.
 

@@ -1,76 +1,18 @@
 symbol,name,data_through,estimate,reason
-NVDA,NVIDIA,2026-10-25,0.685,never looked up
-FIX,Comfort Systems,2026-09-30,0.342,never looked up
-STRL,Sterling Infrastructure,2026-09-30,0.628,never looked up
-FUTU,Futu Holdings,2025-12-31,0.435,never looked up
-ATAT,Atour Lifestyle,2025-12-31,0.328,never looked up
-FICO,Fair Isaac,2026-09-30,0.191,never looked up
-LRCX,Lam Research Corp,2026-09-27,0.317,never looked up
-VRT,Vertiv,2026-09-30,0.314,never looked up
-NU,Nu,2025-12-31,0.288,never looked up
-APH,Amphenol,2026-09-30,0.376,never looked up
-IESC,IES,2026-09-30,0.246,never looked up
-EME,Emcor,2026-09-30,0.182,never looked up
-BZ,Kanzhun,2025-12-31,0.149,never looked up
-ONON,On Holding,2025-12-31,0.238,never looked up
-AGX,Argan,2026-10-31,0.381,never looked up
-GCT,GigaCloud Technology,2026-09-30,0.228,never looked up
-MNDY,Monday.com,2025-12-31,0.214,never looked up
-PLMR,Palomar Holdings,2026-09-30,0.377,never looked up
-TSM,Taiwan Semiconductor Manufacturing,2025-12-31,0.245,never looked up
-HALO,Halozyme Therapeutics,2026-09-30,0.278,never looked up
-ALNY,Alnylam Pharmaceuticals,2026-09-30,0.275,never looked up
-WHD,Cactus,2026-09-30,0.35,never looked up
-IMAX,IMAX,2026-09-30,0.27,never looked up
-ALAB,"Astera Labs, Inc.",2026-09-30,0.78,never looked up
-NBIX,Neurocrine,2026-09-30,0.272,never looked up
-DELL,Dell,2026-10-30,0.498,never looked up
-SEZL,Sezzle Inc.,2026-09-30,0.318,never looked up
-RDDT,Reddit,2026-09-30,0.386,never looked up
-NVMI,Nova,2025-12-31,0.208,never looked up
-HRMY,Harmony Biosciences,2026-09-30,0.148,never looked up
-HG,Hamilton Insurance Group,2026-09-30,0.168,never looked up
 NTAP,NetApp,2026-10-30,0.203,never looked up
-HTHT,H World,2025-12-31,0.115,never looked up
-ECG,Everus Construction Group,2026-09-30,0.232,never looked up
-LPLA,LPL Financial,2026-09-30,0.182,never looked up
-AVGO,Broadcom,2026-11-01,0.476,never looked up
 SII,Sprott,2025-12-31,0.366,never looked up
-PODD,Insulet,2026-09-30,0.182,never looked up
-APP,AppLovin,2026-09-30,0.345,never looked up
-SGHC,Super Group,2025-12-31,0.168,never looked up
-KEYS,Keysight Technologies,2026-10-31,0.218,never looked up
-ANET,Arista,2026-09-30,0.327,never looked up
-LVS,Las Vegas Sands,2026-09-30,0.107,never looked up
-AMAT,Applied Materials,2026-10-25,0.159,never looked up
-ALSN,Allison Transmission,2026-09-30,0.583,never looked up
-SANM,Sanmina,2026-10-03,0.427,never looked up
-POWL,Powell Industries,2026-09-30,0.18,never looked up
-CAMT,Camtek,2025-12-31,0.298,never looked up
-MNSO,MINISO Group,2025-12-31,0.144,never looked up
 PDD,PDD Holdings,2025-12-31,0.175,never looked up
-CELH,Celsius,2026-09-30,0.248,never looked up
 NVT,nVent Electric,2026-09-30,0.292,never looked up
 FIVE,Five Below,2026-10-31,0.184,never looked up
-ASML,ASML Holding NV,2025-12-31,0.131,never looked up
 AMX,America Movil,2025-12-31,0.152,never looked up
-META,Meta Platforms,2026-09-30,0.197,never looked up
-HUBS,HubSpot,2026-09-30,0.155,never looked up
-LLY,Eli Lilly,2026-09-30,0.29,never looked up
-SE,Sea Limited,2025-12-31,0.246,never looked up
 KLIC,Kulicke & Soffa,2026-10-03,0.564,never looked up
-RMBS,Rambus,2026-09-30,0.152,never looked up
 ONC,BeOne Medicines Ltd.,2026-09-30,0.28,never looked up
 IDCC,InterDigital,2026-09-30,0.101,never looked up
-NTNX,Nutanix,2026-10-31,0.129,never looked up
 NESR,National Energy Services Reunited Corp,2026-09-30,0.363,never looked up
-EXLS,EXL Service,2026-09-30,0.141,never looked up
 MRX,Marex Group LTD,2025-12-31,0.227,never looked up
 HCI,HCI,2026-09-30,0.126,never looked up
 MSGE,Madison Square Garden Entertainment,2026-09-30,0.227,never looked up
-LKNCY,Luckin Coffee,2025-12-31,0.356,never looked up
-TT,Trane Technologies,2026-09-30,0.119,never looked up
-ENVA,Enova International,2026-09-30,0.181,never looked up
-AFRM,Affirm,2026-09-30,0.265,never looked up
-UBER,Uber,2026-09-30,0.111,never looked up
-NFLX,Netflix,2026-09-30,0.113,never looked up
+LAUR,Laureate Education,2026-09-30,0.145,never looked up
+CPAY,Corpay,2026-09-30,0.143,never looked up
+FSS,Federal Signal,2026-09-30,0.156,never looked up
+MSCI,MSCI,2026-09-30,0.111,never looked up
